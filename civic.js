@@ -43,7 +43,7 @@ $('spk').onclick=async()=>{const a=$('spt');let ok=false;try{await navigator.cli
 /* ---------- Urmărește ---------- */
 // Lista stă doar în browserul omului: [{k:'lege'|'om'|'tema', id, n, vazut:[...]}]
 const CH='urmaresc1';let U=[],P=null,salvat=true;try{const x=JSON.parse(localStorage.getItem(CH)||'[]');if(Array.isArray(x))U=x.filter(i=>i&&['lege','om','tema'].includes(i.k)&&typeof i.id=='string'&&Array.isArray(i.vazut))}catch{salvat=false}
-const scrie=()=>{try{localStorage.setItem(CH,JSON.stringify(U));salvat=true}catch{salvat=false}};
+const scrie=x=>{try{localStorage.setItem(CH,JSON.stringify(U));salvat=true}catch{salvat=false}if(!x)window.CONT?.dinUrmarite(U)};
 const cheie=(k,id)=>k+'|'+id,are=c=>U.some(i=>cheie(i.k,i.id)==c);
 window.URMB=(k,id)=>`<button class="ur" data-ur="${esc(cheie(k,id))}" aria-pressed="${are(cheie(k,id))}">${are(cheie(k,id))?'Urmărești':'Urmărește'}</button>`;
 const oameni=()=>P?.parlamentari||[],VT={P:'a votat pentru',C:'a votat împotrivă',A:'s-a abținut',N:'a fost prezent, dar nu a votat'};
@@ -57,6 +57,10 @@ function fapte(i){
 const numeU=i=>i.k=='lege'?(V().find(v=>v.numar==i.id)&&tit(V().find(v=>v.numar==i.id)))||i.n||i.id:i.k=='om'?oameni().find(o=>o.id==i.id)?.nume||i.n||i.id:i.id;
 let NOU=new Map(); // noutățile rămân pe ecran până pleci din pagină
 function comuta(c){const k=c.slice(0,c.indexOf('|')),id=c.slice(k.length+1);if(are(c)){U=U.filter(i=>cheie(i.k,i.id)!=c);NOU.delete(c)}else{const i={k,id,n:'',vazut:[]};i.n=numeU(i);i.vazut=fapte(i).map(f=>f[0]);U.unshift(i)}scrie();sincron();urmarite()}
+// Pentru cont: lista venită din cont o înlocuiește pe cea de aici
+window.URM={lista:()=>U,inlocuieste(l){U=l;for(const i of U)i.n||=numeU(i);NOU=new Map();scrie(1);sincron();urmarite()},
+  adauga(l){for(const[k,id]of l)if(!are(cheie(k,id))){const i={k,id,n:'',vazut:[]};i.n=numeU(i);i.vazut=fapte(i).map(f=>f[0]);U.push(i)}scrie();sincron();urmarite()},
+  vazut(k){let s=0;for(const i of U)if(i.k==k){const v=new Set(i.vazut),f=fapte(i).filter(f=>!v.has(f[0]));if(f.length){i.vazut=[...i.vazut,...f.map(x=>x[0])].slice(-600);s=1}}if(s)scrie()}};
 function sincron(){document.querySelectorAll('[data-ur]').forEach(b=>{const a=are(b.dataset.ur);b.setAttribute('aria-pressed',a);b.textContent=b.dataset.un?(a?'Nu mai urmări':'Urmărește'):a?'Urmărești':'Urmărește'})}
 addEventListener('click',e=>{const b=e.target.closest?.('[data-ur]');if(b)comuta(b.dataset.ur)});
 function noi(){let n=0;for(const i of U){const v=new Set(i.vazut),c=cheie(i.k,i.id),x=NOU.get(c)||new Set();for(const f of fapte(i))if(!v.has(f[0]))x.add(f[0]);NOU.set(c,x);n+=x.size}return n}

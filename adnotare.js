@@ -16,13 +16,25 @@ window.ADNOT=(o,x,l)=>{
   for(const q of[mk,nt])q.forEach((m,i)=>{m.onmouseenter=m.onclick=()=>alege(i);if(q==mk)m.onfocus=()=>alege(i)});
   o._ro?.disconnect();o._ro=new ResizeObserver(aseaza);o._ro.observe(g);alege(0);aseaza();document.fonts.ready.then(aseaza)};
 
-/* ---------- Prima pagină: o propoziție din Constituție, tradusă ---------- */
-const H=[[61,1,[0,1]],[107,2,[1]],[115,4,[2,3,4]],[23,11,[6,7]]],HT={61:'Cine face legile',107:'Premierul',115:'Ordonanța de urgență',23:'Nevinovăția'};
-let art=null;
-const arata=k=>{const[n,al,w]=H[k],a=art.find(z=>z.n==n);$('ac-at').innerHTML=H.map(([z],i)=>`<button data-k="${i}" aria-pressed="${i==k}">${HT[z]}</button>`).join('');
-  ADNOT($('ac-ad'),[a.x[al-1].replace(/^\(\d+\) /,'')],w.map(i=>ADNOTARI[n][i]));$('ac-al').href='#art-'+n;$('ac-al').textContent=`Citește articolul ${n} din Constituție`};
-$('ac-at').onclick=e=>{const k=e.target.dataset.k;if(k!=null&&art){arata(+k);$('ac-at').children[k].focus()}};
-fetch('constitutie.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{art=c.art;arata(0)}).catch(()=>{$('ac-ad').textContent='Textul nu s-a putut încărca. Reîncarcă pagina.'});
+/* ---------- Prima pagină: pastila juridică de azi ----------
+   sursa + articol + alineat (de la 0). Ziua alege una; butonul le ia pe toate pe rând. Numărul lor e prim, deci pasul de 23 nu repetă nimic. */
+const PJ=`C61.0 munca81.2 C23.2 civil1831.0 C16.1 C41.2 C107.1 munca145.0 C27.0 civil1357.0 C113.0 munca31.2 C36.0 penal113.0 C77.1 civil483.0 C44.2 procpenal10.3 C115.3 civil73.0 C41.3 penal290.2 C124.2 munca41.0 C31.0 civil1707.1 C22.2 munca75.0 C15.1 procpenal4.1 C85.0 civil1270.0 C30.1 munca81.1 C21.0 penal228.0 C95.2 munca112.0 C23.10 civil975.2 C39.0 munca146.2 C61.1 penal193.0 C44.7 civil1707.2 C24.1 munca120.1 C74.1 penal113.1 C26.0 civil14.1 C114.1 munca114.0 C27.7 procpenal209.2 C21.2 munca81.7 C124.1 munca166.0 C22.0`.split(/\s+/),azi=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let art=null,cod=null,zi=azi(),pas=0;
+// Notele care cad în alineatul cerut
+const note=(a,l,al)=>{let k=0;const r=[];a.x.forEach((t,i)=>{while(k<l.length){const j=t.indexOf(l[k][0]);if(j<0)break;if(i==al)r.push(l[k]);t=t.slice(j+l[k][0].length);k++}});return r};
+const arata=()=>{
+  const n=PJ.length,[,c,nr,al]=/^([a-zA-Z]+)(\d+)\.(\d+)$/.exec(PJ[((zi+pas*23)%n+n)%n]),C=c=='C'?null:cod?.find(z=>z.k==c);
+  if(c!='C'&&!C){pas++;return arata()} // codurile nu s-au încărcat
+  const a=(C?C.art:art).find(z=>z.n==nr);
+  $('pj-e').textContent=pas?'Pastila juridică':'Pastila juridică de azi';$('pj-t').textContent=C?a.t:TITLURI[nr]??a.t;$('pj-s').textContent=`${C?C.t:'Constituția României'}, art. ${nr}`;
+  ADNOT($('ac-ad'),[a.x[al].replace(/^\(\d+[^)]*\) ?/,'')],note(a,C?ADNOTARI_COD[c][nr]:ADNOTARI[nr],+al));
+  $('ac-al').href=C?`#cod-${c}-${nr}`:'#art-'+nr;$('ac-al').textContent='Citește tot articolul';$('pj-v').innerHTML=window.SALVB?.($('ac-al').hash.slice(1))??'';$('pj-z').hidden=!pas;
+  dispatchEvent(new CustomEvent('pastila',{detail:!C&&nr>=61&&nr<=115?1:0}))};
+$('pj-r').onclick=()=>{if(!art)return;pas=(pas+1)%PJ.length;arata();$('pj-r').classList.toggle('rot')};
+$('pj-z').onclick=()=>{pas=0;arata();$('pj-r').focus()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&art&&zi!=azi()){zi=azi();pas=0;arata()}});
+const iaJ=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
+Promise.all([iaJ('constitutie.json'),iaJ('coduri.json').catch(()=>null)]).then(([c,k])=>{art=c.art;cod=k;arata()}).catch(()=>{$('ac-ad').textContent='Textul nu s-a putut încărca. Reîncarcă pagina.'});
 
 /* ---------- Pagina „Legea”: începe cu o întrebare ---------- */
 $('statul').insertAdjacentHTML('beforeend',`<section class="band"><div class="in"><h2>Începe cu o întrebare</h2><p class="big">Cele mai importante 30 de articole din Constituție, explicate cuvânt cu cuvânt.</p><div class="intr">${GRUPE.map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(n=>`<li><a href="#art-${n}">${TITLURI[n]}</a></li>`).join('')}</ul></div>`).join('')}</div></div></section>`);

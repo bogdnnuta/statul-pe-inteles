@@ -17,7 +17,7 @@ const articol=(a,cod)=>{const m=cod?ADNOTARI_COD[cod.k]?.[a.n]:ADNOTARI[a.n];ret
 <h4>Pe scurt</h4><p class="fr">${esc(a.s)}</p>${m?`<h4 class="adn-h">${cod?'Ce scrie în lege':'Ce scrie în Constituție'}</h4><div data-adn="${cod?cod.k+'-':''}${a.n}"></div>${a.z?'<p class="note">Fragment. Articolul întreg e mai lung.</p>':''}`:''}
 <div class="ex"><div><h4>${a.r?'S-a întâmplat':'Exemplu imaginat'}</h4><p>${esc(a.e)}</p></div><div><h4>E ca și cum</h4><p>${esc(a.a)}</p></div></div>
 ${m?'':`<details class="of1"><summary>Textul oficial</summary><div>${a.x.map(x=>`<p>${esc(x)}</p>`).join('')}${a.z?'<p class="note">Fragment. Articolul întreg e mai lung.</p>':''}</div></details>`}
-<span class="art">${cod?`${esc(cod.t)}, art. ${a.n}`:`Constituția, art. ${a.n}${m&&TITLURI[a.n]?': '+esc(a.t):''}`}</span>${cod?'':ORIGINI.leg(a.n)}</div></details>`};
+<span class="art">${cod?`${esc(cod.t)}, art. ${a.n}`:`Constituția, art. ${a.n}${m&&TITLURI[a.n]?': '+esc(a.t):''}`}</span>${window.SALVB?.(cod?`cod-${cod.k}-${a.n}`:'art-'+a.n)??''}${cod?'':ORIGINI.leg(a.n)}</div></details>`};
 const cautat=a=>nz([a.n,a.t,a.s,a.e,...a.x].join(' '));
 function rafturi(){
   const q=nz($('bq').value.trim()),acum=q&&raft=='intrebari'?'constitutie':raft;
@@ -44,7 +44,7 @@ addEventListener('articol',e=>LEGI.arata(e.detail));
 Promise.all([ia('constitutie.json'),ia('coduri.json')]).then(([c,k])=>{C=c;K=k;
   C.art.forEach(a=>a.c=cautat(a)+' '+nz(TITLURI[a.n]??''));K.forEach(x=>x.art.forEach(a=>a.c=cautat(a)));
   LEGI.index=[...C.art.map(a=>({g:'Constituția',t:`Art. ${a.n}: ${TITLURI[a.n]??a.t}`,s:TITLURI[a.n]?a.t:'',e:a.s,h:'art-'+a.n})),...K.flatMap(x=>x.art.map(a=>({g:'Coduri',t:a.t,s:`${x.t}, art. ${a.n}`,e:a.s,h:`cod-${x.k}-${a.n}`})))];
-  rafturi();LEGI.arata(location.hash.slice(1))}).catch(greseala($('bl')));
+  dispatchEvent(new Event('legi:gata'));rafturi();LEGI.arata(location.hash.slice(1))}).catch(greseala($('bl')));
 
 /* ---------- Date comune pentru voturi ---------- */
 const CAM={'Cameră':'Camera Deputaților',Senat:'Senat'},TOT={'Cameră':330,Senat:134},JUM={'Cameră':166,Senat:68};

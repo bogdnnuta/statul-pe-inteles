@@ -23,12 +23,8 @@ async function titlu(){
   t.bara.classList.remove('scrie');await somn(260);T.classList.add('gata');$('acasa').classList.add('pornit');
 }
 
-/* ---------- Fotografia din spate urmează propoziția aleasă; prima dată le arată pe toate ---------- */
-{const o=$('ac-at'),im=[...$('ac-fun').children],f=$('ac-h').querySelector('.ac-fisa');let atins=0,pornit=0;
-const vezi=()=>{const k=[...o.children].findIndex(b=>b.getAttribute('aria-pressed')=='true');if(k>=0)im.forEach((x,j)=>x.classList.toggle('da',j==k))};
-new MutationObserver(vezi).observe(o,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
-for(const e of['pointerenter','focusin','pointerdown'])f.addEventListener(e,()=>{atins=1});
-new IntersectionObserver(async e=>{if(!e[0].isIntersecting||pornit||lin.matches)return;pornit=1;for(const k of[1,2,3,0]){await somn(9000);if(atins||$('acasa').hidden||scrollY>300)return;o.children[k]?.click()}}).observe(f)}
+/* ---------- Fotografia din spate se potrivește cu pastila arătată ---------- */
+addEventListener('pastila',e=>[...$('ac-fun').children].forEach((x,j)=>x.classList.toggle('da',j==e.detail)));
 
 /* ---------- Punctul de lucru: situații, ultimele voturi și știri ---------- */
 $('ac-q').innerHTML=[['cereri','Am primit o amendă','amenda'],['concediat1','M-au dat afară'],['cereri','Nu mi-au plătit salariul','salariu'],['ajutoare','Vreau un ajutor de la stat'],['termene','Nu știu cât timp mai am']].map(([h,t,c])=>`<a href="#${h}"${c?` data-cerere="${c}"`:''}>${t}</a>`).join('');

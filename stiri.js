@@ -78,12 +78,14 @@ async function cere(a,o,b,m){b.disabled=true;m.textContent='AI-ul citește titlu
     const t=v=>typeof v=='string'?v.trim().slice(0,600):'';if(!t(r?.p))throw 0;const e={};for(const x of a.art){const v=r.e?.[x.id];if(Array.isArray(v)&&Object.hasOwn(O,v[0]))e[x.id]=[v[0],t(v[1])]}
     Object.assign(a,{p:t(r.p),d:t(r.d),n:t(r.n),e,ai:1});corp(a,o);arata()}
   catch(x){b.disabled=false;m.textContent=({rate_limited:'Prea multe cereri. Încearcă peste câteva minute.',not_granted:'Nu ai permis folosirea AI-ului pe această pagină.'})[x?.code]||'Nu a mers. Încearcă din nou.'}}
-function arata(){const q=fara($('stq').value.trim()),s=$('sts').value,d=$('sto').value,r=L.filter(a=>(!fel||subiect(a)==fel)&&(!s||a.art.some(x=>x.s==s))&&(!d||a.art.some(x=>nota(x)==d))&&(!q||fara(a.t+' '+(a.p||'')+' '+a.art.map(x=>x.t).join(' ')).includes(q)));
+function arata(){const q=fara($('stq').value.trim()),s=$('sts').value,d=$('sto').value,mele=window.CONT?.on?CONT.subiecte():[],r=L.filter(a=>(!fel||(fel=='*'?mele.includes(subiect(a)):subiect(a)==fel))&&(!s||a.art.some(x=>x.s==s))&&(!d||a.art.some(x=>nota(x)==d))&&(!q||fara(a.t+' '+(a.p||'')+' '+a.art.map(x=>x.t).join(' ')).includes(q)));
   const o=$('stl');o.replaceChildren(...r.slice(0,cat).map((a,i)=>!i&&!q?erou(a):rand(a)));
-  if(!r.length)o.append(el('p','','Nicio știre nu se potrivește. Schimbă filtrele.'));$('stm').hidden=r.length<=cat;$('stn').textContent=de(r.length,'subiecte','subiect');for(const b of $('stf').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==fel);window.aluneca?.($('stf'))}
+  // Îndemnul la cont stă între știri și nu ascunde nimic
+  if(window.CONT?.on&&!mele.length&&!q&&(!fel||fel=='*')){const c=CONT.card();fel?o.prepend(c):o.children[4]?.after(c)}else if(fel=='*')o.append(CONT.card());
+  if(!r.length&&(fel!='*'||mele.length))o.append(el('p','','Nicio știre nu se potrivește. Schimbă filtrele.'));$('stm').hidden=r.length<=cat;$('stn').textContent=de(r.length,'subiecte','subiect');for(const b of $('stf').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==fel);window.aluneca?.($('stf'))}
 const alege=k=>{fel=k;cat=19;$('stq').value=$('sto').value=$('sts').value='';arata()};
-$('stf').replaceChildren(...[['','Toate'],...Object.entries(SUB).map(([k,[t]])=>[k,t])].map(([k,t])=>{const b=el('button','',t);b.dataset.k=k;return b}));
-$('stf').onclick=e=>{const k=e.target.dataset?.k;if(k!=null)alege(k)};window.SUBIECT=k=>{alege(k);scrollTo({top:0,behavior:'instant'})};
+$('stf').replaceChildren(...[['','Toate'],...(window.CONT?.on?[['*','Știrile mele']]:[]),...Object.entries(SUB).map(([k,[t]])=>[k,t])].map(([k,t])=>{const b=el('button','',t);b.dataset.k=k;return b}));
+$('stf').onclick=e=>{const k=e.target.dataset?.k;if(k!=null)alege(k)};window.SUBIECT=k=>{alege(k);scrollTo({top:0,behavior:'instant'})};SUBIECT.al=subiect;window.SUBN=Object.entries(SUB).map(([k,[t]])=>[k,t]);addEventListener('cont',()=>L.length&&arata());
 $('stq').oninput=$('sts').onchange=$('sto').onchange=()=>{cat=19;arata()};$('stm').onclick=()=>{cat+=18;arata()};
 const ia=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
 let la='';
