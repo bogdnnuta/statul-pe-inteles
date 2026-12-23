@@ -1,0 +1,3510 @@
+{
+ "surse": {
+  "Senat": "2026-12-22T15:49+02:00",
+  "Cameră": "2026-12-22T15:49+02:00"
+ },
+ "voturi": [
+  {
+   "id": "cd37598",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:58",
+   "pentru": 231,
+   "contra": 0,
+   "abtineri": 1,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37598&idl=1",
+   "grupuri": {
+    "PSD": [
+     75,
+     0,
+     0
+    ],
+    "AUR": [
+     48,
+     0,
+     0
+    ],
+    "PNL": [
+     21,
+     0,
+     0
+    ],
+    "USR": [
+     24,
+     0,
+     0
+    ],
+    "SOS RO": [
+     10,
+     0,
+     0
+    ],
+    "UDMR": [
+     19,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     8,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     15,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Legii nr.50/1991, în sensul instituirii unei derogări cu privire la utilizarea construcțiilor neautorizate, cu destinația de locuințe, în cazul în care respectivele construcții sunt date în folosință, precum și introducerea posibilității branșării temporare a acestor construcții la utilitățile edilitare, în cazul cumpărătorilor de bună credință sau deținătorilor unor drepturi reale asupra construcțiilor respective pe care le utilizează drept locuință, aflați în situații de vulnerabilitate generate de neîndeplinirea de către constructor a obligațiilor privind autorizarea imobilului.",
+   "tip": "respingere",
+   "numar": "PL 102/2022",
+   "titlu": "pentru completarea Legii nr.50/1991 privind autorizarea executării lucrărilor de construcții",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=19851",
+   "verificat": true
+  },
+  {
+   "id": "cd37597",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:57",
+   "pentru": 203,
+   "contra": 8,
+   "abtineri": 27,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37597&idl=1",
+   "grupuri": {
+    "PSD": [
+     73,
+     0,
+     0
+    ],
+    "AUR": [
+     52,
+     0,
+     0
+    ],
+    "PNL": [
+     20,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     1,
+     23
+    ],
+    "SOS RO": [
+     10,
+     0,
+     0
+    ],
+    "UDMR": [
+     20,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     7,
+     4
+    ],
+    "Neafiliați": [
+     15,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare completarea Ordonanței de urgență a Guvernului nr.57/2019, în sensul înființăiii unui Registru Național de Evidență a Acordurilor de Asociere Încheiate la Nivel Local, organizat și administrat de ministerul cu atribuții în domeniul afacerilor externe și de ministerul cu atribuții în domeniul administrației publice, bază de date publică, care să cuprindă toate memorandumurile și/sau acordurile de cooperare, asociere sau înfrățire, precum și actele subsecvente încheiate în baza acestora, încheiate între una su mai multe unități administrativ-teritoriale sau structuri asociative ale autorităților administrației publice locale din România, cu…",
+   "tip": "respingere",
+   "numar": "PL 226/2023",
+   "titlu": "pentru modificarea și completarea Ordonanței de urgență nr.57/2019 privind Codul administrativ",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=20795",
+   "verificat": true
+  },
+  {
+   "id": "cd37596",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:51",
+   "pentru": 161,
+   "contra": 73,
+   "abtineri": 3,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37596&idl=1",
+   "grupuri": {
+    "PSD": [
+     72,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     51,
+     0
+    ],
+    "PNL": [
+     21,
+     0,
+     0
+    ],
+    "USR": [
+     23,
+     0,
+     0
+    ],
+    "SOS RO": [
+     2,
+     8,
+     1
+    ],
+    "UDMR": [
+     19,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     1
+    ],
+    "UPR": [
+     0,
+     12,
+     0
+    ],
+    "Neafiliați": [
+     13,
+     2,
+     1
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare realizarea obiectivului de investiții de interes național și de utilitate publică \"Autostrada Dacilor\" cu următorul traseu: Deva - Simeria - Călan - Hațeg - Bănița - Petroșani (Valea Jiului).",
+   "tip": "respingere",
+   "numar": "PL 604/2026",
+   "titlu": "privind aprobarea obiectivului de investiții ,,Autostrada Dacilor\"",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23520",
+   "verificat": true
+  },
+  {
+   "id": "cd37595",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:44",
+   "pentru": 224,
+   "contra": 10,
+   "abtineri": 6,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37595&idl=1",
+   "grupuri": {
+    "PSD": [
+     77,
+     0,
+     0
+    ],
+    "AUR": [
+     52,
+     0,
+     0
+    ],
+    "PNL": [
+     22,
+     0,
+     0
+    ],
+    "USR": [
+     22,
+     0,
+     0
+    ],
+    "SOS RO": [
+     9,
+     0,
+     2
+    ],
+    "UDMR": [
+     19,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     7,
+     4
+    ],
+    "Neafiliați": [
+     10,
+     3,
+     0
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare completarea art.398 din Legea nr.287/2009 privind Codul civil, cu un nou alineat, alin.(3). Inițiativa legislativă vizează clarificarea faptului că încălcarea gravă ori repetată, cu rea-credință, a obligațiilor părintești poate constitui motiv întemeiat pentru ca instanța să dispună exercitarea autorității părintești exclusiv de unul dintre părinți.",
+   "tip": "respingere",
+   "numar": "PL 687/2026",
+   "titlu": "pentru completarea Legii nr.287/2009 privind Codul Civil",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23599",
+   "verificat": true
+  },
+  {
+   "id": "cd37594",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:44",
+   "pentru": 162,
+   "contra": 70,
+   "abtineri": 6,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37594&idl=1",
+   "grupuri": {
+    "PSD": [
+     75,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     51,
+     0
+    ],
+    "PNL": [
+     22,
+     0,
+     0
+    ],
+    "USR": [
+     22,
+     0,
+     0
+    ],
+    "SOS RO": [
+     0,
+     11,
+     0
+    ],
+    "UDMR": [
+     20,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     6,
+     4
+    ],
+    "Neafiliați": [
+     10,
+     2,
+     2
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare modificarea și completarea Legii nr.134/2010. Inițiativa legislativă vizează procedura executării silite, prin introducerea unor garanții minime împotriva cumulului nejustificat al formelor de executare, prin încurajarea plății voluntare pentru creanțele reduse și prin limitarea cheltuielilor care pot fi puse în sarcina debitorului atunci când actele de executare nu sunt necesare sau proporționale.",
+   "tip": "respingere",
+   "numar": "PL 637/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.134/2010 privind Codul de procedură civilă",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23557",
+   "verificat": true
+  },
+  {
+   "id": "cd37593",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:43",
+   "pentru": 164,
+   "contra": 71,
+   "abtineri": 7,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37593&idl=1",
+   "grupuri": {
+    "PSD": [
+     77,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     52,
+     0
+    ],
+    "PNL": [
+     22,
+     0,
+     0
+    ],
+    "USR": [
+     22,
+     0,
+     0
+    ],
+    "SOS RO": [
+     0,
+     10,
+     1
+    ],
+    "UDMR": [
+     20,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     7,
+     4
+    ],
+    "Neafiliați": [
+     10,
+     2,
+     2
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare modificarea și completarea Legii nr.134/2010. Inițiativa legislativă vizează instituirea unui termen minim rezonabil de 7 zile lucrătoare de la comunicarea somației, în care debitorul să poată achita obligația stabilită prin titlul executoriu, înainte de continuarea executării silite prin acte precum poprirea, urmărirea bunurilor mobile sau alte măsuri generatoare de costuri suplimentare.",
+   "tip": "respingere",
+   "numar": "PL 638/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.134/2010 privind Codul de procedură civilă",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23558",
+   "verificat": true
+  },
+  {
+   "id": "cd37592",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:42",
+   "pentru": 170,
+   "contra": 57,
+   "abtineri": 13,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37592&idl=1",
+   "grupuri": {
+    "PSD": [
+     79,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     52,
+     0
+    ],
+    "PNL": [
+     20,
+     0,
+     0
+    ],
+    "USR": [
+     22,
+     0,
+     0
+    ],
+    "SOS RO": [
+     7,
+     0,
+     3
+    ],
+    "UDMR": [
+     20,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     0,
+     1,
+     10
+    ],
+    "Neafiliați": [
+     10,
+     4,
+     0
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare completarea Legii nr.287/2009, precum și a art.706 din Legea nr.134/2010. Inițiativa legislativă vizează instituirea unui regim juridic adecvat în materia prescripției dreptului material la acțiune privind obligația de întreținere datorată copilului, în vederea consolidării protecției juridice a acestuia și a asigurării unei valorificări efective a drepturilor izvorâte din obligația legală de întreținere.",
+   "tip": "respingere",
+   "numar": "PL 624/2026",
+   "titlu": "privind modificarea și completarea Legii nr.287/2009 privind Codul civil, precum și pentru modificarea și completarea Legii nr.134/2010 privind Codul de procedură civilă",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23538",
+   "verificat": true
+  },
+  {
+   "id": "cd37591",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:42",
+   "pentru": 226,
+   "contra": 10,
+   "abtineri": 0,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37591&idl=1",
+   "grupuri": {
+    "PSD": [
+     77,
+     0,
+     0
+    ],
+    "AUR": [
+     52,
+     0,
+     0
+    ],
+    "PNL": [
+     19,
+     0,
+     0
+    ],
+    "USR": [
+     22,
+     0,
+     0
+    ],
+    "SOS RO": [
+     11,
+     0,
+     0
+    ],
+    "UDMR": [
+     19,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     10,
+     0
+    ],
+    "Neafiliați": [
+     13,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare modificarea și completarea Legii nr.98/2016. Inițiativa legislativă vizează instituirea criteriului obligatoriu - cel mai bun raport calitate-preț, cu o pondere minimă pentru factori calitativi, introducerea fișei de evaluare a performanței contractuale pentru fiecare operator economic, crearea unui Registru Național al Performanței Contractuale (RNPC) - instrument public de trasabilitate și disciplinare în piața achizițiilor publice, instituirea răspunderii administrative și penale pentru recepții fictive sau defectuoase, introducerea unui filtru de admisibilitate pentru contestațiile abuzive, formulate cu scop de blocaj sistematic al…",
+   "tip": "respingere",
+   "numar": "PL 280/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.98/2016 privind achizițiile publice",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23159",
+   "verificat": true
+  },
+  {
+   "id": "cd37590",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:41",
+   "pentru": 211,
+   "contra": 21,
+   "abtineri": 7,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37590&idl=1",
+   "grupuri": {
+    "PSD": [
+     78,
+     0,
+     0
+    ],
+    "AUR": [
+     52,
+     0,
+     0
+    ],
+    "PNL": [
+     20,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     21,
+     0
+    ],
+    "SOS RO": [
+     10,
+     0,
+     0
+    ],
+    "UDMR": [
+     20,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     5,
+     0,
+     6
+    ],
+    "Neafiliați": [
+     14,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare modificarea și completarea Legii nr.50/1991, în sensul stabilirii și sancționării drept contravenție a faptei constând în neafișarea, într-un loc vizibil, a panoului de identificare a investiției.",
+   "tip": "respingere",
+   "numar": "PL 261/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.50/1991 privind autorizarea executării lucrărilor de construcții",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23151",
+   "verificat": true
+  },
+  {
+   "id": "cd37589",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:40",
+   "pentru": 210,
+   "contra": 21,
+   "abtineri": 7,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37589&idl=1",
+   "grupuri": {
+    "PSD": [
+     75,
+     0,
+     0
+    ],
+    "AUR": [
+     51,
+     0,
+     0
+    ],
+    "PNL": [
+     22,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     21,
+     0
+    ],
+    "SOS RO": [
+     9,
+     0,
+     1
+    ],
+    "UDMR": [
+     21,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     7,
+     0,
+     4
+    ],
+    "Neafiliați": [
+     13,
+     0,
+     2
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare instituirea unui pachet de majorat destinat tinerilor cu cetățenie română, în vederea promovării educației civice și a identității naționale. Pachetul civic conține un exemplar al Constituției României, în format tipărit precum și o scrisoare cu un mesaj de încurajare, motivare civică și felicitare din partea Președintelui României",
+   "tip": "respingere",
+   "numar": "PL 308/2024",
+   "titlu": "-Legea pachetului civic de majorat",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=21777",
+   "verificat": true
+  },
+  {
+   "id": "cd37588",
+   "camera": "Cameră",
+   "data": "2026-12-22",
+   "ora": "11:34",
+   "pentru": 139,
+   "contra": 28,
+   "abtineri": 56,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37588&idl=1",
+   "grupuri": {
+    "PSD": [
+     76,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     0,
+     48
+    ],
+    "PNL": [
+     18,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     19,
+     0
+    ],
+    "SOS RO": [
+     5,
+     0,
+     2
+    ],
+    "UDMR": [
+     19,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     0,
+     7,
+     5
+    ],
+    "Neafiliați": [
+     10,
+     2,
+     1
+    ]
+   },
+   "rezultat": "Respins",
+   "stadiu": "procedura legislativa încetata prin respingere definitiva de catre Camera Deputatilor",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare completarea art.187 din Legea nr.95/2006. Intervenția legislativă vizează includerea unui reprezentant al asociațiilor și organizațiilor de pacienți în fiecare consiliu de administrație al spitalelor, cu statut de invitat și rol consultativ, fiind importantă pentru a asigura o voce a pacienților în procesul decizional și pentru a contribui la îmbunătățirea calității serviciilor medicale oferite de spitale.",
+   "tip": "respingere",
+   "numar": "PL 26/2026",
+   "titlu": "pentru completarea Legii nr.95 din 14 aprilie 2006 privind reforma în domeniul sănătății",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22911",
+   "verificat": true
+  },
+  {
+   "id": "sefda1c1a5-d6c9-4412-bf5d-77b7375ab186",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L649/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.227/2015 privind Codul fiscal și a Legii nr.208/2015 privind alegerea Senatului și a Camerei Deputaților, precum și pentru organizarea și funcționarea Autorității Electorale Permanente, în vederea instituirii unei bonificații fiscale suplimentare anuale pentru participarea electorală",
+   "pentru": 79,
+   "contra": 3,
+   "abtineri": 27,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     0,
+     1,
+     25
+    ],
+    "PNL": [
+     14,
+     1,
+     0
+    ],
+    "PSD": [
+     38,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     14,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     1,
+     2
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=fda1c1a5-d6c9-4412-bf5d-77b7375ab186",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27993&pos=0&NR=L649&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sef9d1ca97-4150-4bfd-b7ec-66272dd4af2a",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L646/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.360/2023 privind sistemul public de pensii",
+   "pentru": 42,
+   "contra": 2,
+   "abtineri": 63,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     23,
+     0,
+     2
+    ],
+    "PNL": [
+     16,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     0,
+     39
+    ],
+    "UDMR": [
+     0,
+     0,
+     7
+    ],
+    "USR": [
+     0,
+     0,
+     13
+    ],
+    "Neafiliați": [
+     3,
+     2,
+     2
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=f9d1ca97-4150-4bfd-b7ec-66272dd4af2a",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27989&pos=0&NR=L646&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "seb0cff0ab-91a5-4334-b848-70fc306d0282",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L650/2026",
+   "titlu": "Propunere legislativă privind instituirea zilei de 30 ianuarie ca \"Ziua Națională a Profesorului de Religie\"",
+   "pentru": 81,
+   "contra": 21,
+   "abtineri": 6,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     2,
+     18,
+     5
+    ],
+    "PNL": [
+     15,
+     1,
+     0
+    ],
+    "PSD": [
+     39,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     14,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     4,
+     2,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=b0cff0ab-91a5-4334-b848-70fc306d0282",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27995&pos=0&NR=L650&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sea4f4c805-846a-4ae0-b0c5-6186e937855f",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L573/2025",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.286/2009 privind Codul Penal și a Legii audiovizualului nr.504/2002",
+   "pentru": 108,
+   "contra": 0,
+   "abtineri": 2,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     24,
+     0,
+     1
+    ],
+    "PNL": [
+     15,
+     0,
+     0
+    ],
+    "PSD": [
+     38,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     8,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=a4f4c805-846a-4ae0-b0c5-6186e937855f",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27219&pos=0&NR=L573&AN=2025",
+   "verificat": true
+  },
+  {
+   "id": "se85d30a65-b7af-421c-8027-3cc236eee303",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L620/2026",
+   "titlu": "Propunere legislativă pentru completarea alin.(1) al art.76 din Legea cooperației agricole nr.566/2004",
+   "pentru": 79,
+   "contra": 0,
+   "abtineri": 27,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     0,
+     0,
+     24
+    ],
+    "PNL": [
+     15,
+     0,
+     0
+    ],
+    "PSD": [
+     38,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     14,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     4,
+     0,
+     3
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=85d30a65-b7af-421c-8027-3cc236eee303",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27960&pos=0&NR=L620&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se781e078c-194f-4be5-a067-35f6dfa16b51",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L623/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.50/2010 privind contractele de credit pentru consumatori",
+   "pentru": 63,
+   "contra": 44,
+   "abtineri": 2,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     23,
+     0,
+     1
+    ],
+    "PNL": [
+     16,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     39,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     1,
+     5,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=781e078c-194f-4be5-a067-35f6dfa16b51",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27963&pos=0&NR=L623&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se728c335e-d17b-4b6a-9aab-b5a0eaa75b49",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L631/2026",
+   "titlu": "Propunere legislativă privind cadrul național pentru protejarea și conservarea bisericilor de lemn",
+   "pentru": 107,
+   "contra": 0,
+   "abtineri": 1,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     24,
+     0,
+     0
+    ],
+    "PNL": [
+     15,
+     0,
+     0
+    ],
+    "PSD": [
+     39,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=728c335e-d17b-4b6a-9aab-b5a0eaa75b49",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27974&pos=0&NR=L631&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se66ef90b1-ac87-4012-8b33-49b24e764cb4",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L662/2026",
+   "titlu": "Proiect de lege privind aprobarea Ordonanței de urgențã a Guvernului nr.46/2026 pentru modificarea art.8 din Ordonanța de urgență a Guvernului nr.67/2023 privind instituirea unei măsuri cu caracter temporar de combatere a creșterii excesive a prețurilor la unele produse agricole și alimentare, precum și a art.13 alin.(1) din Ordonanța de urgență a Guvernului nr.84/2023 privind instituirea unui mecanism de consultare și reacție coordonată în contextul implementării sistemului de autorizare la export introdus de Ucraina pentru produsele agricole",
+   "pentru": 78,
+   "contra": 0,
+   "abtineri": 31,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     25,
+     0,
+     1
+    ],
+    "PNL": [
+     1,
+     0,
+     15
+    ],
+    "PSD": [
+     37,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     0,
+     14
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=66ef90b1-ac87-4012-8b33-49b24e764cb4",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=28110&pos=0&NR=L662&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se4c082567-f6a1-4680-aca6-1ba4f096d155",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L628/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.195/2002 privind circulația pe drumurile publice",
+   "pentru": 50,
+   "contra": 42,
+   "abtineri": 15,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     24,
+     0,
+     2
+    ],
+    "PNL": [
+     16,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     38,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     0,
+     12
+    ],
+    "Neafiliați": [
+     2,
+     4,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=4c082567-f6a1-4680-aca6-1ba4f096d155",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27971&pos=0&NR=L628&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se0c51f4c2-5d6e-414a-877c-213cab965823",
+   "camera": "Senat",
+   "data": "2026-12-21",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L624/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Ordonanței de urgență nr.195/2005 privind protecția mediului",
+   "pentru": 63,
+   "contra": 43,
+   "abtineri": 3,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     21,
+     0,
+     3
+    ],
+    "PNL": [
+     14,
+     1,
+     0
+    ],
+    "PSD": [
+     0,
+     39,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     3,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=0c51f4c2-5d6e-414a-877c-213cab965823",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27964&pos=0&NR=L624&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "cd37583",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:18",
+   "pentru": 141,
+   "contra": 94,
+   "abtineri": 23,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37583&idl=1",
+   "grupuri": {
+    "PSD": [
+     0,
+     87,
+     0
+    ],
+    "AUR": [
+     58,
+     0,
+     0
+    ],
+    "PNL": [
+     33,
+     0,
+     0
+    ],
+    "USR": [
+     39,
+     0,
+     0
+    ],
+    "SOS RO": [
+     9,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     0,
+     14
+    ],
+    "Minorități": [
+     0,
+     3,
+     0
+    ],
+    "UPR": [
+     0,
+     1,
+     8
+    ],
+    "Neafiliați": [
+     2,
+     3,
+     1
+    ]
+   },
+   "rezultat": "",
+   "stadiu": "",
+   "obiect": "",
+   "tip": "moțiune",
+   "numar": "MS 3/2026",
+   "titlu": "Motiunea simpla initiata de 77 de deputati (MS 3/2026)",
+   "verificat": true
+  },
+  {
+   "id": "cd37582",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:17",
+   "pentru": 110,
+   "contra": 106,
+   "abtineri": 11,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37582&idl=1",
+   "grupuri": {
+    "PSD": [
+     0,
+     88,
+     0
+    ],
+    "AUR": [
+     58,
+     0,
+     0
+    ],
+    "PNL": [
+     1,
+     0,
+     1
+    ],
+    "USR": [
+     39,
+     0,
+     0
+    ],
+    "SOS RO": [
+     9,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     13,
+     0
+    ],
+    "Minorități": [
+     0,
+     2,
+     1
+    ],
+    "UPR": [
+     0,
+     1,
+     8
+    ],
+    "Neafiliați": [
+     3,
+     2,
+     1
+    ]
+   },
+   "rezultat": "",
+   "stadiu": "",
+   "obiect": "",
+   "tip": "moțiune",
+   "numar": "MS 2/2026",
+   "titlu": "Motiunea simpla initiata de 61 de deputati (MS 2/2026)",
+   "verificat": true
+  },
+  {
+   "id": "cd37581",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:17",
+   "pentru": 281,
+   "contra": 1,
+   "abtineri": 0,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37581&idl=1",
+   "grupuri": {
+    "PSD": [
+     87,
+     0,
+     0
+    ],
+    "AUR": [
+     58,
+     0,
+     0
+    ],
+    "PNL": [
+     32,
+     0,
+     0
+    ],
+    "USR": [
+     39,
+     0,
+     0
+    ],
+    "SOS RO": [
+     11,
+     0,
+     0
+    ],
+    "UDMR": [
+     13,
+     1,
+     0
+    ],
+    "Minorități": [
+     13,
+     0,
+     0
+    ],
+    "UPR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     16,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Legii nr.135/2010, în scopul eficientizării procedurilor judiciare și al reducerii duratei proceselor penale. Modificările propuse urmăresc instituirea unor mecanisme procedurale mai suple, evitarea reluării ciclice a unor etape, consolidarea rolului activ al organelor judiciare și valorificarea mijloacelor moderne de comunicare pentru citarea părților și administrarea probelor, în vederea asigurării celerității procesului penal, fară a aduce atingere garanțiilor procesuale fundamentale. De asemenea, initiațiva vizează instituirea unor mecanisme care să asigure prioritatea soluționării cauzelor cu victime…",
+   "tip": "adoptare",
+   "numar": "PL 228/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.135/2010 privind Codul de procedură penală",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23119",
+   "verificat": true
+  },
+  {
+   "id": "cd37580",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:13",
+   "pentru": 278,
+   "contra": 0,
+   "abtineri": 1,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37580&idl=1",
+   "grupuri": {
+    "PSD": [
+     86,
+     0,
+     0
+    ],
+    "AUR": [
+     58,
+     0,
+     0
+    ],
+    "PNL": [
+     34,
+     0,
+     0
+    ],
+    "USR": [
+     38,
+     0,
+     0
+    ],
+    "SOS RO": [
+     11,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     13,
+     0,
+     0
+    ],
+    "UPR": [
+     10,
+     0,
+     1
+    ],
+    "Neafiliați": [
+     14,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea art.3 din Legea nr.354/2022, în sensul prelungirii până la 31 decembrie 2035 a interdicției prevăzute la art.2 din lege, prin care se interzice autorităților și instituțiilor publice achiziționarea, instalarea și utilizarea anumitor produse și servicii de securitate informatică provenite direct sau indirect din Federația Rusă ori de la operatori aflați sub control rusesc.",
+   "tip": "adoptare",
+   "numar": "PL 704/2026",
+   "titlu": "Lege pentru modificarea Legii nr. 354/2022 privind protecția sistemelor informatice ale autorităților și instituțiilor publice în contextul invaziei declanșate de Federația Rusă împotriva Ucrainei",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23427",
+   "verificat": true
+  },
+  {
+   "id": "cd37579",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:12",
+   "pentru": 282,
+   "contra": 0,
+   "abtineri": 1,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37579&idl=1",
+   "grupuri": {
+    "PSD": [
+     87,
+     0,
+     0
+    ],
+    "AUR": [
+     58,
+     0,
+     0
+    ],
+    "PNL": [
+     34,
+     0,
+     0
+    ],
+    "USR": [
+     38,
+     0,
+     0
+    ],
+    "SOS RO": [
+     11,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     13,
+     0,
+     0
+    ],
+    "UPR": [
+     11,
+     0,
+     1
+    ],
+    "Neafiliați": [
+     16,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea Ordonanței Guvernului nr.14/2002, în vederea clarificării unor aspecte referitoare la numărul de instituții academice sau de cercetare-dezvoltare care pot fi membri într-o asociere în participațiune constituită în vederea înființării unui parc tehnologic, precum și actualizarea condițiilor de autorizare a funcționării parcului tehnologic și științific.",
+   "tip": "adoptare",
+   "numar": "PL 709/2026",
+   "titlu": "pentru modificarea Ordonanței Guvernului nr.14/2002 privind constituirea și funcționarea parcurilor științifice și tehnologice",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23424",
+   "verificat": true
+  },
+  {
+   "id": "cd37578",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:11",
+   "pentru": 277,
+   "contra": 0,
+   "abtineri": 3,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37578&idl=1",
+   "grupuri": {
+    "PSD": [
+     85,
+     0,
+     0
+    ],
+    "AUR": [
+     57,
+     0,
+     0
+    ],
+    "PNL": [
+     33,
+     0,
+     0
+    ],
+    "USR": [
+     39,
+     0,
+     0
+    ],
+    "SOS RO": [
+     11,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     13,
+     0,
+     0
+    ],
+    "UPR": [
+     9,
+     0,
+     3
+    ],
+    "Neafiliați": [
+     16,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare completarea Legii societăților nr.31/1990, cu un nou articol, respectiv art.230 1 , cu privire la situațiile în care administratorul, care are și calitatea de asociat unic sau care deține majoritatea părților sociale, decedează, iar până la finalizarea dezbaterii succesiunii societatea cu răspundere limitată se află în situația de a nu putea să își continue activitatea. Astfel, inițiativa vizează instituirea posibilității ca persoanele cu vocație succesorală să se poată adresa instanței de judecată competente în vederea numirii unui administrator, cu stabilirea remunerației ce urmează a fi suportată din patrimoniul societății. Cererile se…",
+   "tip": "adoptare",
+   "numar": "PL 510/2025",
+   "titlu": "pentru completarea Legii societăților nr.31/1990",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22791",
+   "verificat": true
+  },
+  {
+   "id": "cd37577",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:11",
+   "pentru": 169,
+   "contra": 80,
+   "abtineri": 9,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37577&idl=1",
+   "grupuri": {
+    "PSD": [
+     85,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     55,
+     0
+    ],
+    "PNL": [
+     32,
+     1,
+     0
+    ],
+    "USR": [
+     6,
+     9,
+     6
+    ],
+    "SOS RO": [
+     0,
+     11,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     6,
+     2,
+     3
+    ],
+    "Neafiliați": [
+     14,
+     2,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea art.32 alin.(2) lit. b) din Ordonanța de urgență a Guvernului nr.195/2002, în sensul stabilirii cadrului legal necesar pentru oferirea posibilității Serviciului de Informații Externe, Serviciului de Telecomunicații Speciale și polițiștilor locali de a utiliza mijloacele sonore și luminoase de culoare albastră pentru îndeplinirea atribuțiilor de serviciu care impun deplasarea imediată la locul misiunii cu autovehiculele din dotare;",
+   "tip": "adoptare",
+   "numar": "PL 567/2023",
+   "titlu": "pentru modificarea art.32 alin.(2) lit.b) din Ordonanța de urgență a Guvernului nr.195/2002 privind circulația pe drumurile publice",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=20915",
+   "verificat": true
+  },
+  {
+   "id": "cd37576",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:10",
+   "pentru": 207,
+   "contra": 0,
+   "abtineri": 9,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37576&idl=1",
+   "grupuri": {
+    "PSD": [
+     87,
+     0,
+     0
+    ],
+    "PNL": [
+     31,
+     0,
+     0
+    ],
+    "USR": [
+     37,
+     0,
+     0
+    ],
+    "SOS RO": [
+     6,
+     0,
+     4
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     7,
+     0,
+     4
+    ],
+    "Neafiliați": [
+     13,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "depus la Secretarul general în vederea exercitarii de catre deputati a dreptului de a sesiza Curtea Constitutionala",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Legii nr.333/2003, în vederea revizuirii cadrului juridic privind paza obiectivelor, bunurilor, valorilor și protecția persoanelor, intervențiile legislative vizând regulile referitoare la organizarea pazei, regimul licențelor de funcționare, sistemele de alarmare împotriva efracției, paza transporturilor de bunuri și valori, precum și reglementarea la nivel primar a evaluării de risc la securitate fizică, inclusiv a analizei de risc și a fișei de securitate.",
+   "tip": "adoptare",
+   "numar": "PL 444/2026",
+   "titlu": "privind aprobarea Ordonanței de urgență a Guvernului nr.37/2026 pentru modificarea și completarea Legii nr.333/2003 privind paza obiectivelor, bunurilor, valorilor și protecția persoanelor",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23316",
+   "verificat": true
+  },
+  {
+   "id": "cd37575",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:02",
+   "pentru": 168,
+   "contra": 66,
+   "abtineri": 20,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37575&idl=1",
+   "grupuri": {
+    "PSD": [
+     78,
+     0,
+     0
+    ],
+    "AUR": [
+     54,
+     0,
+     0
+    ],
+    "PNL": [
+     0,
+     29,
+     0
+    ],
+    "USR": [
+     0,
+     35,
+     0
+    ],
+    "SOS RO": [
+     3,
+     0,
+     5
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     1,
+     1,
+     10
+    ],
+    "Neafiliați": [
+     6,
+     1,
+     5
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare abilitarea Guvernului de a emite ordonanțe în domenii care nu fac obiectul legilor organice, în perioada de la data intrării în vigoare a legii, dar nu înainte de încheierea celei de a doua sesiuni ordinare a anului 2026, și până la reluarea lucrărilor Parlamentului în prima sesiune ordinară a anului 2027.",
+   "tip": "adoptare",
+   "numar": "PL 792/2026",
+   "titlu": "privind abilitarea Guvernului de a emite ordonanțe",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23721",
+   "verificat": true
+  },
+  {
+   "id": "cd37574",
+   "camera": "Cameră",
+   "data": "2026-12-16",
+   "ora": "12:01",
+   "pentru": 202,
+   "contra": 2,
+   "abtineri": 39,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37574&idl=1",
+   "grupuri": {
+    "PSD": [
+     74,
+     0,
+     0
+    ],
+    "AUR": [
+     54,
+     0,
+     0
+    ],
+    "PNL": [
+     23,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     0,
+     35
+    ],
+    "SOS RO": [
+     7,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     12,
+     0,
+     0
+    ],
+    "UPR": [
+     9,
+     2,
+     0
+    ],
+    "Neafiliați": [
+     9,
+     0,
+     4
+    ]
+   },
+   "rezultat": "",
+   "stadiu": "",
+   "obiect": "",
+   "tip": "adoptare",
+   "numar": "PHCD 86/2026",
+   "titlu": "privind bugetul Camerei Deputaților pe anul 2027",
+   "verificat": true
+  },
+  {
+   "id": "se09ab7108-226e-49ff-834b-237183daafbd",
+   "camera": "Senat",
+   "data": "2026-12-16",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L690/2023",
+   "titlu": "Propunere legislativă pentru modificarea art.30 din Legea nr.51/1995 pentru organizarea și exercitarea profesiei de avocat și art.451 din Legea nr.134/2010 privind Codul de procedură civilă",
+   "pentru": 67,
+   "contra": 2,
+   "abtineri": 4,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     9,
+     1,
+     3
+    ],
+    "PNL": [
+     13,
+     0,
+     0
+    ],
+    "PSD": [
+     24,
+     0,
+     0
+    ],
+    "UDMR": [
+     4,
+     0,
+     0
+    ],
+    "USR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     1,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=09ab7108-226e-49ff-834b-237183daafbd",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=25772&pos=0&NR=L690&AN=2023",
+   "verificat": true
+  },
+  {
+   "id": "sef538a3d3-e05b-4fbb-8523-d0373cb1c19d",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L635/2026",
+   "titlu": "Propunere legislativă privind notificarea electronică a expirării termenului de valabilitate a actelor administrative individuale",
+   "pentru": 111,
+   "contra": 0,
+   "abtineri": 1,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     25,
+     0,
+     0
+    ],
+    "PNL": [
+     19,
+     0,
+     0
+    ],
+    "PSD": [
+     42,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=f538a3d3-e05b-4fbb-8523-d0373cb1c19d",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27836&pos=0&NR=L635&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "seea91dede-ceeb-4d08-87fa-e1abd8de5ba7",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L622/2026",
+   "titlu": "Propunere legislativă pentru declararea anului 2027 drept \"Anul cultural Ion Voicu\"",
+   "pentru": 101,
+   "contra": 0,
+   "abtineri": 0,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     25,
+     0,
+     0
+    ],
+    "PNL": [
+     18,
+     0,
+     0
+    ],
+    "PSD": [
+     37,
+     0,
+     0
+    ],
+    "UDMR": [
+     6,
+     0,
+     0
+    ],
+    "USR": [
+     8,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=ea91dede-ceeb-4d08-87fa-e1abd8de5ba7",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27962&pos=0&NR=L622&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "see72637ed-f88c-45f3-ad16-fc9542c897df",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L627/2026",
+   "titlu": "Propunere legislativă pentru completarea Legii nr.227/2015 privind Codul fiscal",
+   "pentru": 85,
+   "contra": 3,
+   "abtineri": 13,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     4,
+     2,
+     13
+    ],
+    "PNL": [
+     18,
+     0,
+     0
+    ],
+    "PSD": [
+     39,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     11,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     1,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=e72637ed-f88c-45f3-ad16-fc9542c897df",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27967&pos=0&NR=L627&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sea6e36b95-a324-4e95-9a9e-4acec919d8df",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L240/2025",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii educației fizice și sportului nr.69/2000",
+   "pentru": 85,
+   "contra": 4,
+   "abtineri": 22,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     0,
+     3,
+     22
+    ],
+    "PNL": [
+     20,
+     0,
+     0
+    ],
+    "PSD": [
+     42,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     11,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     1,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=a6e36b95-a324-4e95-9a9e-4acec919d8df",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=26842&pos=0&NR=L240&AN=2025",
+   "verificat": true
+  },
+  {
+   "id": "se7b3bdbe1-6ee3-4504-94ff-362c5e4f5728",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L636/2026",
+   "titlu": "Propunere legislativă pentru completarea Ordonanței de urgență a Guvernului nr.195/2002 privind circulația pe drumurile publice",
+   "pentru": 106,
+   "contra": 0,
+   "abtineri": 2,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     23,
+     0,
+     1
+    ],
+    "PNL": [
+     18,
+     0,
+     0
+    ],
+    "PSD": [
+     40,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=7b3bdbe1-6ee3-4504-94ff-362c5e4f5728",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27978&pos=0&NR=L636&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se5d60ad21-a83d-498d-b5d2-0f55b56605a5",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L629/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.179/2022 privind datele deschise și reutilizarea informațiilor din sectorul public",
+   "pentru": 75,
+   "contra": 1,
+   "abtineri": 0,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     20,
+     0,
+     0
+    ],
+    "PNL": [
+     14,
+     0,
+     0
+    ],
+    "PSD": [
+     27,
+     0,
+     0
+    ],
+    "UDMR": [
+     1,
+     0,
+     0
+    ],
+    "USR": [
+     9,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     4,
+     1,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=5d60ad21-a83d-498d-b5d2-0f55b56605a5",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27972&pos=0&NR=L629&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se2f55dffc-3bca-46ca-90eb-a19005ff796c",
+   "camera": "Senat",
+   "data": "2026-12-14",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L621/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.217/2003 pentru prevenirea și combaterea violenței domestice și a Legii nr.26/2024 privind ordinul de protecție",
+   "pentru": 97,
+   "contra": 0,
+   "abtineri": 8,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     12,
+     0,
+     7
+    ],
+    "PNL": [
+     20,
+     0,
+     0
+    ],
+    "PSD": [
+     41,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=2f55dffc-3bca-46ca-90eb-a19005ff796c",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27961&pos=0&NR=L621&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "cd37560",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "12:18",
+   "pentru": 176,
+   "contra": 1,
+   "abtineri": 50,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37560&idl=1",
+   "grupuri": {
+    "PSD": [
+     82,
+     0,
+     0
+    ],
+    "AUR": [
+     0,
+     0,
+     40
+    ],
+    "PNL": [
+     28,
+     0,
+     0
+    ],
+    "USR": [
+     28,
+     0,
+     0
+    ],
+    "SOS RO": [
+     0,
+     0,
+     8
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     9,
+     0,
+     0
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     2,
+     1,
+     2
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea art.II din Legea nr.254/2022, în sensul prelungirii termenului de aplicare a dispozițiilor privind amplasarea proiectelor de producere a energiei electrice din surse regenerabile pe terenuri agricole situate în extravilan, de la data de 31 decembrie 2026 la data de 31 decembrie 2028.",
+   "tip": "adoptare",
+   "numar": "PL 469/2026",
+   "titlu": "privind modificarea art.II din Legea nr.254/2022 pentru modificarea și completarea Legii fondului funciar nr.18/1991 și a altor acte normative",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23342",
+   "verificat": true
+  },
+  {
+   "id": "cd37559",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "12:14",
+   "pentru": 229,
+   "contra": 0,
+   "abtineri": 5,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37559&idl=1",
+   "grupuri": {
+    "PSD": [
+     81,
+     0,
+     0
+    ],
+    "AUR": [
+     46,
+     0,
+     0
+    ],
+    "PNL": [
+     29,
+     0,
+     0
+    ],
+    "USR": [
+     28,
+     0,
+     0
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     9,
+     0,
+     0
+    ],
+    "UPR": [
+     7,
+     0,
+     5
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare completarea Legii nr.108/1999, în sensul instituirii unei excepții de la prevederile art.18 lit.c), astfel încât, în cazul în care sunt sesizate fapte de hărțuire la locul de muncă, inspectorii de muncă să nu aibă obligația de a păstra confidențialitatea asupra identității persoanei care a formulat sesizarea, în cazul existenței acordului prealabil al acesteia, în scopul realizării verificărilor necesare constatării situației existente la locul de muncă al persoanei care semnalează că este victima unor asemenea fapte.",
+   "tip": "adoptare",
+   "numar": "PL 81/2026",
+   "titlu": "privind completarea art.18 din Legea nr.108/1999 pentru înființarea și organizarea Inspecției Muncii",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22989",
+   "verificat": true
+  },
+  {
+   "id": "cd37558",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "12:02",
+   "pentru": 156,
+   "contra": 0,
+   "abtineri": 84,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37558&idl=1",
+   "grupuri": {
+    "PSD": [
+     2,
+     0,
+     76
+    ],
+    "AUR": [
+     47,
+     0,
+     0
+    ],
+    "PNL": [
+     30,
+     0,
+     0
+    ],
+    "USR": [
+     34,
+     0,
+     0
+    ],
+    "SOS RO": [
+     1,
+     0,
+     7
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     8,
+     0,
+     1
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea Legii nr.227/2015. Soluțiile legislative preconizate au în vedere calcularea contribuțiilor de asigurări sociale și a contribuțiilor de asigurări sociale de sănătate, în situația veniturilor obținute în baza contractelor individuale de muncă cu timp parțial, cu luarea în considerare a venitului efectiv realizat în luna pentru care se datorează asemenea contribuții, iar nu prin raportare la nivelul salariului de bază minim brut pe țară",
+   "tip": "adoptare",
+   "numar": "PL 352/2023",
+   "titlu": "pentru modificarea Legii nr.227/2015 privind Codul fiscal",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=20661",
+   "verificat": true
+  },
+  {
+   "id": "cd37557",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "12:01",
+   "pentru": 141,
+   "contra": 0,
+   "abtineri": 47,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37557&idl=1",
+   "grupuri": {
+    "PSD": [
+     82,
+     0,
+     1
+    ],
+    "PNL": [
+     21,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     0,
+     34
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     9,
+     0,
+     0
+    ],
+    "UPR": [
+     0,
+     0,
+     12
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Ordonanței de urgență a Guvernului nr.196/2005. Proiectul vizează stabilirea calculării contribuțiilor pentru neîndeplinirea obiectivelor de returnare începând cu anul 2025, în scopul de a oferi sistemului de garanție – returnare posibilitatea de funcționa la capacitate maximă. De asemenea, administratorul sistemului de garanție-returnare va avea obligații declarative față de Administrația Fondului pentru Mediu, stabilind un raport de drept material fiscal începând cu data de 25 iulie 2024.",
+   "tip": "adoptare",
+   "numar": "PL 51/2025",
+   "titlu": "LEGE privind aprobarea Ordonanței de urgență a Guvernului nr.154/2024 pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.196/2005 privind Fondul pentru mediu, precum și pentru completarea art.10 din Legea nr. 249/2015 privind modalitatea de gestionare a ambalajelor și a deșeurilor de ambalaje",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22227",
+   "verificat": true
+  },
+  {
+   "id": "cd37556",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:47",
+   "pentru": 214,
+   "contra": 0,
+   "abtineri": 3,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37556&idl=1",
+   "grupuri": {
+    "PSD": [
+     81,
+     0,
+     1
+    ],
+    "AUR": [
+     48,
+     0,
+     0
+    ],
+    "PNL": [
+     1,
+     0,
+     0
+    ],
+    "USR": [
+     33,
+     0,
+     1
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     9,
+     0,
+     0
+    ],
+    "UPR": [
+     12,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea art.224 din Legea nr.95/2006, precum și modificarea și completarea Legii nr.227/2015, în sensul menținerii scutirii de la plata contribuției de asigurări sociale de sănătate (CASS) pentru mamele aflate în concediu de creștere copil.",
+   "tip": "adoptare",
+   "numar": "PL 507/2025",
+   "titlu": "Lege pentru modificarea și completarea art.224 din Legea nr.95/2006 privind reforma în domeniul sănătății, precum și pentru modificarea și completarea Legii nr.227/2015 privind Codul fiscal",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22790",
+   "verificat": true
+  },
+  {
+   "id": "cd37555",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:43",
+   "pentru": 215,
+   "contra": 0,
+   "abtineri": 2,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37555&idl=1",
+   "grupuri": {
+    "PSD": [
+     79,
+     0,
+     0
+    ],
+    "AUR": [
+     47,
+     0,
+     0
+    ],
+    "PNL": [
+     2,
+     0,
+     0
+    ],
+    "USR": [
+     34,
+     0,
+     1
+    ],
+    "SOS RO": [
+     7,
+     0,
+     0
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea art.224 din Legea nr.95/2006, precum și modificarea și completarea Legii nr.227/2015 privind Codul fiscal, în sensul eliminării obligației de plată a contribuției de asigurări sociale de sănătate (CASS) pentru veteranii și văduvele de război, invalizii, foștii deținuți politici, precum și pentru personalul monahal - călugări și călugărițe.",
+   "tip": "adoptare",
+   "numar": "PL 506/2025",
+   "titlu": "Lege pentru modificarea și completarea art.224 din Legea nr.95/2006 privind reforma în domeniul sănătății, precum și pentru modificarea și completarea Legii nr.227/2015 privind Codul fiscal",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22789",
+   "verificat": true
+  },
+  {
+   "id": "cd37554",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:37",
+   "pentru": 229,
+   "contra": 16,
+   "abtineri": 1,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37554&idl=1",
+   "grupuri": {
+    "PSD": [
+     79,
+     0,
+     0
+    ],
+    "AUR": [
+     46,
+     0,
+     0
+    ],
+    "PNL": [
+     32,
+     0,
+     0
+    ],
+    "USR": [
+     34,
+     1,
+     0
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     15,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     0,
+     1
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Propunerea legislativă are ca obiect de reglementare completarea Ordonanței de urgență a Guvernului nr.195/2002, în scopul limitării accesului șoferilor începători la vehicule ale căror motoare depășesc raportul putere/masă de 0,075 kW/kg.",
+   "tip": "adoptare",
+   "numar": "PL 555/2025",
+   "titlu": "pentru completarea Ordonanței de urgență nr.195/2002 privind circulația pe drumurile publice",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=22850",
+   "verificat": true
+  },
+  {
+   "id": "cd37553",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:36",
+   "pentru": 243,
+   "contra": 0,
+   "abtineri": 0,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37553&idl=1",
+   "grupuri": {
+    "PSD": [
+     79,
+     0,
+     0
+    ],
+    "AUR": [
+     46,
+     0,
+     0
+    ],
+    "PNL": [
+     32,
+     0,
+     0
+    ],
+    "USR": [
+     32,
+     0,
+     0
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare aprobarea Programului național de dezvoltare și susținere a industriei alimentare INVESTALIM, în vederea stimulării investițiilor în județele cu resurse agricole sau în județele mai puțin dezvoltate. Proiectul urmărește susținerea modernizării tehnologice a capacităților de producție existente, pentru a preveni închiderea acestora, asigurarea unui consum sănătos pentru populație, cu bunuri alimentare de calitate, prin acordarea de granturi pentru susținerea financiară a investițiilor pentru producția internă de bunuri alimentare prin investiții noi de tip greenfietd, brevete, licențe și alte drepturi de proprietate intelectuală. Investițiile…",
+   "tip": "adoptare",
+   "numar": "PL 554/2023",
+   "titlu": "pentru aprobarea Ordonanței de urgențã a Guvernului nr.65/2023 pentru aprobarea Programului național de dezvoltare și susținere a industriei alimentare INVESTALIM aferent perioadei 2023-2026",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=21166",
+   "verificat": true
+  },
+  {
+   "id": "cd37552",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:35",
+   "pentru": 237,
+   "contra": 0,
+   "abtineri": 6,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37552&idl=1",
+   "grupuri": {
+    "PSD": [
+     79,
+     0,
+     0
+    ],
+    "AUR": [
+     47,
+     0,
+     0
+    ],
+    "PNL": [
+     29,
+     0,
+     0
+    ],
+    "USR": [
+     34,
+     0,
+     0
+    ],
+    "SOS RO": [
+     8,
+     0,
+     0
+    ],
+    "UDMR": [
+     15,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     7,
+     0,
+     6
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Legii nr.126/2018, prin transpunerea în legislația națională a prevederilor art.12 din Directiva (UE) 2023/2864 a Parlamentului European și a Consiliului din 13 decembrie 2023 de modificare a anumitor directive în ceea ce privește înființarea și funcționarea punctului unic de acces european, precum și a dispozițiilor Directivei (UE) 2024/790 a Parlamentului European și a Consiliului din 28 februarie 2024 de modificare a Directivei 2014/65/UE privind piețele instrumentelor financiare, având în vedere obligațiile ce revin României, în calitate de stat membru al Uniunii Europene.",
+   "tip": "adoptare",
+   "numar": "PL 290/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.126/2018 privind piețele de instrumente financiare",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23176",
+   "verificat": true
+  },
+  {
+   "id": "cd37551",
+   "camera": "Cameră",
+   "data": "2026-12-09",
+   "ora": "11:35",
+   "pentru": 240,
+   "contra": 0,
+   "abtineri": 0,
+   "url": "https://www.cdep.ro/ords/pls/steno/evot2015.nominal?idv=37551&idl=1",
+   "grupuri": {
+    "PSD": [
+     78,
+     0,
+     0
+    ],
+    "AUR": [
+     46,
+     0,
+     0
+    ],
+    "PNL": [
+     31,
+     0,
+     0
+    ],
+    "USR": [
+     33,
+     0,
+     0
+    ],
+    "SOS RO": [
+     7,
+     0,
+     0
+    ],
+    "UDMR": [
+     14,
+     0,
+     0
+    ],
+    "Minorități": [
+     11,
+     0,
+     0
+    ],
+    "UPR": [
+     13,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "rezultat": "Adoptat",
+   "stadiu": "lege trimisa la promulgare",
+   "obiect": "Proiectul de lege are ca obiect de reglementare modificarea și completarea Legii nr.209/2019, în vederea instituirii obligației prestatorilor de servicii de plată care oferă servicii de retragere de numerar prin intermediul unui distribuitor automat de numerar - ATM de a pune la dispoziția utilizatorilor, prin interfața acestora, posibilitatea de a retrage sume personalizate, chiar și atunci când utilizează astfel de terminale operate de altă bancă decât cea emitentă a cardului.",
+   "tip": "adoptare",
+   "numar": "PL 646/2026",
+   "titlu": "pentru modificarea și completarea Legii nr.209/2019 privind serviciile de plată și pentru modificarea unor acte normative",
+   "fisa": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?cam=2&idp=23573",
+   "verificat": true
+  },
+  {
+   "id": "seee7b5967-b238-4458-872a-92be7df19fa0",
+   "camera": "Senat",
+   "data": "2026-12-09",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L660/2026",
+   "titlu": "Proiect de lege privind abilitarea Guvernului de a emite ordonanțe",
+   "pentru": 70,
+   "contra": 23,
+   "abtineri": 1,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     26,
+     0,
+     0
+    ],
+    "PNL": [
+     1,
+     11,
+     0
+    ],
+    "PSD": [
+     34,
+     0,
+     0
+    ],
+    "UDMR": [
+     6,
+     0,
+     0
+    ],
+    "USR": [
+     0,
+     12,
+     0
+    ],
+    "Neafiliați": [
+     3,
+     0,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=ee7b5967-b238-4458-872a-92be7df19fa0",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=28113&pos=0&NR=L660&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sefa3ef088-995c-40c8-9576-51346e265c04",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L609/2026",
+   "titlu": "Propunere legislativă privind reglementarea comercializării sării destinate consumului uman, precum și pentru modificarea alin.(2) al art.6 din Ordonanța Guvernului nr.21/1992 privind protecția consumatorilor, cu modificările și completările ulterioare",
+   "pentru": 75,
+   "contra": 28,
+   "abtineri": 2,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     0,
+     26,
+     1
+    ],
+    "PNL": [
+     13,
+     0,
+     1
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     7,
+     0,
+     0
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     3,
+     2,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=fa3ef088-995c-40c8-9576-51346e265c04",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27954&pos=0&NR=L609&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sed80b7391-7fe6-410b-b865-885f280557d1",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L607/2026",
+   "titlu": "Propunere legislativă pentru modificarea Legii nr.21/1991 a cetățeniei române",
+   "pentru": 108,
+   "contra": 0,
+   "abtineri": 0,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     27,
+     0,
+     0
+    ],
+    "PNL": [
+     14,
+     0,
+     0
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=d80b7391-7fe6-410b-b865-885f280557d1",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27951&pos=0&NR=L607&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sec5bd3037-6d9c-4e25-a1aa-dbd7cce123a7",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L615/2026",
+   "titlu": "Proiect de lege pentru ratificarea Acordului de parteneriat și cooperare consolidat între Uniunea Europeană și statele membre ale acesteia, pe de o parte, și Republica Kârgâză, pe de altă parte, semnat la Bruxelles, la 25 iunie 2024",
+   "pentru": 106,
+   "contra": 1,
+   "abtineri": 0,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     26,
+     0,
+     0
+    ],
+    "PNL": [
+     15,
+     0,
+     0
+    ],
+    "PSD": [
+     35,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     6,
+     1,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=c5bd3037-6d9c-4e25-a1aa-dbd7cce123a7",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=28029&pos=0&NR=L615&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "seb1b789f1-15b7-4806-8df9-5f879573ccbf",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L605/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea art.146 din Legea nr.227/2015 privind Codul fiscal",
+   "pentru": 61,
+   "contra": 37,
+   "abtineri": 5,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     22,
+     0,
+     2
+    ],
+    "PNL": [
+     14,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     35,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     2,
+     2,
+     3
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=b1b789f1-15b7-4806-8df9-5f879573ccbf",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27987&pos=0&NR=L605&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "seaf92d3a2-3ddc-4bba-88e5-6125a9137d57",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L606/2026",
+   "titlu": "Propunere legislativă pentru modificarea Ordonanței Guvernului nr.84/2001 privind înființarea, organizarea și funcționarea serviciilor publice comunitare de evidență a persoanelor",
+   "pentru": 31,
+   "contra": 40,
+   "abtineri": 36,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     0,
+     0,
+     26
+    ],
+    "PNL": [
+     14,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     36,
+     0
+    ],
+    "UDMR": [
+     0,
+     0,
+     8
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     1,
+     4,
+     2
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=af92d3a2-3ddc-4bba-88e5-6125a9137d57",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27950&pos=0&NR=L606&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "seaef65769-47ec-47e4-b569-38b47c1c84bb",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L625/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea art.65 din Legea nr.448/2006 privind protecția și promovarea drepturilor persoanelor cu handicap",
+   "pentru": 66,
+   "contra": 2,
+   "abtineri": 38,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     26,
+     0,
+     0
+    ],
+    "PNL": [
+     13,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     0,
+     36
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     3,
+     2,
+     2
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=aef65769-47ec-47e4-b569-38b47c1c84bb",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27965&pos=0&NR=L625&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sea20dca71-77cd-45f3-8dd0-3b6de7766ce8",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L630/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.207/2015 privind Codul de procedură fiscală",
+   "pentru": 65,
+   "contra": 38,
+   "abtineri": 2,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     24,
+     0,
+     1
+    ],
+    "PNL": [
+     14,
+     0,
+     0
+    ],
+    "PSD": [
+     0,
+     35,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     16,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     3,
+     3,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=a20dca71-77cd-45f3-8dd0-3b6de7766ce8",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27973&pos=0&NR=L630&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "sea07db4fa-829b-45c6-a6eb-d323ca7efdff",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L610/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legii nr.148/2000 privind publicitatea",
+   "pentru": 68,
+   "contra": 29,
+   "abtineri": 11,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     26,
+     0,
+     1
+    ],
+    "PNL": [
+     1,
+     12,
+     1
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     0,
+     8
+    ],
+    "USR": [
+     0,
+     16,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     1,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=a07db4fa-829b-45c6-a6eb-d323ca7efdff",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27955&pos=0&NR=L610&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se4e26eb65-9075-4892-a64c-1f4c47889b87",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "respingere",
+   "numar": "L585/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Legea nr.227/2015 privind Codul fiscal",
+   "pentru": 68,
+   "contra": 25,
+   "abtineri": 13,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     27,
+     0,
+     0
+    ],
+    "PNL": [
+     0,
+     0,
+     13
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     8,
+     0
+    ],
+    "USR": [
+     0,
+     16,
+     0
+    ],
+    "Neafiliați": [
+     5,
+     1,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=4e26eb65-9075-4892-a64c-1f4c47889b87",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27924&pos=0&NR=L585&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se32276510-e646-4311-90b1-d5ec244d01fb",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L637/2026",
+   "titlu": "Propunere legislativă pentru modificarea și completarea Ordonanței de urgență a Guvernului nr.60/2019 privind reglementarea unor măsuri pentru stingerea unor obligații fiscale și bugetare, precum și unele măsuri referitoare la obligațiile de plată aferente împrumuturilor din venituri din privatizare și împrumuturilor contractate de statul român de la instituții de credit și subîmprumutate operatorilor economici",
+   "pentru": 43,
+   "contra": 56,
+   "abtineri": 9,
+   "rezultat": "Respins",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     3,
+     24,
+     0
+    ],
+    "PNL": [
+     0,
+     14,
+     0
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     0,
+     0,
+     8
+    ],
+    "USR": [
+     0,
+     16,
+     0
+    ],
+    "Neafiliați": [
+     4,
+     2,
+     1
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=32276510-e646-4311-90b1-d5ec244d01fb",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27981&pos=0&NR=L637&AN=2026",
+   "verificat": true
+  },
+  {
+   "id": "se0fac4208-ec9f-4557-bd2e-81b804898ecd",
+   "camera": "Senat",
+   "data": "2026-12-07",
+   "ora": "",
+   "tip": "adoptare",
+   "numar": "L594/2026",
+   "titlu": "Propunere legislativă privind instituirea unei scheme de ajutor de minimis pentru susținerea apicultorilor",
+   "pentru": 106,
+   "contra": 0,
+   "abtineri": 0,
+   "rezultat": "Adoptat",
+   "stadiu": "",
+   "obiect": "",
+   "grupuri": {
+    "AUR": [
+     25,
+     0,
+     0
+    ],
+    "PNL": [
+     15,
+     0,
+     0
+    ],
+    "PSD": [
+     36,
+     0,
+     0
+    ],
+    "UDMR": [
+     8,
+     0,
+     0
+    ],
+    "USR": [
+     15,
+     0,
+     0
+    ],
+    "Neafiliați": [
+     7,
+     0,
+     0
+    ]
+   },
+   "url": "https://www.senat.ro/VoturiPlenDetaliu.aspx?AppID=0fac4208-ec9f-4557-bd2e-81b804898ecd",
+   "fisa": "https://www.senat.ro/Legis/Lista.aspx?cod=27938&pos=0&NR=L594&AN=2026",
+   "verificat": true
+  }
+ ]
+}
