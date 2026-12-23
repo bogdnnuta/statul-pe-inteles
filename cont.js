@@ -1,4 +1,4 @@
-// Contul: intrare cu Google, „Știrile mele”, articole salvate, „Parlamentarii mei”. Datele stau în Supabase, tabelul „salvate”.
+// Contul: intrare cu Google sau cu un cod primit pe email, „Știrile mele”, articole salvate, „Parlamentarii mei”. Datele stau în Supabase, tabelul „salvate”.
 // Fără cont totul merge ca înainte; lista de la „Ce urmărești” rămâne pe dispozitiv.
 {
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -60,13 +60,30 @@ function cere(t,dupa){if(!on)return;const o=$('cod');
   o.innerHTML=`<div class="cd1"><div class="inch0"><button class="inch" data-x>Închide</button></div><h2 id="codt">Intră în cont</h2><p>${esc(t||'Contul ține minte ce urmărești, pe orice dispozitiv.')}</p>
 <ul><li>Știrile din subiectele alese de tine</li><li>Articole salvate, cu notițe</li><li>Voturile parlamentarilor din județul tău</li></ul>
 <label class="cd-a"><input type="checkbox" id="coda"><span>Am cel puțin 16 ani și sunt de acord ca lista mea să fie păstrată în cont. Lista poate sugera ce te interesează politic.</span></label>
-<button class="cd-g" id="codg" aria-describedby="code">${GG}<span>Continuă cu Google</span></button><p class="rau1" id="code" role="alert"></p>
+<button class="cd-g" id="codg" aria-describedby="code">${GG}<span>Continuă cu Google</span></button>${G.email?'<p class="cd-s"><span>sau</span></p><form id="codm" novalidate></form>':''}<p class="rau1" id="code" role="alert"></p>
 <p class="note">Tot restul site-ului merge și fără cont. <a href="#confidentialitate" data-x>Ce păstrăm și cum ștergi</a></p></div>`;
-  $('codg').onclick=async()=>{const e=$('code'),b=$('codg');if(!$('coda').checked){e.textContent='Bifează întâi acordul de mai sus.';$('coda').focus();return}
+  const acord=()=>{if($('coda').checked)return true;$('code').textContent='Bifează întâi acordul de mai sus.';$('coda').focus()};
+  if(G.email)email(acord,dupa);
+  $('codg').onclick=async()=>{const e=$('code'),b=$('codg');if(!acord())return;
     b.disabled=true;e.textContent='';ses.pune('cont-inapoi',location.hash||'#acasa');ses.pune('cont-dupa',dupa??null);
     try{await auth();const{error}=await A.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname.replace(/index\.html$/,''),queryParams:{prompt:'select_account'}}});if(error)throw error}
     catch{b.disabled=false;e.textContent='Nu am putut deschide pagina Google. Încearcă din nou.'}};
   if(!o.open)o.showModal()}
+// Intrarea cu email: adresa, apoi codul primit. Nu există parolă.
+function email(acord,dupa){const f=$('codm'),e=$('code'),fara='Nu am putut trimite codul. Încearcă din nou.';let adresa='',gata=0;
+  const pas1=()=>{f.innerHTML='<label for="codi">Adresa ta de email</label><input type="email" id="codi" autocomplete="email" inputmode="email" maxlength="254"><button class="da2">Trimite-mi un cod</button>';$('codi').value=adresa;f.onsubmit=async ev=>{ev.preventDefault();adresa=$('codi').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(adresa)){e.textContent='Verifică adresa de email.';$('codi').focus();return}
+    if(!acord())return;if(await trimiteCod(f.querySelector('.da2')))pas2()}};
+  const trimiteCod=async b=>{b.disabled=true;e.textContent='';try{await auth();const{error}=await A.signInWithOtp({email:adresa,options:{shouldCreateUser:true}});if(error)throw error;gata=Date.now()+6e4;return true}
+    catch(x){e.textContent=x?.status==429?'Ai cerut prea multe coduri. Mai așteaptă un minut și încearcă din nou.':fara}finally{b.disabled=false}};
+  const pas2=()=>{f.innerHTML='<p id="codt2" role="status"></p><label for="codc">Codul din email</label><input id="codc" inputmode="numeric" autocomplete="one-time-code" maxlength="12"><button class="da2">Intră în cont</button><div class="cd-l"><button type="button" class="leg1" id="codr">Trimite alt cod</button><button type="button" class="leg1" id="cods">Schimbă adresa</button></div>';
+    $('codt2').textContent=`Am trimis un cod la ${adresa}. Dacă nu îl vezi, caută și în spam.`;$('codc').focus();$('cods').onclick=()=>{e.textContent='';pas1();$('codi').focus()};
+    $('codr').onclick=async ev=>{const s=Math.ceil((gata-Date.now())/1e3);if(s>0){e.textContent=`Poți cere alt cod peste ${de(s,'secunde','secundă')}.`;return}if(await trimiteCod(ev.target)){$('codt2').textContent=`Am trimis alt cod la ${adresa}. Cel vechi nu mai merge.`;$('codc').value='';$('codc').focus()}};
+    f.onsubmit=async ev=>{ev.preventDefault();const token=$('codc').value.replace(/\D/g,''),b=f.querySelector('.da2');if(token.length<6){e.textContent='Scrie codul întreg din email.';$('codc').focus();return}
+      b.disabled=true;e.textContent='';ses.pune('cont-dupa',dupa??null);
+      try{const{error}=await A.verifyOtp({email:adresa,token,type:'email'});if(error)throw error;$('cod').close()}
+      catch(x){ses.pune('cont-dupa',null);b.disabled=false;e.textContent=x?.status==429?'Prea multe încercări. Mai așteaptă câteva minute.':x?.status>=400&&x.status<500?'Codul e greșit sau a expirat. Verifică-l ori cere altul.':'Contul nu răspunde acum. Încearcă din nou.'}}};
+  pas1()}
 $('cod').onclick=e=>{if(e.target==$('cod')||e.target.closest('[data-x]'))$('cod').close()};
 
 /* ---------- Salvarea articolelor ---------- */
@@ -129,6 +146,7 @@ window.CONT={on,get u(){return u},subiecte,card,cere,
     for(const c of[...M.keys()])if(URMF.includes(rupe(c)[0])&&!a.has(c))scoate(c)}};
 if(G.operator&&G.contact)for(const i of['cfo','cfc']){const o=$(i);if(i=='cfo')o.textContent=G.operator;else{o.textContent=G.contact;o.href='mailto:'+G.contact}}
 if(on){
+  if(G.email)document.querySelectorAll('[data-em]').forEach(x=>x.hidden=false);
   if(localStorage.getItem(SES)||/[?&](code|error)=/.test(location.search))addEventListener('load',porneste);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&u&&Date.now()-ultima>6e4)aduce().catch(()=>{})})}
 addEventListener('pagina',e=>{if(e.detail!='cont')noi=null;pagina()});
