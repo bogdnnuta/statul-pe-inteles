@@ -1,0 +1,38 @@
+# Preia titlurile de știri din două în două ore și le pune pe site.
+name: Știri
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+      timezone: 'Europe/Bucharest'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: stiri
+jobs:
+  stiri:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Preia titlurile
+        run: |
+          mkdir "$RUNNER_TEMP/lucru"; cp actualizare/*.py "$RUNNER_TEMP/lucru"; cd "$RUNNER_TEMP/lucru"
+          # istoricul notelor stă pe ramura „istoric”, cu o singură versiune, ca depozitul să nu crească
+          git -C "$GITHUB_WORKSPACE" fetch -q --depth 1 origin istoric
+          git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:bias_istoric.json > bias_istoric.json
+          python3 preia_stiri.py
+          python3 verifica.py stiri.json "$GITHUB_WORKSPACE/stiri.json"
+      - name: Salvează
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cp "$RUNNER_TEMP/lucru/stiri.json" stiri.json
+          git add stiri.json; git commit -qm 'Știri noi'
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done; [ "$ok" = 1 ]
+          b=$(git hash-object -w "$RUNNER_TEMP/lucru/bias_istoric.json"); t=$(printf '100644 blob %s\tbias_istoric.json\n' "$b" | git mktree)
+          git push -qf origin "$(git commit-tree "$t" -m 'Istoricul notelor'):refs/heads/istoric"
+          # o urcare făcută de robot nu reconstruiește singură site-ul
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
