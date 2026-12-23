@@ -10,7 +10,7 @@ const SES='cont-sesiune';
 let A=null,u=null,M=new Map(),Q=new Map(),stare='',ultima=0,merge=null,P=null,catev=8,noi=null;
 const ch=(f,i)=>f+'|'+i,rupe=c=>[c.slice(0,c.indexOf('|')),c.slice(c.indexOf('|')+1)];
 const tine=()=>{if(u)mem.pune('cont-lista',{uid:u.id,l:[...M],q:[...Q]})};
-const anunta=()=>{dispatchEvent(new Event('cont'));butoane();pagina()};
+const anunta=()=>{const n=$('ul-n');if(n)n.textContent=u?'Lista se păstrează în contul tău':'Lista rămâne doar în browserul acesta';dispatchEvent(new Event('cont'));butoane();pagina()};
 const spune=t=>{stare=t;const o=$('cos');if(o)o.textContent=t};
 
 /* ---------- Legătura cu Supabase ---------- */
