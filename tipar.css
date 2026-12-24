@@ -1,0 +1,97 @@
+/* Forma „tipărită”: linii de cerneală în loc de cutii, ca într-un document oficial.
+   Se încarcă ultimul. Reguli: 1) chenar are doar ce se apasă sau se completează; 2) ce e ales se vede prin cerneală, nu prin verde;
+   3) verdele înseamnă legătură sau pasul următor; 4) se mișcă doar ce arată o schimbare. */
+:root{--lat:272px;--fund:var(--bg);--cer:light-dark(#0c1a2b,#e6eef4);--mers:cubic-bezier(.2,0,0,1)}
+
+/* ---------- Cadrul ---------- */
+main{border:0;border-radius:0;min-height:calc(100dvh - 48px)}.tb{border-bottom:1px solid var(--line)}
+.lat{background:light-dark(#f3f5f6,#091220);border-right:1px solid var(--line);padding:0 0 12px;scrollbar-width:thin}.lat-inchis .lat{left:-30px}
+.lat .brand{height:48px;flex:none;margin:0;padding:0 20px;border-bottom:1px solid var(--line)}
+.lat-cauta{min-height:48px;margin:0 0 12px;padding:0 20px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-size:16px}.lat-cauta:hover{background:var(--soft)}
+.lat-a{min-height:42px;padding:6px 20px;gap:12px;border-radius:0;font-size:17px;color:var(--ink)}.lat-a[aria-current]{font-weight:600}.lat-activ,.lat-a:hover .lat-activ{background:none;border-radius:0;border-left:4px solid var(--cer)}.lat-a:not([aria-current]):hover span{text-decoration:underline;text-underline-offset:4px}
+.lat-jos{padding:16px 20px 0}.cup,.cup ul{list-style:none;margin:0;padding:0}.cup{margin:0 0 14px 47px;border-left:1px solid var(--line)}
+.lat .cup a{display:block;padding:6px 16px;font-size:16px;line-height:22px;color:var(--dim)}.lat .cup a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.lat .cup .des{color:var(--ink);font-weight:600}.cup ul{margin-bottom:8px}.lat .cup ul a{padding:5px 16px 5px 28px;font-size:15px}
+.lat .cup a[aria-current]{color:var(--ink);font-weight:600;background:linear-gradient(var(--cer),var(--cer)) 0 0/3px 100% no-repeat}
+@media(min-width:861px){#con,.lat-inchis #con{padding-right:0;padding-bottom:0}.lat-inchis #con{padding-left:0}html:not(.lat-inchis) :is(.file,.sfile){display:none}.band{padding-left:48px;padding-right:48px}.ax-in{padding:0 48px}.sfile,.file{padding-left:48px;padding-right:48px}}
+.file a[aria-current]{border-color:var(--cer);font-weight:600}.sfile .in{gap:24px;border-bottom:1px solid var(--line)}.sfile a,.sfile a[aria-current]{padding:10px 0;background:none;border-radius:0;color:var(--dim)}.sfile a[aria-current]{color:var(--ink);font-weight:600;background:linear-gradient(var(--cer),var(--cer)) 0 100%/100% 3px no-repeat}
+
+/* ---------- Capul paginii: linia dublă de tipar ---------- */
+main h1{position:relative;padding-top:22px;font-size:clamp(34px,3.7vw,54px);line-height:1.12;letter-spacing:-.012em}
+main h1:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:7px;border-top:4px solid var(--cer);border-bottom:1px solid var(--cer);box-sizing:border-box}
+main h1+.big{margin-top:12px;font-size:20px;line-height:30px}#ac-h h1{padding:0;letter-spacing:0;line-height:1.1}#ac-h h1:before{content:none}
+.cap-c{border:0;padding-top:22px;overflow:visible}main .cap-c h1{padding:0;font-size:clamp(34px,3.7vw,54px);line-height:1.12;position:static}.cap-c .big{font-size:20px;line-height:30px}.cap-f{height:112px;width:220px}.cap-f img{width:100%;height:100%;object-fit:cover}.cap+.band .in{border:0!important;padding-top:0!important}
+
+/* ---------- Butoane ---------- */
+button{border-color:var(--gri);transition:background-color .12s,border-color .12s,color .12s}button:hover{background:none;border-color:var(--cer)}button:active:not(:disabled){translate:0 1px}
+.bt1{border-color:var(--gri)}button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--cer);border-color:var(--cer);color:var(--bg)}:is(.da1,.da2,.lg-j .da1,.av .da1):hover{background:light-dark(#0b5a54,#138a80);border-color:transparent}
+/* Vederi și filtre: text cu o linie sub ce e ales */
+.fil{gap:0 26px;border-bottom:1px solid var(--line)}.fil button,.fil.bz-t button,#stv button{min-height:46px;padding:9px 0;border:0;border-radius:0;font-size:17px;font-weight:500;color:var(--dim);background:none}.fil button:hover{color:var(--ink)}
+.fil [aria-pressed=true],.fil [aria-pressed=true]:hover,.fil:has(.pil) [aria-pressed=true]{color:var(--ink);background:none;font-weight:600}.fil .pil{background:linear-gradient(var(--cer),var(--cer)) 0 100%/100% 3px no-repeat;border-radius:0;box-shadow:none}.fil:not(:has(.pil)) [aria-pressed=true]{background:linear-gradient(var(--cer),var(--cer)) 0 100%/100% 3px no-repeat}
+.fil.bz-t button{font-size:19px;min-height:52px}.st-r{border-bottom:1px solid var(--line)}.st-r .fil{border:0}#stfb{border:0;background:none}.csb [aria-pressed=true]{color:var(--ink);background:none}.note{font-size:16px;line-height:24px}.nab{white-space:nowrap}
+
+/* ---------- Alegeri mari: rubrici cu linii, nu cartonașe ---------- */
+.ax-t,.lg-r,.dm-g{gap:0;border-top:1px solid var(--cer);border-bottom:1px solid var(--line)}
+.ax-t button,.lg-r button,.dm-k,.dm-k.c4,.dm-k.gata{border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:var(--ink);padding:20px;background:linear-gradient(var(--gri),var(--gri)) 0 0/0 4px no-repeat;transition:background-size .24s var(--mers)}
+:is(.ax-t,.lg-r,.dm-g)>button:first-child{border-left:0}:is(.ax-t,.lg-r,.dm-g)>button:hover{background:linear-gradient(var(--gri),var(--gri)) 0 0/100% 4px no-repeat}
+:is(.ax-t,.lg-r,.dm-g)>[aria-pressed=true],:is(.ax-t,.lg-r,.dm-g)>[aria-pressed=true]:hover{background:linear-gradient(var(--cer),var(--cer)) 0 0/100% 5px no-repeat var(--soft);color:var(--ink)}
+:is(.ax-t,.lg-r)>[aria-pressed=true] :is(svg,span),:is(.ax-t,.lg-r) :is(svg,span){stroke:var(--ink);color:var(--dim)}.ax-t b,.lg-r b{font-size:19px;line-height:25px}.dm-g [aria-pressed=true] span,.dm-k span{color:var(--dim)}
+.ax-t button{align-items:start;align-content:start;min-height:112px}.lg-r button{min-height:136px}
+.bz-e{gap:0 32px}.bz-k{border:0;border-top:1px solid var(--line);border-radius:0;padding:16px 0;background:none}.bz-k:hover{border-color:var(--cer)}.bz-k[aria-pressed=true],.bz-k[aria-pressed=true]:hover{background:linear-gradient(var(--cer),var(--cer)) 0 0/100% 4px no-repeat;color:var(--ink);border-color:var(--cer)}.bz-k b:before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;border:1.5px solid var(--dim);vertical-align:-2px;box-sizing:border-box}.bz-k[aria-pressed=true] b:before{background:var(--cer) content-box;padding:2px;border-color:var(--cer)}.bz-k[aria-pressed=true] small{color:var(--dim)}
+.tmp,.col{gap:1px;background:var(--gri)}.tmp{border:1px solid var(--gri)}.tmp button,.tmp .col button{border:0;border-radius:0;background:var(--bg);padding-top:20px;padding-bottom:20px}.tmp button:hover{background:var(--soft)}.tmp b{font:500 21px/28px "IBM Plex Serif",Georgia,serif}.tmp button[aria-pressed=true]{background:var(--cer)}#alte button{border:0}
+.ep-a{gap:0;border-bottom:1px solid var(--line)}.ep-a button{border:0;border-top:5px solid var(--line);border-left:1px solid var(--line);border-radius:0;padding:14px}.ep-a button:first-child{border-left:0}.ep-a [aria-pressed=true],.ep-a [aria-pressed=true]:hover{background:var(--cer);color:var(--bg);border-left-color:var(--cer)}.ep-a [aria-pressed=true] :is(span,svg){color:var(--bg)}
+.nv a,.ac-tr a,.ax-q a{border:0;border-top:1px solid var(--line);border-radius:0;padding-left:0;padding-right:0}.nv a:hover,.ax-q a:hover{background:none;border-color:var(--cer)}.ax-q{gap:0 32px}
+/* Cuvinte grele: arată ca un dicționar */
+.cc-l{gap:0 40px;grid-template-columns:repeat(3,minmax(0,1fr))}.cc{background:none;border-radius:0}.cc h3 button,.cc h3 button:hover{box-shadow:none;border-top:1px solid var(--line);border-radius:0;padding:12px 0;min-height:64px;font:500 21px/28px "IBM Plex Serif",Georgia,serif}.cc h3 button:hover{border-color:var(--cer);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.cc.desc{box-shadow:none;border-top:4px solid var(--cer);border-bottom:1px solid var(--cer);margin:12px 0 20px}.cc.desc h3 button{border:0;padding:18px 0 0;font-size:32px;line-height:40px}.cc-d{padding:0 0 24px}
+
+/* ---------- Panouri: o linie de cerneală sus, fără fundal ---------- */
+.ep-d,.pa-c,.is-c,.av,.dm-d,.id-q,.ct-c,.ff-i,.fi-d,.of,.carte,.ca,.cs-c,.mei-t,.nv li.nv-1,#pr,#card{background:none;border:0;border-top:1px solid var(--cer);border-radius:0;padding:20px 0}
+.lg-c{background:none;border-left:1px solid var(--line);border-radius:0;padding:0 0 8px 40px}#pr,#card{border:0;border-left:1px solid var(--line);padding:0 0 8px 32px}.fi-d{padding-top:16px}
+.id-a>div{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0}.id-a .al{border-top:4px solid var(--cer)}.bz-pa{background:none;border-radius:0;padding:16px 0}
+.lg-r{margin-bottom:36px}.lg li [aria-current]{background:linear-gradient(var(--cer),var(--cer)) 0 0/4px 100% no-repeat;box-shadow:none;font-weight:600}.lg li button{border-radius:0}.lg li button:hover{background:none;text-decoration:underline;text-underline-offset:3px}
+#pb button[aria-pressed=true]{background:linear-gradient(var(--cer),var(--cer)) 0 0/100% 4px no-repeat;color:var(--ink);border-radius:0;border-color:var(--cer);font-weight:600}#pb button{font-size:17px;padding:14px 0}
+.dl details[open]>summary{border-left-color:var(--cer)}.bz-li{border-radius:0;background:var(--cer);color:var(--bg)}#stff{background:none;border-radius:0;padding:0 0 8px}.tm-c{background:none;border-radius:0;border-top:1px solid var(--cer);border-bottom:1px solid var(--line)}
+.pa-k li{border-radius:0}.et1,.er .et1{border:0;padding:0;margin-left:10px;font-weight:500;color:var(--act)}.er .et1{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hr{background:none}.hr path.hr-g{stroke:var(--bg);stroke-width:1}.hr-b{box-shadow:none;border:1px solid var(--cer);border-radius:0}.is-c .is-a{color:var(--ink)}.lg-x .adn-n li{border-radius:0}
+.az h2:before{content:none}.sc3,#apca svg{border-radius:0}#ap-h{background:none}.as-b{border-radius:2px}#cod,#std{border-radius:0}
+:is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea){border:1px solid var(--gri);border-radius:0}
+.fo img,.cs:hover .fo img{transition:none;transform:none}.ac-fun img,.ac-fun img.da{transform:none;transition:opacity .8s}
+
+/* ---------- Mișcarea ---------- */
+@media(prefers-reduced-motion:no-preference){
+/* O pagină nouă se așază de sus în jos: întâi linia, apoi titlul, apoi restul */
+main h1:before{animation:linie .65s var(--mers) backwards}@keyframes linie{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+main [data-v]:not(#acasa)>.band>.in>*{animation:aseaza .4s var(--mers) backwards}@keyframes aseaza{from{opacity:0;transform:translateY(14px)}}
+main [data-v]>.band>.in>:nth-child(2){animation-delay:.05s}main [data-v]>.band>.in>:nth-child(3){animation-delay:.1s}main [data-v]>.band>.in>:nth-child(4){animation-delay:.15s}main [data-v]>.band>.in>:nth-child(n+5){animation-delay:.2s}
+/* Ce tocmai ai ales apare din dreapta listei */
+:is(.lg-c,.ep-d,.is-c,.av,.cc-d,.dm-d,#card,#pr)>*{animation:intra .32s var(--mers) backwards}@keyframes intra{from{opacity:0;transform:translateX(18px)}}
+.cup li{animation:intra .3s var(--mers) backwards}.cup li:nth-child(2){animation-delay:.03s}.cup li:nth-child(3){animation-delay:.06s}.cup li:nth-child(n+4){animation-delay:.09s}
+/* Markerul trece peste rândurile din lege, unul după altul, ca o mână care subliniază */
+.pg-f>[data-i]{animation:pg-s .5s var(--mers) backwards;animation-delay:calc(.35s + var(--i,0)*.22s)}
+/* Deputații se așază în bănci; când se schimbă majoritatea, culoarea trece ca un val */
+#bz-h circle{transform-box:fill-box;transform-origin:center;animation:banca .45s var(--mers) backwards;animation-delay:calc(var(--i)*1.9ms);transition:fill .35s;transition-delay:calc(var(--i)*1.4ms)}@keyframes banca{from{opacity:0;transform:translateY(-22px)}}
+/* Barele pornesc de la zero */
+:is(.dl .vb,.bz-b,.pr .vb){transform-origin:0 50%;animation:bara .7s var(--mers) backwards}@keyframes bara{from{clip-path:inset(-8px 100% -8px 0)}to{clip-path:inset(-8px 0)}}
+/* Secțiunile se deschid lin */
+:root{interpolate-size:allow-keywords}
+:is(.sec,.itb details,.st-p,.pvf,.av-t,.lg-y,.fisa,.of1,.sl,.bz-r details)::details-content{height:0;overflow:clip;transition:height .28s var(--mers),content-visibility .28s allow-discrete}
+:is(.sec,.itb details,.st-p,.pvf,.av-t,.lg-y,.fisa,.of1,.sl,.bz-r details)[open]::details-content{height:auto}
+}
+
+@media(max-width:1200px){.ax-t button:nth-child(n+2){border-top:1px solid var(--line)}.ax-t button:nth-child(even){border-left:0}.lg-r button:nth-child(n+4){border-top:1px solid var(--line)}.lg-r button:nth-child(4){border-left:0}}
+@media(max-width:999px){.lg-c{border:0;padding:0}}
+@media(max-width:860px){
+main h1{padding-top:18px;font-size:36px}main .cap-c h1{font-size:36px}main h1+.big{font-size:18px;line-height:27px}.jos a[aria-current]{background:linear-gradient(var(--cer),var(--cer)) 0 0/100% 3px no-repeat}
+.fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px;gap:0 22px}.fil button{flex:none;white-space:nowrap}.fil.bz-t button{font-size:17px}
+#stv,.st-r .fil{margin:0;padding:0;gap:0 16px;overflow-x:auto}#stv button{flex:none;padding:9px 0;font-size:16px}#stfb{border:0}
+.ax-t button,.lg-r button,.dm-k{padding:14px 12px}.ax-t button{min-height:76px}.lg-r button{justify-items:start;text-align:left;min-height:96px}.dm-k:nth-child(3){border-left:0}.dm-k:nth-child(n+3){border-top:1px solid var(--line)}
+.cc-l{grid-template-columns:minmax(0,1fr)}.cc h3 button{min-height:56px;padding:10px 0;font-size:20px}.cc.desc h3 button{font-size:27px;line-height:34px;padding:16px 0 0}.cc-d{padding:0 0 20px}#pr,#card{border-left:0;border-top:1px solid var(--cer);padding:16px 0}
+.ep-a button:first-child{border-left:0}.cup{display:none}.hr-e{min-height:72px}
+}
+/* Județele, la vedere până alegi unul */
+.jud{list-style:none;margin:20px 0 0;padding:0;columns:5 180px;column-gap:32px}.jud[hidden]{display:none}.jud li{break-inside:avoid}
+.jud button{width:100%;min-height:44px;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;text-align:left;font:500 18px/26px "IBM Plex Serif",Georgia,serif}.jud button:hover{border-color:var(--cer);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:860px){.jud{columns:2;column-gap:20px}.jud button{font-size:17px}}
+/* Căutarea stă lângă titlu doar când are loc */
+@media(min-width:861px) and (max-width:1340px){:is(#biblioteca,#concepte) .dm-f{position:static;margin:16px 0 20px;width:auto}}
+@media(min-width:861px){.ac-cr .ac-in{padding-left:48px;padding-right:48px}}

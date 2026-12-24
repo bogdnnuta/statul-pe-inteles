@@ -52,7 +52,7 @@ function calcul(){const o=pozitii(),r=simuleaza(o,4000);r.o=o;
 const LOC=(()=>{const L=[],R=11,rs=[...Array(R)].map((_,i)=>170+i*21),sum=rs.reduce((a,b)=>a+b);let left=464;rs.forEach((r,i)=>{const n=i==R-1?left:Math.round(464*r/sum);left-=n;for(let k=0;k<n;k++){const a=Math.PI*(1-k/(n-1));L.push([a,400+r*Math.cos(a),400-r*Math.sin(a)])}});return L.sort((a,b)=>b[0]-a[0]||a[1]-b[1])})();
 const NS='http://www.w3.org/2000/svg',svg=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const suta=x=>x>0&&x<.01?'sub 1':String(Math.round(x*100)),VERD=x=>x<.03?'Foarte puțin probabil':x<.15?'Puțin probabil':x<.4?'Se poate, dar greu':x<.6?'Poate fi oricum':x<.85?'Probabil că da':'Foarte probabil că da';
-function sala(){const s=$('bz-h');if(!s.firstChild){for(const[,x,y]of LOC)s.append(svg('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:7.8}));
+function sala(){const s=$('bz-h');if(!s.firstChild){LOC.forEach(([,x,y],i)=>s.append(svg('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:7.8,style:'--i:'+i})));
     s.append(svg('line',{x1:400,x2:400,y1:0,y2:252,class:'pr'}));const t=svg('text',{x:400,y:-14,class:'pt'});t.textContent='233, pragul';s.append(t,svg('g',{id:'bz-e'}),svg('text',{x:400,y:372,class:'n'}),svg('text',{x:400,y:404,class:'m'}))}
   const G=[];for(const[p,n]of P){const d=R.da[p];if(p=='Neafiliați'){const j=Math.round(n*d);G.push([p,j,'jos',.9],[p,n-j,'sus',.25])}else G.push([p,n,d>.68?'jos':d<.32?'sus':'nu',d])}
   const r={jos:0,nu:1,sus:2};G.sort((a,b)=>r[a[2]]-r[b[2]]||b[3]-a[3]||b[1]-a[1]);const c=s.querySelectorAll('circle'),e=s.querySelector('#bz-e');e.replaceChildren();let i=0;
