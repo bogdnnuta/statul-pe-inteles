@@ -1,8 +1,9 @@
-# Preia titlurile de știri din două în două ore și le pune pe site.
+# La fiecare sfert de oră: preia titlurile, le pune pe ramura „date” și trimite notificările cerute.
+# Din două în două ore, titlurile intră și în site, ca rezervă.
 name: Știri
 on:
   schedule:
-    - cron: '23 */2 * * *'
+    - cron: '7,22,37,52 * * * *'
       timezone: 'Europe/Bucharest'
   workflow_dispatch:
 permissions:
@@ -18,21 +19,32 @@ jobs:
       - uses: actions/checkout@v7
       - name: Preia titlurile
         run: |
-          mkdir "$RUNNER_TEMP/lucru"; cp actualizare/*.py "$RUNNER_TEMP/lucru"; cd "$RUNNER_TEMP/lucru"
-          # istoricul notelor stă pe ramura „istoric”, cu o singură versiune, ca depozitul să nu crească
-          git -C "$GITHUB_WORKSPACE" fetch -q --depth 1 origin istoric
-          git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:bias_istoric.json > bias_istoric.json
-          python3 preia_stiri.py
+          L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/* "$L"
+          # ramura „date” are mereu o singură versiune, ca depozitul să nu crească
+          git fetch -q --depth 1 origin date
+          for f in bias_istoric.json anunturi.json; do if git cat-file -e "FETCH_HEAD:$f"; then git show "FETCH_HEAD:$f" > "$L/$f"; fi; done
+          cd "$L"; python3 preia_stiri.py
           python3 verifica.py stiri.json "$GITHUB_WORKSPACE/stiri.json"
-      - name: Salvează
+          node anunta.mjs alege
+      - name: Salvează titlurile
+        run: |
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          t=$(for f in anunturi.json bias_istoric.json stiri.json; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$RUNNER_TEMP/lucru/$f")" "$f"; done | git mktree)
+          git push -qf origin "$(git commit-tree "$t" -m 'Datele știrilor'):refs/heads/date"
+      - name: Trimite notificările
+        env:
+          ROBOT: ${{ secrets.ROBOT }}
+          VAPID: ${{ secrets.VAPID }}
+        run: cd "$RUNNER_TEMP/lucru" && node anunta.mjs trimite "$GITHUB_WORKSPACE/cont-config.js"
+      - name: Pune titlurile în site
+        if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          cp "$RUNNER_TEMP/lucru/stiri.json" stiri.json
-          git add stiri.json; git commit -qm 'Știri noi'
+          N="$RUNNER_TEMP/lucru/stiri.json"; [ -f "$N" ] || exit 0
+          python3 -c "import json,sys;from datetime import datetime as D;a,b=(D.strptime(json.load(open(f))['la'],'%Y-%m-%dT%H:%MZ') for f in sys.argv[1:]);sys.exit((b-a).total_seconds()<6600)" stiri.json "$N" || exit 0
+          python3 actualizare/verifica.py "$N" stiri.json
+          cp "$N" stiri.json; git add stiri.json; git commit -qm 'Știri noi'
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done; [ "$ok" = 1 ]
-          b=$(git hash-object -w "$RUNNER_TEMP/lucru/bias_istoric.json"); t=$(printf '100644 blob %s\tbias_istoric.json\n' "$b" | git mktree)
-          git push -qf origin "$(git commit-tree "$t" -m 'Istoricul notelor'):refs/heads/istoric"
           # o urcare făcută de robot nu reconstruiește singură site-ul
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

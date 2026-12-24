@@ -44,7 +44,7 @@ const dinCont=()=>URM.inlocuieste([...M].filter(([c])=>URMF.includes(rupe(c)[0])
 async function intrat(om){if(u?.id==om.id)return;u=om;const v=mem.ia('cont-lista');
   if(v&&v.uid==om.id){M=new Map(v.l);Q=new Map(v.q)}else{M=new Map();Q=new Map();if(v)mem.pune('cont-lista',{uid:om.id,l:[],q:[]})} // altcineva pe același dispozitiv: nu amestecăm listele
   anunta();
-  try{await aduce();const d=ses.ia('cont-dupa');if(d){ses.pune('cont-dupa',null);if(d=='judet')judet(ses.ia('cont-judet'));else if(!M.has(d))pune(d,{});anunta()}}
+  try{await aduce();const d=ses.ia('cont-dupa');if(d){ses.pune('cont-dupa',null);if(d=='judet')judet(ses.ia('cont-judet'));else if(d=='anunturi')window.ANUNT?.du();else if(!M.has(d))pune(d,{});anunta()}}
   catch{spune('Contul nu răspunde acum. Restul site-ului merge.');anunta()}}
 async function porneste(){const q=new URLSearchParams(location.search),venit=q.has('code')||q.has('error');
   try{await auth();const{data,error}=await A.getSession();
@@ -123,24 +123,25 @@ function pagina(){const o=$('coo');if(!o||STAT.pagina!='cont')return;
   const sb=subiecte(),st=(window.STIRI??[]).filter(a=>sb.includes(SUBIECT.al(a))),ar=[...M].filter(([c])=>c.startsWith('articol|')),om=URM.lista().filter(i=>i.k=='om').length,sel=$('coj')?.value??'';
   o.innerHTML=`<h1>Contul meu</h1><p class="big">${esc(u.email??'')}</p><p class="rau1" id="cos" role="status">${esc(stare)}</p>
 <section><h2>Știrile mele</h2>${alege()}<div id="cost"></div>${sb.length?st.length?'<p><a href="#stiri" id="cosm">Vezi toate știrile mele</a></p>':'<p class="note">Nicio știre azi la subiectele alese.</p>':'<p class="note">Apasă pe subiectele care te interesează.</p>'}</section>
-<section><h2>Parlamentarii mei</h2><p class="note">${om?`Urmărești ${de(om,'parlamentari','un parlamentar')}. <a href="#urmarite">Vezi lista și scoate din ea</a>`:'Alege județul și îi urmărești pe toți dintr-o apăsare.'}</p>
+${window.CONT_CFG?.anunturi?'<section id="coan"></section>':''}<section><h2>Parlamentarii mei</h2><p class="note">${om?`Urmărești ${de(om,'parlamentari','un parlamentar')}. <a href="#urmarite">Vezi lista și scoate din ea</a>`:'Alege județul și îi urmărești pe toți dintr-o apăsare.'}</p>
 <div class="co-j"><label for="coj">Județul<select id="coj"><option value="">Alege județul</option>${[...new Set(P?.parlamentari.map(p=>p.judet)??[])].sort((a,b)=>a.localeCompare(b,'ro')).map(j=>`<option>${esc(j)}</option>`).join('')}</select></label><button data-judet="coj">Urmărește-i pe toți</button></div>${voturile()}</section>
 <section><h2>Articole salvate</h2>${ar.length?ar.map(([c,d])=>{const id=rupe(c)[1],x=window.LEGI?.index.find(x=>x.h==id);return`<article class="ca"><header><div><h3><a href="#${esc(id)}">${esc(x?.t??id)}</a></h3><p class="note">${esc(x?.s||x?.g||'')}</p></div><button class="ur" data-un="1" data-sc="${esc(id)}">Șterge</button></header>${x?.e?`<p>${esc(x.e)}</p>`:''}<label for="n-${esc(id)}">Notița ta<textarea id="n-${esc(id)}" data-nt="${esc(id)}" rows="2" maxlength="2000" placeholder="Doar tu o vezi în site">${esc(d.n)}</textarea></label></article>`}).join(''):'<p class="note">Apasă „Salvează” la un articol de lege sau la pastila zilei și îl găsești aici.</p>'}</section>
 <section><h2>Datele tale</h2><div class="ctl"><button id="cox">Ieși din cont</button><button id="cod1">Descarcă datele</button><button id="cosc" class="per">Șterge contul</button></div><p class="note">La ieșire, lista se șterge de pe dispozitiv și rămâne în cont. <a href="#confidentialitate">Ce păstrăm</a></p></section>`;
   if($('coj'))$('coj').value=sel;if(st.length)$('cost').replaceChildren(...st.slice(0,4).map(a=>STIRE.rand(a)));
+  window.ANUNT?.arata();
   if(noi?.size)URM.vazut('om')}
 $('cont').addEventListener('click',async e=>{const t=e.target;
   if(t.id=='cvm'){catev+=8;pagina()}
   else if(t.id=='cosm'){e.preventDefault();location.hash='stiri';SUBIECT('*')}
   else if(t.dataset.sc){const c=ch('articol',t.dataset.sc);if(M.get(c)?.n&&!confirm('Articolul are o notiță. O ștergi și pe ea?'))return;scoate(c);anunta()}
-  else if(t.id=='cox'){t.disabled=true;if(Q.size)await trimite().catch(()=>{});if(Q.size&&!confirm('Unele schimbări nu au ajuns în cont și se vor pierde. Ieși totuși?')){t.disabled=false;return}await A.signOut({scope:'local'}).catch(()=>{});goleste()}
-  else if(t.id=='cod1'){const b=new Blob([JSON.stringify({email:u.email,creat:u.created_at,salvate:[...M].map(([c,d])=>({fel:rupe(c)[0],id:rupe(c)[1],...d}))},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='datele-mele.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
-  else if(t.id=='cosc'){if(!confirm('Ștergi contul și tot ce ai salvat? Nu se poate reface.'))return;t.disabled=true;try{await api('rpc/sterge_contul',{method:'POST',body:'{}'});await A.signOut({scope:'local'}).catch(()=>{});goleste();spune('Contul a fost șters.')}catch{t.disabled=false;spune('Contul nu s-a putut șterge. Încearcă din nou.');$('cos').scrollIntoView({block:'center'})}}});
+  else if(t.id=='cox'){t.disabled=true;if(Q.size)await trimite().catch(()=>{});if(Q.size&&!confirm('Unele schimbări nu au ajuns în cont și se vor pierde. Ieși totuși?')){t.disabled=false;return}await window.ANUNT?.iesire();await A.signOut({scope:'local'}).catch(()=>{});goleste()}
+  else if(t.id=='cod1'){let an;try{an=await window.ANUNT?.date()}catch{spune('Datele nu s-au putut descărca. Încearcă din nou.');return}const b=new Blob([JSON.stringify({email:u.email,creat:u.created_at,salvate:[...M].map(([c,d])=>({fel:rupe(c)[0],id:rupe(c)[1],...d})),anunturi:an},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='datele-mele.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)}
+  else if(t.id=='cosc'){if(!confirm('Ștergi contul și tot ce ai salvat? Nu se poate reface.'))return;t.disabled=true;try{await api('rpc/sterge_contul',{method:'POST',body:'{}'});await window.ANUNT?.iesire();await A.signOut({scope:'local'}).catch(()=>{});goleste();spune('Contul a fost șters.')}catch{t.disabled=false;spune('Contul nu s-a putut șterge. Încearcă din nou.');$('cos').scrollIntoView({block:'center'})}}});
 $('cont').addEventListener('change',e=>{const i=e.target.dataset.nt;if(i&&M.has(ch('articol',i)))pune(ch('articol',i),{...M.get(ch('articol',i)),n:e.target.value.trim()})});
 function goleste(){u=null;M=new Map();Q=new Map();noi=null;mem.pune('cont-lista',null);URM.inlocuieste([]);anunta()}
 
 /* ---------- Ce folosesc celelalte pagini ---------- */
-window.CONT={on,get u(){return u},subiecte,card,cere,
+window.CONT={on,api,get u(){return u},subiecte,card,cere,
   // Lista de la „Ce urmărești” s-a schimbat: trimitem doar diferențele
   dinUrmarite(U){if(!u)return;const a=new Set();for(const i of U){const c=ch(i.k,i.id);a.add(c);const m=M.get(c);if(!m||m.vazut?.length!=i.vazut.length||m.vazut.at(-1)!=i.vazut.at(-1))pune(c,{n:i.n,vazut:i.vazut})}
     for(const c of[...M.keys()])if(URMF.includes(rupe(c)[0])&&!a.has(c))scoate(c)}};

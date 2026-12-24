@@ -1,0 +1,22 @@
+# Luni dimineața trimite pastila săptămânii celor abonați. Marți și miercuri continuă doar dacă a rămas cineva.
+name: Pastila săptămânii
+on:
+  schedule:
+    - cron: '12 9 * * 1-3'
+      timezone: 'Europe/Bucharest'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pastila
+jobs:
+  pastila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          ROBOT: ${{ secrets.ROBOT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: python3 actualizare/pastila.py cont-config.js

@@ -14,6 +14,6 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 ## De știut
 - Informare civică, nu consultanță juridică.
 - Explicațiile sunt scrise de AI și nu au fost verificate de un jurist sau de un istoric.
-- Titlurile de știri se actualizează singure, din două în două ore. Voturile și celelalte date sunt de la ultima actualizare făcută manual.
+- Titlurile de știri se actualizează singure, cam la un sfert de oră. Voturile și celelalte date sunt de la ultima actualizare făcută manual.
 - Sursele sunt în aplicație, la „Surse și limite”. Fotografiile vin de pe Wikimedia Commons; autorii și licențele sunt în `foto/foto.json`.
 - Titlurile de știri aparțin publicațiilor. Fonturile au licența din `font/LICENSE.txt`.

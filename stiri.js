@@ -99,7 +99,12 @@ function pune(d,z){if(!d?.la||d.la<la||!Array.isArray(d.grupuri))return;la=d.la;
   const ales=$('sts').value;$('sts').replaceChildren(new Option('Toate',''),...d.surse.filter(s=>s.nr).map(s=>s.n).sort((a,b)=>a.localeCompare(b,'ro')).map(n=>new Option(n)));$('sts').value=ales;if($('sts').selectedIndex<0)$('sts').value='';
   const h=(Date.now()-Date.parse(d.la))/36e5,p=$('stt');p.textContent=`Actualizat ${demult(d.la)}, din ${de(d.surse.filter(s=>s.ok).length,'publicații','publicație')}.`+(h>14?' Pot exista știri mai noi.':'');p.className=h>14?'atent':'note';arata();window.STIRI=L;window.STIRE=Object.assign(deschide,{rand,erou});window.SUBIECTE=Object.keys(SUB).map(k=>({k,t:SUB[k][0],n:L.filter(a=>subiect(a)==k).length})).filter(x=>x.n);dispatchEvent(new Event('stiri:gata'))}
 // Întâi copia din pagină, apoi varianta la zi din baza de date (scrisă de actualizarea programată)
-Promise.all([ia('stiri.json'),ia('analize_stiri.json').catch(()=>null),gataFoto]).then(([d,z])=>pune(d,z)).catch(()=>{if(!la)$('stt').textContent='Știrile nu s-au putut încărca. Reîncarcă pagina.'});
+// ?st=<id>: știrea dintr-o notificare. O deschidem când a ajuns în listă.
+let cerut=new URLSearchParams(location.search).get('st');if(cerut)history.replaceState(null,'',location.pathname+location.hash);
+const cauta=()=>{const a=cerut&&L.find(a=>a.art.some(x=>x.id==cerut));if(a){cerut=null;setTimeout(()=>deschide(a),300)}};
+// Pe site-ul public, titlurile cele mai noi stau pe ramura „date”, scrisă la fiecare sfert de oră
+const proaspat=()=>location.hostname=='bogdnnuta.github.io'?ia('https://raw.githubusercontent.com/bogdnnuta/statul-pe-inteles/date/stiri.json?'+Math.floor(Date.now()/3e5)).catch(()=>null):Promise.resolve();
+Promise.all([ia('stiri.json'),ia('analize_stiri.json').catch(()=>null),gataFoto]).then(([d,z])=>{pune(d,z);cauta();proaspat().then(n=>{if(n?.la>la){pune(n,z);cauta()}})}).catch(()=>{if(!la)$('stt').textContent='Știrile nu s-au putut încărca. Reîncarcă pagina.'});
 (async()=>{const db=await window.claude?.use?.('db');if(!db)return;db.collection('stiri').limit(10).onSnapshot(s=>{const x={};for(const q of s.docs)x[q.id]=q.data();if(x.curent)gataFoto.then(()=>pune(x.curent,x.analize))},()=>{})})();
 (async()=>{ask=await window.claude?.use?.('sample')??null;})();
 }
