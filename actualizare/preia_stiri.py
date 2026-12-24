@@ -82,11 +82,9 @@ json.dump(out, open('stiri.json', 'w', encoding='utf-8'), ensure_ascii=False, se
 if len(sys.argv) > 1: json.dump({a['id']: a['_x'] for a in art}, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False)
 print(len(art), 'știri,', len(gr), 'subiecte;', 'probleme:', [(n, e) for n, _, e in tot if e])
 print(len(out['lume']), 'știri din lume,', sum(map(len, out['lume'])), 'titluri;', len(ro), 'titluri românești despre lume')
-# Pe GitHub, traducerea e un pas separat. Pe calculator, luăm traducerile deja făcute acolo.
+# Rulat pe calculator, fișierul merge la varianta din Claude, care știe doar notele vechi (Guvern, neutru, critic).
+# Îi dăm titlurile fără note, ca să nu arate „centru” drept „critic”. Site-ul public primește tot, de la robotul GitHub.
 import os
-if not os.environ.get('GITHUB_ACTIONS'):
-    import subprocess
-    for f in ('tradus.json', 'teme_zile.json'):
-        try: b = urllib.request.urlopen('https://raw.githubusercontent.com/bogdnnuta/statul-pe-inteles/date/' + f, timeout=15).read(); json.loads(b); open(f, 'wb').write(b)
-        except Exception as e: print('fără', f, 'de pe GitHub:', e)
-    subprocess.run([sys.executable, '-X', 'utf8', 'traduce.py'], check=True)
+if not os.environ.get('GITHUB_ACTIONS') and len(sys.argv) > 1:
+    for k in ('bias', 'lume', 'straine'): out.pop(k)
+    json.dump(out, open('stiri.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
