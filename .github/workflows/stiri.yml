@@ -1,5 +1,7 @@
 # La fiecare sfert de oră: preia titlurile, le traduce pe cele din lume, le pune pe ramura „date” și trimite notificările cerute.
 # Din două în două ore, titlurile intră și în site, ca rezervă.
+# GitHub amână des pornirile programate. De aceea, la final robotul așteaptă în mediul „pauza” (nu consumă server) și se pornește singur din nou.
+# Ca să-l oprești: Actions > Știri > Disable workflow.
 name: Știri
 on:
   schedule:
@@ -99,3 +101,18 @@ jobs:
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done; [ "$ok" = 1 ]
           # o urcare făcută de robot nu reconstruiește singură site-ul
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+  din_nou:
+    needs: [aduna, pune]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    environment:
+      name: pauza
+      deployment: false
+    steps:
+      - name: Pornește robotul din nou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run stiri.yml -R "$GITHUB_REPOSITORY" --ref main
