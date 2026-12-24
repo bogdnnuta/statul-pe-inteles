@@ -46,7 +46,7 @@ for(const p of document.querySelectorAll('[data-v]')){
   const t=AI.has(p.id)?['epoci','istoria','idei','pastile'].includes(p.id)?'Explicații scrise de AI, neverificate de un istoric sau de un jurist.':'Explicații scrise de AI, neverificate de un jurist.':REG.has(p.id)?'Neverificat încă de un jurist.':'';
   if(t&&z.childNodes.length){const a=document.createElement('p'),b=document.createElement('button');a.className='ai1';b.className='leg1';b.textContent='Surse și limite';b.onclick=()=>{d.open=true;s.focus({preventScroll:true});d.scrollIntoView({block:'center'})};a.append(t+' ',b);p.querySelector('.big').after(a)}
 }
-$('stsc').onclick=()=>{$('stsc1').scrollIntoView();$('stsc1').focus({preventScroll:true})};
+
 
 /* ---------- Situații de viață, pentru căutare ---------- */
 // k: cuvinte după care se găsește; f: ce ai de făcut; termenul și legea vin din pagina Termene

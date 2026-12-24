@@ -22,5 +22,6 @@ function rezultat(r,n){const h=el('h2','',`Ai răspuns corect la ${r} din ${n}`)
 async function porneste(){if(Q.length&&k&&k<Q.length)return;try{B??=await fetch('quiz.json').then(r=>{if(!r.ok)throw 0;return r.json()});
     if(!window.QUIZST)await Promise.race([new Promise(r=>addEventListener('stiri:gata',r,{once:true})),new Promise(r=>setTimeout(r,2500))]);
     alege();k=bune=0;const v=tine();v?.s==cheia&&Number.isInteger(v.r)?rezultat(v.r,v.n):intrebare()}catch{o.replaceChildren(el('p','','Quizul nu s-a putut încărca. Reîncarcă pagina.'))}}
-addEventListener('pagina',e=>{if(e.detail=='quiz')porneste()});if(!document.getElementById('quiz').hidden)porneste();
+const loc=document.createComment('');o.before(loc);window.QUIZ=x=>{if(o.parentElement!=x)x.append(o);porneste()};
+addEventListener('pagina',e=>{if(e.detail=='quiz'){loc.after(o);porneste()}});if(!document.getElementById('quiz').hidden)porneste();
 }

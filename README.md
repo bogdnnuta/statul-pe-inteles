@@ -9,7 +9,7 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 - **Politica:** instituțiile, voturile și cei 464 de parlamentari
 - **Știri:** titluri din mai multe publicații, cu orientarea lor
 - **Am o problemă:** cereri, termene, drepturi, ajutoare
-- **Statistici** și **De unde vine legea**: istoria dreptului românesc și idei politice
+- **Istorie și cifre**: istoria dreptului românesc, idei politice și statistici despre Parlament
 
 ## De știut
 - Informare civică, nu consultanță juridică.

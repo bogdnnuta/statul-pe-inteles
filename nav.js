@@ -19,18 +19,13 @@ window.NAV=[
  ['Drepturile tale','Poliție, audieri, executor, concediere.',[['drepturi','Drepturile tale','ce drepturi am acum']]],
  ['Bani','Ajutoare, salariu și taxe.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație'],['salariu','Calculator de salariu','brut net taxe'],['banii','Unde se duc banii tăi','buget 2027 taxe bon pe ce se cheltuie']]],
  ['Acte și instituții','Ce acte îți trebuie și la ce ghișeu mergi.',[['acte','Acte necesare','ce acte îmi trebuie buletin pașaport'],['institutii','Instituții din zona ta','unde e instituția mea localitate judecătorie primărie']]]]},
-{id:'statistici',t:'Statistici',alt:'laborator de date',c:[
- ['În cifre','Vârste, femei în politică, prezență.',[['cifre','Parlamentul în cifre']]],
- ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]],
- ['Exit-polluri','Cât de aproape au fost de rezultat.',[['exitpoll','Exit-polluri','alegeri sondaje']]],
- ['Puterea partidelor','De ce 10% din locuri nu înseamnă 10% din putere.',[['putere','Puterea partidelor','matematica puterii banzhaf prag']]]]},
-{id:'origini',t:'De unde vine legea',alt:'istorie filosofie istoria dreptului',c:[
- ['Același drept, altă epocă','Casa, votul și presa, în opt constituții.',[['epoci','Același drept, altă epocă','constituția 1866 1923 1938 1948 1952 1965 1991 comunism cenzură naționalizare']]],
- ['Linia timpului','De la obiceiul pământului la Constituția de azi.',[['istoria','Istoria dreptului românesc','pravila cuza calimach caragea regulamentul organic robie romi']]],
- ['Pastile de istorie','Povești scurte despre perioada interbelică și legile rasiale.',[['pastile','Pastile de istorie','interbelic interbelică hitler nazism nürnberg antonescu legionari holocaust evrei romi legi rasiale carol goga cuza']]],
- ['Idei politice','Patru întrebări și cine a răspuns la ele.',[['idei','Idei politice','filosofie politică montesquieu hobbes locke rousseau beccaria mill']]]]}
+{id:'origini',t:'Istorie și cifre',alt:'istorie filosofie istoria dreptului de unde vine legea statistici date',c:[
+ ['Istoria legii','Cum s-a schimbat același drept și ce legi au fost înainte.',[['epoci','Același drept, altă epocă','constituția 1866 1923 1938 1948 1952 1965 1991 comunism cenzură naționalizare'],['istoria','Istoria dreptului românesc','pravila cuza calimach caragea regulamentul organic robie romi'],['pastile','Pastile de istorie','interbelic interbelică hitler nazism nürnberg antonescu legionari holocaust evrei romi legi rasiale carol goga cuza']]],
+ ['Idei politice','Patru întrebări și cine a răspuns la ele.',[['idei','Idei politice','filosofie politică montesquieu hobbes locke rousseau beccaria mill']]],
+ ['Parlamentul în cifre','Vârste, prezență, sondaje și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['exitpoll','Exit-polluri','alegeri sondaje'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
+ ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
-// Politica, Statistici și De unde vine legea se deschid direct pe prima filă, fără o pagină intermediară
+// Politica și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
 window.DIRECT={parl:'acum',statistici:'cifre',origini:'epoci'};
 const CAP={ajutor:'judecator-1',statul:'justitie-0'};
 for(const s of NAV)if(s.c){

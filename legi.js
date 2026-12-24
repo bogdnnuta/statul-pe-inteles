@@ -120,7 +120,7 @@ function calc(c){if(analiza[c])return analiza[c];const M=membri(c),V=D.voturi.fi
   const B=A.map((m,i)=>i).filter(i=>A[i].partid!='Neafiliați'),bine=B.filter(i=>{const v=B.filter(j=>j!=i).map(j=>[X[i].reduce((s,x,k)=>s+(x-X[j][k])**2,0),A[j].partid]).sort((a,b)=>a[0]-b[0]).slice(0,7),n={};v.forEach(([,p])=>n[p]=(n[p]??0)+1);return Object.keys(n).reduce((a,b)=>n[b]>n[a]?b:a)==A[i].partid}).length,cel=Math.max(...part.map(p=>B.filter(i=>A[i].partid==p).length));
   return analiza[c]={V,alt,per,A,pct,expl,ghicit:bine/B.length,baza:cel/B.length,linie}}
 const CUL={PSD:'#C8102E',AUR:'#D4AF37',PNL:'#0057B7',USR:'#00A8E8',UDMR:'#008000','S.O.S. România':'#1E3A8A',UPR:'#8B5CF6',Neafiliați:'#9CA3AF'};
-let cateA=12;
+let cateA=8;
 function altfel(){const R=calc(camA);$('acam').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==camA));window.aluneca?.($('acam'));
   const xs=R.pct.map(p=>p[0]),ys=R.pct.map(p=>p[1]),m=(a)=>[Math.min(...a),Math.max(...a)],[x0,x1]=m(xs),[y0,y1]=m(ys),zg=i=>((Math.sin(i*91.7)*1e4)%1)*9;
   const pr=[...new Set(R.A.map(a=>a.partid))];
@@ -129,20 +129,20 @@ function altfel(){const R=calc(camA);$('acam').querySelectorAll('button').forEac
   $('aper').innerHTML=R.per.slice(0,8).map(([a,b,k,n])=>`<div><div class="t"><span>${esc(a)} și ${esc(b)}</span><b>${k} din ${n}</b></div><div class="tr fara"><i class="ok" style="width:${k/n*100}%"></i></div></div>`).join('');
   $('alis').innerHTML=R.alt.slice(0,cateA).map(({m,n,d})=>`<details class="sec mic"><summary><div><b>${esc(m.nume)}</b> <span class="note in1">${esc(m.partid)}, ${esc(m.judet)}</span></div><span class="note in1">altfel la ${d.length} din ${n}</span></summary><div>${d.map(v=>`<div class="rand"><div>${esc(nume(v))}<p class="note" style="margin:0">${AV[NOM[v.id][m.id]]}, partidul ${PAV[R.linie[v.id+m.partid]]}${v.tip=='respingere'?', la respingerea legii':''}</p></div>${legat(v)}</div>`).join('')}</div></details>`).join('')||'<p>Nimeni, la voturile din perioada asta.</p>';
   $('amai').hidden=R.alt.length<=cateA;$('acat').textContent=`${de(R.alt.length,'parlamentari au','Un parlamentar a')} votat cel puțin o dată altfel decât majoritatea partidului, la ${de(R.V.length,'voturi','un vot')} din decembrie.`}
-$('acam').onclick=e=>{const c=e.target.dataset.c;if(c){camA=c;cateA=12;altfel()}};$('amai').onclick=()=>{cateA+=20;altfel()};
+$('acam').onclick=e=>{const c=e.target.dataset.c;if(c){camA=c;cateA=8;altfel()}};$('amai').onclick=()=>{cateA+=20;altfel()};
 
 ia('parlamentari.json').then(p=>{PA=p.parlamentari;NOM=p.nominal;const sus=()=>{if(!VOT.D)return;D=VOT.D;nevazute();listaAbs();absenti();analiza={};altfel()};sus();addEventListener('voturi:gata',sus)}).catch(()=>['nev','abs','alis'].forEach(i=>greseala($(i))()));
 addEventListener('pagina',e=>{if(e.detail=='altfel')window.aluneca?.($('acam'));if(e.detail=='biblioteca')window.aluneca?.($('braft'))});
 
 /* ---------- Legi trecute fără vot ---------- */
 ia('legi_fara_vot.json').then(F=>{const L=F.legi,ST={'la comisii':'Se discută la Camera Deputaților','la Senat':'A ajuns la Senat','raport depus':'Așteaptă votul Camerei Deputaților','respinsa definitiv':'Respins până la urmă','la promulgare':'Așteaptă semnătura Președintelui','sesizare de neconstitutionalitate':'Contestat la CCR'},st=l=>/^Lege \d/.test(l.stadiu)?`A devenit Legea ${l.stadiu.slice(5)}`:ST[l.stadiu]??(l.stadiu=='-'?'Stadiu nespecificat':l.stadiu),lege=l=>/^Lege \d/.test(l.stadiu);
-  const FI={Toate:()=>1,'Trecute așa de Senat':l=>l.camera=='Senat','Trecute așa de Camera Deputaților':l=>l.camera!='Senat','Au devenit legi':lege};let f='Toate',n=15;
+  const FI={Toate:()=>1,'Trecute așa de Senat':l=>l.camera=='Senat','Trecute așa de Camera Deputaților':l=>l.camera!='Senat','Au devenit legi':lege};let f='Toate',n=8;
   $('fcif').innerHTML=[[L.length,`din ${de(F.total,'proiecte','un proiect')} înregistrate la Cameră în ${F.an}`],[L.filter(l=>l.camera=='Senat').length,'au trecut astfel de Senat'],[L.filter(lege).length,'au devenit deja legi, după votul celeilalte Camere']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
   $('fd').textContent=`Preluat de pe cdep.ro la ${VOT.zi(F.actualizat)}. Lista cuprinde proiectele care au primit număr la Camera Deputaților în ${F.an}.`;
   $('ffil').innerHTML=Object.keys(FI).map(k=>`<button data-f="${k}">${k}</button>`).join('');
   const deseneaza=()=>{const q=nz($('fq').value.trim()),l=L.filter(x=>FI[f](x)&&nz(x.titlu+x.numar+x.obiect).includes(q));$('ffil').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==f));window.aluneca?.($('ffil'));
     $('fl').innerHTML=l.slice(0,n).map(x=>`<details class="sec mic"><summary><div><b>${esc(x.titlu)}</b><p class="note" style="margin:4px 0 0">${esc(x.numar)} · fără vot la ${x.camera=='Senat'?'Senat':'Camera Deputaților'}, ${VOT.zi(x.data)} · ${esc(st(x))}</p></div></summary><div><p>${esc(x.obiect||'Fișa oficială nu are o descriere.')}</p><p class="note"><a href="${bun(x.url)}">Fișa proiectului</a></p></div></details>`).join('')||'<p>Niciun proiect nu se potrivește.</p>';$('fmai').hidden=l.length<=n;$('fcat').textContent=l.length==1?'Un proiect':de(l.length,'proiecte','')};
-  $('ffil').onclick=e=>{if(e.target.dataset.f){f=e.target.dataset.f;n=15;deseneaza()}};$('fq').oninput=()=>{n=15;deseneaza()};$('fmai').onclick=()=>{n+=20;deseneaza()};
+  $('ffil').onclick=e=>{if(e.target.dataset.f){f=e.target.dataset.f;n=8;deseneaza()}};$('fq').oninput=()=>{n=8;deseneaza()};$('fmai').onclick=()=>{n+=20;deseneaza()};
   addEventListener('pagina',e=>e.detail=='faravot'&&deseneaza());deseneaza()}).catch(greseala($('fl')));
 
 /* ---------- Înainte și după ---------- */

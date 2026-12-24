@@ -1,4 +1,4 @@
-// Secțiunea „De unde vine legea”: trei drepturi prin toate constituțiile, linia timpului și idei politice.
+// Din secțiunea „Istorie și cifre”: trei drepturi prin toate constituțiile, linia timpului și idei politice.
 // Citatele sunt copiate exact din textele de pe Wikisource; legea de azi, din constitutie.json.
 {
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
