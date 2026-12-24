@@ -29,8 +29,7 @@ def main():
     if 'anunturi:true' not in cfg or not (K and u and p): print('Emailul săptămânal nu e pornit încă.'); return
     oameni = rpc('robot_email', k=K, sapt=cheie); print(len(oameni), 'de trimis'); bune = 0
     with smtplib.SMTP(os.environ.get('SMTP_HOST', 'smtp.gmail.com'), int(os.environ.get('SMTP_PORT', 587)), timeout=30) as s:
-        if 'SMTP_HOST' not in os.environ: s.starttls()
-        if s.has_extn('auth'): s.login(u, p); print('Căsuța Gmail răspunde.')
+        if 'SMTP_HOST' not in os.environ: s.starttls(); s.login(u, p); print('Căsuța Gmail răspunde.')  # SMTP_HOST: doar la probe
         for om in oameni:
             try: s.send_message(mesaj(om, u))
             except smtplib.SMTPRecipientsRefused: pass  # adresa nu există: nu mai încercăm săptămâna asta
