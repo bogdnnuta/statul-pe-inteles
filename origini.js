@@ -84,9 +84,12 @@ const T=[
 ['1990','Fără pedeapsa cu moartea','La câteva săptămâni după Revoluție, un decret-lege din 7 ianuarie elimină pedeapsa cu moartea.','Articolul 22 o interzice.',null,['Mediafax, 7 ianuarie 1990','https://www.mediafax.ro/social/pe-7-ianuarie-1990-a-fost-semnat-decretul-care-anunta-abolirea-pedepsei-cu-moartea-in-romania-19838601/amp']],
 ['1991','Constituția democratică','Se întorc mai multe partide, proprietatea privată și presa liberă. Apare Curtea Constituțională. Oamenii aprobă textul la referendum, pe 8 decembrie.','8 decembrie este Ziua Constituției.',['Nici un grup și nici o persoană nu pot exercita suveranitatea în numele poporului.','Constituția din 1991, art. 2'],['TVR Info, istoria Constituției',TV]],
 ['2003','Revizuirea','Constituția e adaptată pentru intrarea în Uniunea Europeană. Mandatul Președintelui devine de cinci ani, iar naționalizarea e interzisă.','Este Constituția pe care o avem azi.',null,['Constituția în vigoare, CCR',SUR[2003]]]]]];
-$('ist').innerHTML=T.map(([g,l])=>`<section class="is-g"><h2>${g}</h2><ol>${l.map(([y,t,s,r,q,z,k])=>`<li><b class="is-a">${y}</b><div><h3>${t}</h3><p>${s}</p>${q?`<blockquote>„${esc(q[0])}”<cite>${q[1]}</cite></blockquote>`:''}<p class="is-r"><b>Ce a rămas azi</b>${r}</p><a class="is-s" href="${z[1]}" target="_blank" rel="noopener">${z[0]}</a>${k?`<a class="is-s is-p" href="#pastile" data-pastila="${k}">Citește pastila</a>`:''}</div></li>`).join('')}</ol></section>`).join('');
-// Opririle se aprind pe măsură ce ajungi la ele
-{const o=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vaz');o.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('#ist li').forEach(x=>o.observe(x))}
+{const Q=T.flatMap(([g,l])=>l.map(a=>[g,...a]));let k=0;
+$('ist').innerHTML=`<div class="is-e" role="group" aria-label="Alege epoca">${T.map(([g,l])=>`<div><h2>${g}</h2><div>${l.map(a=>`<button data-i="${k++}">${a[0]}</button>`).join('')}</div></div>`).join('')}</div><div class="is-c" id="is-c" aria-live="polite"></div><div class="is-n"><button data-d="-1">Înapoi</button><span></span><button data-d="1">Următoarea oprire</button></div>`;
+let n=0;const arata=i=>{n=i;const[,y,t,s,r,q,z,p]=Q[i];document.querySelectorAll('.is-e button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+  $('is-c').innerHTML=`<b class="is-a">${y}</b><div><h3>${t}</h3><p>${s}</p>${q?`<blockquote>„${esc(q[0])}”<cite>${q[1]}</cite></blockquote>`:''}<div class="is-r"><b>Ce a rămas azi</b><p>${r}</p></div><a class="is-s" href="${z[1]}" target="_blank" rel="noopener">${z[0]}</a>${p?`<a class="is-s is-p" href="#pastile" data-pastila="${p}">Citește pastila</a>`:''}</div>`;
+  const N=document.querySelector('.is-n');N.children[0].disabled=!i;N.children[1].textContent=`${i+1} din ${Q.length}`;N.children[2].disabled=i==Q.length-1};
+$('ist').onclick=e=>{const b=e.target.closest('button');if(b)arata(b.dataset.i!=null?+b.dataset.i:n+ +b.dataset.d)};arata(0)}
 
 /* ---------- Idei politice ---------- */
 const P=[

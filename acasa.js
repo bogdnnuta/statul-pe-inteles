@@ -31,7 +31,13 @@ $('ac-q').innerHTML=[['cereri','Am primit o amendă','amenda'],['concediat1','M-
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const but=(t,f,c)=>{const b=el('button',c,t);b.onclick=f;return b};
 const panou=k=>{for(const b of $('ax-t').children)b.setAttribute('aria-pressed',b.dataset.k==k);for(const p of document.querySelectorAll('.ax-p'))p.hidden=p.dataset.p!=k;
-  if(k=='quiz')window.QUIZ?.(document.querySelector('.ax-p[data-p=quiz]'));if(k=='rep')requestAnimationFrame(masoara)};
+  if(k=='quiz')window.QUIZ?.(document.querySelector('.ax-p[data-p=quiz]'));if(k=='rep')requestAnimationFrame(masoara);if(k=='guv')guvern()};
+/* Rezultatul simulatorului de la Politica, pe scurt */
+let gt=0;function guvern(){const o=$('ax-g'),b=window.BALANTA;if(!b?.R){o.replaceChildren(el('p','note','Se calculează…'));if(gt++<20)setTimeout(guvern,300);return}
+  b.pune([]);const T=[['Cum e azi',[]],['PNL trece de partea cealaltă',[],{PNL:'jos'}],['PNL și UDMR trec de partea cealaltă',[],{PNL:'jos',UDMR:'jos'}],['Toată opoziția și UPR',[],{PNL:'jos',USR:'jos',AUR:'jos','SOS RO':'jos',UDMR:'jos',UPR:'jos'}]];
+  const f=el('div','fil'),t=el('h3','ax-gv'),x=el('p','ax-x'),l=el('p','ax-l'),a=el('a','','Schimbă tu fiecare partid');a.href='#acum';l.append(a);
+  const arata=i=>{b.pune(T[i][1],T[i][2]);t.textContent=$('bz-v').textContent+': cade în '+$('bz-x').textContent+' de simulări';x.textContent=$('bz-d').textContent;[...f.querySelectorAll('button')].forEach((y,j)=>y.setAttribute('aria-pressed',i==j));window.aluneca?.(f)};
+  T.forEach((q,i)=>f.append(but(q[0],()=>arata(i))));o.replaceChildren(f,t,x,l);arata(0)}
 $('ax-t').onclick=e=>{const b=e.target.closest('button');if(b)panou(b.dataset.k)};
 addEventListener('pagina',e=>{if(e.detail=='acasa'&&!document.querySelector('.ax-p[data-p=quiz]').hidden)window.QUIZ?.(document.querySelector('.ax-p[data-p=quiz]'))});
 /* Știrile zilei, una câte una */

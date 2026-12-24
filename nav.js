@@ -1,18 +1,18 @@
 // Structura aplicației, într-un singur loc: meniul, filele și căutarea pornesc de aici.
 // c: [numele filei, descriere, pagini]; o pagină: [id, nume, nume vechi și cuvinte pentru căutare]
 window.NAV=[
+{id:'stiri',t:'Știri'},
+{id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
+ ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
+ ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema statului']]],
+ ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
+ ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['parlament','Harta locurilor','hemiciclu coaliție']]],
+ ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
 {id:'statul',t:'Legea',alt:'cum funcționează statul constituție drept',big:'Constituția, codurile și cuvintele grele, traduse în română normală.',c:[
  ['Pe întrebări','Pornești de la o întrebare și ajungi la articol.',[['statul','Legea pe întrebări']]],
  ['Constituția și codurile','96 de articole explicate cuvânt cu cuvânt.',[['biblioteca','Constituția și codurile','biblioteca de legi']]],
  ['Concepte juridice','Ce înseamnă apel, prescripție, inculpat.',[['concepte','Concepte juridice','termeni juridici drept recunoaște conceptul apel arvună']]],
  ['Dicționar','Cuvintele din politică și cine are voie ce.',[['dictionar','Întrebări și dicționar','cuvintele din politică cine are voie ce']]]]},
-{id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
- ['Azi','Ce se decide acum și ce poate urma.',[['acum','Politica azi','feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
- ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema statului']]],
- ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
- ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['parlament','Harta locurilor','hemiciclu coaliție']]],
- ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
-{id:'stiri',t:'Știri'},
 {id:'ajutor',t:'Am o problemă',alt:'rezolvă o problemă ajutor practic',big:'Alege ce ți s-a întâmplat și vezi ce ai de făcut.',c:[
  ['Situația ta','Alegi ce ți s-a întâmplat și vezi ce ai de făcut.',[['ajutor','Situația ta']]],
  ['Cereri și termene','Modele gata de trimis și până când le poți trimite.',[['cereri','Cereri și contestații','fă o cerere plângere amendă anpc'],['termene','Termene','cât timp mai am termen limită']]],
