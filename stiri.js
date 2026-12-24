@@ -1,5 +1,5 @@
 // Știri: titluri din fluxurile RSS publice, grupate pe subiect, cu analiză și orientarea fiecărui titlu.
-// Datele: stiri.json (preia_stiri.py, lume.py), analize_stiri.json, orientare.json (notele publicațiilor) și teme.json (subiectele mari). Pentru subiectele fără analiză, AI-ul răspunde la cerere.
+// Datele: stiri.json (preia_stiri.py, lume.py), analize_stiri.json, orientare.json (notele publicațiilor), teme.json (subiectele mari) și harta.json (Natural Earth, domeniu public). Pentru subiectele fără analiză, AI-ul răspunde la cerere.
 {
 const $=i=>document.getElementById(i),de=(n,p,s)=>n==1?`1 ${s}`:`${n} ${n%100>19||(n&&n%100==0)?'de ':''}${p}`;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -16,6 +16,7 @@ const fara=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const TR=['Extrema stângă','Stânga','Spre stânga','Centru','Spre dreapta','Dreapta','Extrema dreaptă'];let OR={};
 const parte=s=>{const t=OR[s]?.t;return t==null?null:t<3?'S':t>3?'D':'C'};
 const P={S:'Stânga',C:'Centru',D:'Dreapta'},PL={S:'De stânga',C:'De centru sau fără înclinare',D:'De dreapta'},DIN={S:'din stânga',C:'din centru',D:'din dreapta'};
+const tine={ia(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},pune(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let NB=null;const dinTitlu=x=>NB?.note?.[x.id]?.[0]??'C',nota=x=>NB||parte(x.s)?parte(x.s)??dinTitlu(x):null,tare=x=>NB?.note?.[x.id]?.[1]??[];
 const surse=a=>[...new Set(a.art.map(y=>y.s))],pub=a=>{const n={S:0,C:0,D:0};for(const x of a.art){const k=nota(x);if(k)n[k]++}return n};
 const cuNota=a=>{const n=pub(a),t=a.art.length;return NB?`${de(t,'titluri','titlu')}: ${Object.keys(P).filter(k=>n[k]).map(k=>`${n[k]} ${DIN[k]}`).join(', ')}`:''};
@@ -70,13 +71,13 @@ function scurt(a){const n=pub(a),t=surse(a).length,d=el('div','rs-b'),b=el('span
 function rand(a){const x=el('article','rs'),c=el('div');c.append(eticheta(a),titlu(a),scurt(a));x.append(c,poza(a));return x}
 function erou(a){const x=el('article','er'),c=el('div','er-c');c.append(eticheta(a),titlu(a));if(a.p)c.append(el('p','er-p',a.p));c.append(bara(pub(a)),el('p','er-n',cuNota(a)));x.append(poza(a,1),c);return x}
 // Un titlu cu link; dacă e tradus automat, dedesubt stă cel scris de jurnaliști
-const legat=x=>{const u=afara(x.t,x.u);if(x.l=='en'&&!x.o)u.lang='en';if(x.o)u.title='Titlul original: '+x.o;return u},original=x=>{const p=el('p','note org','Titlul original: '),s=el('span','',x.o);s.lang='en';p.append(s);return p};
+const legat=(x,t)=>{const u=afara(t??x.t,x.u);u.dataset.art=x.id;if(x.l=='en'&&!x.o)u.lang='en';if(x.o)u.title='Titlul original: '+x.o;return u},original=x=>{const p=el('p','note org','Titlul original: '),s=el('span','',x.o);s.lang='en';p.append(s);return p};
 const titluri=l=>{const u=el('ul');for(const x of l){const i=el('li');i.append(el('span','',`${x.s} · ${demult(x.d)}`),legat(x));u.append(i)}return u};
 /* Un subiect mare, ca „Războiul din Ucraina”: ce este, cine scrie, apoi știrile */
 const dinTema=k=>[...W.filter(a=>a.tm.includes(k)),...L.filter(a=>a.art.some(x=>x.k?.includes(k))&&(surse(a).length>1||/^(ue|nato|moldova)$/.test(k)))].sort((a,b)=>surse(b).length-surse(a).length||b.art[0].d.localeCompare(a.art[0].d));
-const legTema=(k,x)=>{const a=el('a',x??'');a.href='#tema-'+k;return a};
+const legTema=(k,x)=>{const a=el('a','',x);a.href='#tema-'+k;return a};
 function paginaTemei(){const t=TM.find(t=>t.k==tema),l=dinTema(tema),art=l.flatMap(a=>a.art),o=$('stl'),c=el('section','tm-c'),d=el('div'),f=FOTO[t.f]?.[0];
-  if(f)c.append(poza({foto:f},1));d.append(el('h2','',t.n),el('p','tm-d',t.d));const w=el('p','tm-r');w.append(el('b','','De ce contează pentru noi. '),t.r);d.append(w);c.append(d);o.replaceChildren(c);
+  if(f)c.append(poza({foto:f},1));d.append(el('h2','',t.n),el('p','tm-d',t.d));const w=el('p','tm-r');w.append(el('b','','De ce contează pentru noi. '),t.r);const ub=el('div','ctl');ub.append(butU(t));d.append(w,ub);c.append(d);o.replaceChildren(c);
   if(!art.length){o.append(el('p','','Azi nu avem știri mari despre asta.'));return}
   const n=pub({art});o.append(el('p','tm-n',`${de(l.length,'știri','știre')}, ${de(new Set(art.map(x=>x.s)).size,'publicații','publicație')}. Ultima: ${demult(art.map(x=>x.d).sort().at(-1))}.`),bara(n,1),el('h3','tm-h','Cum dă știrea fiecare parte'));
   // câte un titlu de la publicații diferite, cele mai noi
@@ -84,19 +85,59 @@ function paginaTemei(){const t=TM.find(t=>t.k==tema),l=dinTema(tema),art=l.flatM
   o.append(el('h3','tm-h','Știrile'),...l.slice(0,cat).map(rand));
   const z=Object.entries(ZL[tema]??{}).sort((a,b)=>b[0].localeCompare(a[0]));if(z.length>1){const u=el('ol','pv-l');for(const[q,[,t,s,h]]of z){const i=el('li'),p=el('p','',t+' ');p.append(afara(s,h));i.append(el('b','',cand(q)),p);u.append(i)}o.append(el('h3','tm-h','Zi cu zi'),u)}
   $('stm').hidden=l.length<=cat}
-// Rândul cu subiectele mari, cele mai scrise primele
-let toateT=0;function rubrici(){const o=$('sttm'),l=TM.map(t=>[t,dinTema(t.k).length]).filter(x=>x[1]>1||x[0].k==tema).sort((a,b)=>b[1]-a[1]);
-  const bt=l.map(([t,n],i)=>{const a=legTema(t.k,'tm-b'+(i>4&&t.k!=tema&&!toateT?' rest':''));a.append(t.n,el('em','',n));if(t.k==tema)a.setAttribute('aria-current','true');return a}),m=el('button','tm-m','Toate subiectele');m.onclick=()=>{toateT=1;rubrici();o.children[5]?.focus()};
-  o.replaceChildren(...bt,...(bt.some(x=>x.matches('.rest'))?[m]:[]));$('sttz').hidden=!l.length;const c=o.querySelector('[aria-current]');if(c&&o.scrollWidth>o.clientWidth)o.scrollLeft=c.offsetLeft-o.offsetLeft-16}
+// Subiectele urmărite stau doar în browserul omului
+let UT=tine.ia('teme1',[]);if(!Array.isArray(UT))UT=[];
+const butU=t=>{const b=el('button','ur'),s=()=>{const a=UT.includes(t.k);b.textContent=a?'Urmărești':'Urmărește';b.setAttribute('aria-pressed',a);b.setAttribute('aria-label',`${a?'Nu mai urmări':'Urmărește'}: ${t.n}`)};b.onclick=()=>{UT=UT.includes(t.k)?UT.filter(k=>k!=t.k):[t.k,...UT];tine.pune('teme1',UT);s()};s();return b};
+// Un subiect mare într-un rând: numele, cea mai scrisă știre și bara
+function cartela(t){const l=dinTema(t.k),x=el('article','tc'),h=el('h3'),art=l.flatMap(a=>a.art),n=pub({art});h.append(legTema(t.k,t.n));x.append(h,butU(t));
+  if(!l.length){x.append(el('p','note','Azi nu avem știri mari despre asta.'));return x}
+  const b=el('button','leg0',l[0].t),p=el('p','tc-t');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>deschide(l[0]);p.append(b);const s=scurt({art});s.lastChild.textContent=de(l.length,'știri','știre')+', '+de(new Set(art.map(x=>x.s)).size,'publicații','publicație');x.append(p,s);return x}
+// Harta: fiecare zonă duce la subiectul ei. Lista de sub ea duce în aceleași locuri, pentru tastatură și cititoare de ecran.
+const SVG='http://www.w3.org/2000/svg';let HA=null;
+function harta(){const o=el('div','hr'),s=document.createElementNS(SVG,'svg'),p=(d,c)=>{const x=document.createElementNS(SVG,'path');x.setAttribute('d',d);x.setAttribute('class',c);return x};s.setAttribute('viewBox',`0 0 ${HA.v[0]} ${HA.v[1]}`);s.setAttribute('aria-hidden','true');s.append(p(HA.rest,'hr-0'));
+  const nr=Object.fromEntries(TM.map(t=>[t.k,dinTema(t.k).length])),mx=Math.max(1,...Object.keys(HA.z).map(k=>nr[k])),e=el('p','hr-e','Apasă pe o zonă ca să vezi știrile de acolo.');
+  const zone={},arata=k=>{for(const z in zone)for(const y of zone[z])y.classList.toggle('sus',z==k);const t=TM.find(t=>t.k==k);e.textContent=t?`${t.n}: ${nr[k]?`${de(nr[k],'știri','știre')}. ${dinTema(k)[0].t}`:'azi, nicio știre mare'}`:'Apasă pe o zonă ca să vezi știrile de acolo.'};
+  for(const k in HA.z){const x=p(HA.z[k],'hr-z');x.style.setProperty('--c',nr[k]?Math.round(22+58*nr[k]/mx)+'%':'8%');x.onclick=()=>{location.hash='tema-'+k};x.onpointerenter=()=>arata(k);s.append(x);zone[k]=[x]}
+  s.append(p(HA.gr,'hr-g'));o.append(s);
+  for(const k in HA.p)if(nr[k]&&k!='moldova'){const b=el('a','hr-b',nr[k]),t=TM.find(t=>t.k==k);b.href='#tema-'+k;b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.left=HA.p[k][0]/HA.v[0]*100+'%';b.style.top=HA.p[k][1]/HA.v[1]*100+'%';b.onpointerenter=()=>arata(k);b.append(el('span','',t.n));o.append(b);zone[k].push(b)}
+  o.onpointerleave=()=>arata();const w=el('div','hr-w');w.append(o,e);return w}
+function subiecte(){const o=$('stl'),g=el('div','tc-g'),l=TM.map(t=>[t,dinTema(t.k).length]).sort((a,b)=>UT.includes(b[0].k)-UT.includes(a[0].k)||b[1]-a[1]);g.append(...l.map(x=>cartela(x[0])));
+  o.replaceChildren(...(HA?[harta()]:[]),el('h2','tm-h','Subiecte mari'),g,el('h2','tm-h','Din România, pas cu pas'),el('p','np-i','De la început până azi. Fiecare pas are sursa lui.'),...cronici());$('stm').hidden=true}
 /* Fișa unei știri: în stânga ce s-a întâmplat și titlurile, în dreapta cine scrie despre asta */
 $('std').addEventListener('close',()=>window.ASCULTA?.opreste());
 function deschide(a){const o=$('std'),q=el('div','fi1'),i=el('button','inch','Închide');i.onclick=()=>o.close();const h=el('h2','',a.t);h.id='sth';const z0=el('div','inch0');z0.append(i);const st=el('div','fi-x'),c=el('div');st.append(eticheta(a),h,c);q.append(z0,st);corp(a,c);
   if(a.foto){const p=el('p','note'),u=el('a','','fotografia');u.href=a.foto.pag;const l=el('a','',a.foto.lic);l.href=a.foto.licu||a.foto.pag;for(const z of[u,l]){z.target='_blank';z.rel='noopener noreferrer'}p.append('Imagine ilustrativă, nu din articol: ',u,` de ${a.foto.aut}, `,l,', micșorată.');st.append(p)}
   o.replaceChildren(q);o.scrollTop=0;if(!o.open)o.showModal()}
+/* Față în față: aceeași știre, un titlu din stânga și unul din dreapta, pe tot ecranul */
+const doua=()=>[...W,...L].filter(a=>{const n=pub(a);return n.S&&n.D}).sort((a,b)=>surse(b).length-surse(a).length);
+// Cuvintele încărcate din titlu, subliniate
+function marcat(x){const s=el('span'),w=tare(x).filter(w=>w!='!').map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));if(!w.length){s.textContent=x.t;return s}for(const q of x.t.split(new RegExp('('+w.join('|')+')','gi')))s.append(w.some(y=>new RegExp('^'+y+'$','i').test(q))?el('mark','',q):q);return s}
+function fata(a0){const o=$('stfa'),T=doua();if(!T.length)return;let i=Math.max(0,T.indexOf(a0));const j={};
+  const arata=()=>{const a=T[i];if(j.a!=a){j.a=a;j.S=j.D=0}
+    const sus=el('div','ff-s'),x=el('button','ff-x','Închide');x.onclick=()=>o.close();const h=el('h2','',`Față în față · ${i+1} din ${T.length}`);h.id='ffh';sus.append(h,x);
+    const m=el('div','ff-m');for(const k of['S','D']){const l=a.art.filter(x=>nota(x)==k),x=l[j[k]],q=OR[x.s],c=el('section','ff-p '+k),t=el('h3'),jos=el('div','ff-j');t.append(marcat(x));
+      c.append(el('p','ff-k',DIN[k][0].toUpperCase()+DIN[k].slice(1)),t,el('p','ff-n',[x.s,q?TR[q.t].toLowerCase():'după titlu',q?.l,demult(x.d)].filter(Boolean).join(' · ')));if(x.o){const p=original(x);p.className='ff-o';c.append(p)}
+      jos.append(legat(x,'Citește articolul'));if(l.length>1){const b=el('button','',`Alt titlu (${j[k]+1} din ${l.length})`);b.onclick=()=>{j[k]=(j[k]+1)%l.length;arata();o.querySelector(`.ff-p.${k} button`)?.focus()};jos.append(b)}c.append(jos);m.append(c)}
+    const f=el('div','ff-f'),cn=a.art.find(x=>nota(x)=='C'),p=el('p','ff-c');if(cn){p.append(el('b','','Din centru: '),legat(cn),` (${cn.s})`)}else p.textContent='Nicio publicație din centru nu scrie despre asta.';
+    const n=el('div','ff-b'),b1=el('button','','Înapoi'),b2=el('button','da2','Știrea următoare'),b3=el('button','','Toată știrea');b1.onclick=()=>merg(-1);b2.onclick=()=>merg(1);b3.onclick=()=>{o.close();deschide(a)};n.append(b1,b2,b3);f.append(p,n);o.replaceChildren(sus,m,f)};
+  const merg=d=>{i=(i+d+T.length)%T.length;arata();o.querySelector('.da2').focus({preventScroll:true});o.scrollTop=0};o.onkeydown=e=>{if(e.key=='ArrowRight')merg(1);if(e.key=='ArrowLeft')merg(-1)};arata();if(!o.open)o.showModal();o.querySelector('.da2').focus({preventScroll:true});o.scrollTop=0}
+function invitatie(){const a=doua()[0];if(!a)return null;const x=el('section','ff-i'),h=el('div','ff-ih'),m=el('div','ff-ig'),b=el('button','da2','Compară pe tot ecranul');b.onclick=()=>fata(a);h.append(el('h2','','Aceeași știre, două titluri'),b);
+  for(const k of['S','D']){const t=a.art.find(x=>nota(x)==k),c=el('div',k);c.append(el('p','',`${P[k]} · ${t.s}`),el('b','',t.t));m.append(c)}x.append(h,m);return x}
+/* Ce citești tu: ce articole ai deschis în ultimele 30 de zile, ținut doar în browser */
+let CT=tine.ia('citit1',{});if(!CT||typeof CT!='object'||Array.isArray(CT))CT={};const ziN=()=>Math.floor(Date.now()/864e5);
+for(const k in CT)if(!Array.isArray(CT[k])||!Object.hasOwn(P,CT[k][0])||ziN()-CT[k][1]>30)delete CT[k];
+for(const ev of['click','auxclick'])document.addEventListener(ev,e=>{const a=e.target.closest?.('a[data-art]');if(!a||e.button>1)return;const x=[...L,...W].flatMap(a=>a.art).find(x=>x.id==a.dataset.art),k=x&&nota(x);if(!k)return;CT[x.id]=[k,ziN()];tine.pune('citit1',CT);citit()});
+function citit(){const o=$('stcit'),n={S:0,C:0,D:0},v=Object.values(CT),t=v.length;for(const[k]of v)n[k]++;o.hidden=!!tema||ved=='subiecte'||!L.length;if(o.hidden)return;
+  if(!t){o.replaceChildren(el('h2','','Ce citești tu'),el('p','','Deschide câteva articole și vezi aici din ce parte citești. Lista rămâne doar în browserul tău.'));return}
+  const mx=Math.max(...Object.values(n)),sus=Object.keys(P).filter(k=>n[k]==mx),mn=['S','D'].sort((a,b)=>n[a]-n[b])[0],b=el('button','leg1','Șterge lista');b.onclick=()=>{CT={};tine.pune('citit1',CT);citit()};
+  const c=[el('h2','','Ce citești tu'),el('p','',`${de(t,'articole deschise','articol deschis')} în ultimele 30 de zile, ${sus.length==1?(mx==t?'toate ':'cele mai multe ')+DIN[sus[0]]:'împărțite între mai multe părți'}.`),bara(n,1)];
+  if(t>2&&n[mn]<t/4){const y=[...W,...L].flatMap(a=>a.art.filter(x=>nota(x)==mn&&!CT[x.id]).slice(0,1)).slice(0,3);if(y.length)c.push(el('h3','',`Vezi și ce se scrie ${DIN[mn].replace('din','în')}`),titluri(y))}
+  const p=el('p','note','Lista rămâne doar în browserul tău. ');p.append(b);o.replaceChildren(...c,p)}
 // Cine scrie, așezat pe trei coloane: stânga, centru, dreapta
 function coloane(art,rand){const o=el('div','cl3');for(const k of Object.keys(P)){const l=art.filter(x=>nota(x)==k),c=el('section',k);c.append(el('h4','',`${P[k]} · ${l.length}`));c.append(l.length?rand(l,k):el('p','note','Nimeni'));o.append(c)}return o}
 function cine(a,o){const n=pub(a);o.append(el('h3','','Cine scrie despre asta'),bara(n,1));
   o.append(coloane(a.art,l=>{const u=el('ul');for(const s of new Set(l.map(x=>x.s))){const i=el('li'),q=OR[s],x=l.find(x=>x.s==s),m=NB?.note?.[x.id]?.[2];i.append(el('b','',s),el('span','',q?`${TR[q.t]}${q.l?', '+q.l:''}`:m??'După titlu: fără înclinare'));u.append(i)}return u}));
+  {const q=pub(a);if(q.S&&q.D){const b=el('button','da1','Pune-le față în față');b.onclick=()=>{$('std').close();fata(a)};const c=el('div','ctl');c.append(b);o.append(c)}}
   if(orb(a))o.append(el('p','fi-s',`Nicio publicație de ${orb(a)} dintre cele urmărite nu scrie despre asta.`));
   const l=a.art.filter(x=>tare(x).length);if(l.length)o.append(el('p','fi-s',`Cuvinte încărcate: ${[...new Set(l.flatMap(tare))].filter(w=>w!='!').map(w=>`„${w}”`).concat(l.some(x=>tare(x).includes('!'))?['semnul exclamării']:[]).join(', ')}.`));
   let ow;const sp=surse(a).filter(s=>!OR[s]?.l),gr=new Set(sp.map(s=>PR[s]?.g||s)).size;if(sp.length&&Object.keys(PR).length){const u=el('ul','pro1');for(const s of sp){const q=PR[s],i=el('li');i.append(el('b','',s));if(q){const p=el('span','',q.t+' (');p.append(afara(q.s[0],q.s[1]),')');i.append(p)}else i.append(el('span','','Nu am putut confirma'));u.append(i)}
@@ -128,13 +169,19 @@ async function cere(a,o,b,m){b.disabled=true;m.textContent='AI-ul citește titlu
     Object.assign(a,{p:t(r.p),d:t(r.d),n:t(r.n),e,ai:1});corp(a,o);arata()}
   catch(x){b.disabled=false;m.textContent=({rate_limited:'Prea multe cereri. Încearcă peste câteva minute.',not_granted:'Nu ai permis folosirea AI-ului pe această pagină.'})[x?.code]||'Nu a mers. Încearcă din nou.'}}
 function arata(){const q=fara($('stq').value.trim()),s=$('sts').value,d=$('sto').value,mele=window.CONT?.on?CONT.subiecte():[],r=(ved=='lume'?W:ved=='ora'&&!fel?[...L,...W]:L).filter(a=>(!fel||ved=='lume'||(fel=='*'?mele.includes(subiect(a)):subiect(a)==fel))&&(!s||a.art.some(x=>x.s==s))&&(!d||a.art.some(x=>nota(x)==d))&&(!q||fara(a.t+' '+(a.p||'')+' '+a.art.map(x=>x.t).join(' ')).includes(q)));
-  rubrici();for(const i of['stv','stff'])$(i).hidden=!!tema;$('stinap').hidden=!tema;$('stf').hidden=!!tema||ved=='povesti'||ved=='lume';if(tema){$('stg').dataset.fel='tema';return paginaTemei()}
-  $('stg').dataset.fel=ved;for(const b of $('stv').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==ved);window.aluneca?.($('stv'));
-  if(ved=='ora')return ora(r,s,d);if(ved=='povesti')return cronici();
+  const sub=ved=='subiecte';$('stv').hidden=!!tema;$('stinap').hidden=!tema;$('stff').hidden=!!tema||sub||!deschisF;$('stf').hidden=ved=='lume';citit();
+  const act=[fel&&ved!='lume'&&[fel=='*'?'Știrile mele':SUB[fel]?.[0],()=>{fel=''}],d&&[P[d],()=>{$('sto').value=''}],s&&[s,()=>{$('sts').value=''}],q&&[`„${$('stq').value.trim()}”`,()=>{$('stq').value=''}]].filter(Boolean),fb=$('stfb');
+  $('sta').hidden=!!tema||sub||!act.length;$('sta').replaceChildren(...act.map(([t,f])=>{const b=el('button','fa',t);b.setAttribute('aria-label',`Scoate filtrul ${t}`);b.onclick=()=>{f();cat=9;arata()};return b}));
+  if(tema){$('stg').dataset.fel='tema';return paginaTemei()}
+  if(fb){fb.hidden=sub;fb.setAttribute('aria-expanded',!!deschisF);fb.classList.toggle('are',!!act.length)}
+  $('stg').dataset.fel=ved;for(const b of $('stv').children)b.setAttribute('aria-pressed',b.dataset.k==ved);window.aluneca?.($('stv'));
+  if(ved=='ora')return ora(r,s,d);if(sub)return subiecte();
   const o=$('stl');o.replaceChildren(...r.slice(0,cat).map((a,i)=>!i&&!q?erou(a):rand(a)));
+  // Întâi subiectele urmărite, apoi comparația, doar când nu e pus niciun filtru
+  if(!act.length&&ved!='ora'&&r.length){const l=UT.map(k=>TM.find(t=>t.k==k)).filter(Boolean);if(l.length){const u=el('section','tc-u'),g=el('div','tc-g');g.append(...l.map(cartela));u.append(el('h2','','Ce urmărești'),g);o.prepend(u)}const i=invitatie();if(i)o.querySelector('.er')?.after(i)}
   // Îndemnul la cont stă între știri și nu ascunde nimic
   if(ved!='lume'&&window.CONT?.on&&!mele.length&&!q&&(!fel||fel=='*')){const c=CONT.card();fel?o.prepend(c):o.children[4]?.after(c)}else if(fel=='*')o.append(CONT.card());
-  if(!r.length&&(fel!='*'||mele.length))o.append(el('p','','Nicio știre nu se potrivește. Schimbă filtrele.'));$('stm').hidden=r.length<=cat;$('stn').textContent=de(r.length,'subiecte','subiect');for(const b of $('stf').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==fel);window.aluneca?.($('stf'))}
+  if(!r.length&&(fel!='*'||mele.length))o.append(el('p','','Nicio știre nu se potrivește. Schimbă filtrele.'));$('stm').hidden=r.length<=cat;$('stn').textContent=de(r.length,'știri','știre');for(const b of $('stf').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.k==fel);window.aluneca?.($('stf'))}
 // Ultima oră: fiecare titlu separat, cel mai nou primul
 const ORA=new Intl.DateTimeFormat('ro-RO',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Bucharest'}),ZIUA=new Intl.DateTimeFormat('ro-RO',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Bucharest'});
 function ora(r,s,d){const t=r.flatMap(a=>a.art.filter(x=>(!s||x.s==s)&&(!d||nota(x)==d)).map(x=>[x,a])).sort((x,y)=>y[0].d.localeCompare(x[0].d)),o=$('stl'),c=[];let z='',l;
@@ -142,19 +189,21 @@ function ora(r,s,d){const t=r.flatMap(a=>a.art.filter(x=>(!s||x.s==s)&&(!d||nota
     const i=el('li'),h=el('div'),b=el('button','',x.t),e=el('time','',ORA.format(q));e.dateTime=x.d;b.setAttribute('aria-haspopup','dialog');b.onclick=()=>deschide(a);h.append(b,el('p','note',[x.s,a.lume?TM.find(t=>t.k==a.tm[0])?.n:SUB[subiect(a)]?.[0]].filter(Boolean).join(' · ')));i.append(e,h);l.append(i)}
   o.replaceChildren(...c);if(!t.length)o.append(el('p','','Niciun titlu nu se potrivește. Schimbă filtrele.'));$('stm').hidden=t.length<=cat*2;$('stn').textContent=de(t.length,'titluri','titlu');window.aluneca?.($('stf'))}
 // Toate cronologiile, cu ultimul pas la vedere
-function cronici(){$('stl').replaceChildren(el('p','np-i','Subiectele mari, de la început până azi. Fiecare pas are sursa lui.'),...PV.map((x,i)=>{const f=el('details','fisa pvf'),s=el('summary'),h=el('div'),u=x.pas.at(-1);h.append(el('h3','',x.t),el('p','note',`${cand(u.d)}: ${u.x}`));s.append(h);f.append(s,drum(x));f.open=!i;return f}));$('stm').hidden=true;$('stn').textContent=de(PV.length,'cronologii','cronologie')}
-const vedere=k=>{ved=k;cat=9;arata()};
-$('stv').replaceChildren(...[['','România'],['lume','Din lume'],['ora','Ultima oră'],['povesti','Cronologii']].map(([k,t])=>{const b=el('button','',t);b.dataset.k=k;b.onclick=()=>vedere(k);return b}));
+const cronici=()=>PV.map((x,i)=>{const f=el('details','fisa pvf'),s=el('summary'),h=el('div'),u=x.pas.at(-1);h.append(el('h3','',x.t),el('p','note',`${cand(u.d)}: ${u.x}`));s.append(h);f.append(s,drum(x));return f});
+const vedere=k=>{ved=k=='povesti'?'subiecte':k;cat=9;arata()};
+$('stv').replaceChildren(...[['','România'],['lume','Din lume'],['subiecte','Subiecte'],['ora','Ultima oră']].map(([k,t])=>{const b=el('button','',t);b.dataset.k=k;b.onclick=()=>vedere(k);return b}));
+let deschisF=0;{const b=$('stfb');b.onclick=()=>{deschisF=!deschisF;arata();if(deschisF)window.aluneca?.($('stf'))}}
 document.addEventListener('click',e=>{const a=e.target.closest?.('[data-vedere]');if(a){alege('');vedere(a.dataset.vedere)}});
 const alege=k=>{fel=k;cat=9;$('stq').value=$('sto').value=$('sts').value='';arata()};
 $('stf').replaceChildren(...[['','Toate'],...(window.CONT?.on?[['*','Știrile mele']]:[]),...Object.entries(SUB).map(([k,[t]])=>[k,t])].map(([k,t])=>{const b=el('button','',t);b.dataset.k=k;return b}));
-$('stf').onclick=e=>{const k=e.target.dataset?.k;if(k!=null)alege(k)};window.SUBIECT=k=>{ved='';alege(k);scrollTo({top:0,behavior:'instant'})};SUBIECT.al=subiect;window.SUBN=Object.entries(SUB).map(([k,[t]])=>[k,t]);addEventListener('cont',()=>L.length&&arata());
+$('stf').onclick=e=>{const k=e.target.dataset?.k;if(k!=null)alege(k)};$('stinap').onclick=e=>{if(e.target.dataset.ved!=null)vedere(e.target.dataset.ved)};window.SUBIECT=k=>{ved='';alege(k);scrollTo({top:0,behavior:'instant'})};SUBIECT.al=subiect;window.SUBN=Object.entries(SUB).map(([k,[t]])=>[k,t]);addEventListener('cont',()=>L.length&&arata());
 $('stq').oninput=$('sts').onchange=$('sto').onchange=()=>{cat=9;arata()};$('stm').onclick=()=>{cat+=12;arata()};
 const ia=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
 let la='';
 // #tema-ucraina deschide subiectul mare
 const laTema=()=>{const k=/^#tema-(\w+)$/.exec(location.hash)?.[1]??'',v=TM.some(t=>t.k==k)?k:'';if(v!=tema){tema=v;cat=9;if(la)arata()}};addEventListener('hashchange',laTema);
-const gataFoto=Promise.all([ia('foto/foto.json').then(f=>{FOTO=f}).catch(()=>{}),ia('proprietari.json').then(f=>{PR=f.p}).catch(()=>{}),ia('orientare.json').then(f=>{OR=f.p}).catch(()=>{}),ia('teme.json').then(f=>{TM=f;laTema()}).catch(()=>{})]);
+const gataFoto=Promise.all([ia('foto/foto.json').then(f=>{FOTO=f}).catch(()=>{}),ia('proprietari.json').then(f=>{PR=f.p}).catch(()=>{}),ia('orientare.json').then(f=>{OR=f.p}).catch(()=>{}),ia('teme.json').then(f=>{TM=f;laTema()}).catch(()=>{}),ia('harta.json').then(f=>{HA=f}).catch(()=>{})]);
+$('stfa').addEventListener('close',citit);
 $('std').onclick=e=>{if(e.target==$('std'))$('std').close()};
 function pune(d,z){if(!d?.la||d.la<la||!Array.isArray(d.grupuri))return;la=d.la;PV=Array.isArray(z?.povesti)?z.povesti:PV;if(z?.quiz)window.QUIZST=z.quiz;const vechi=L.filter(a=>a.ai),E=z?.etichete||{};L=[];
   const g=d.grupuri.map(x=>x.filter(a=>/^https:\/\//.test(a.u))).filter(x=>x.length),luat=new Set();

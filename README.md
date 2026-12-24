@@ -15,6 +15,6 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 - Informare civică, nu consultanță juridică.
 - Explicațiile sunt scrise de AI și nu au fost verificate de un jurist sau de un istoric.
 - Titlurile de știri se actualizează singure, cam la un sfert de oră. Voturile și celelalte date sunt de la ultima actualizare făcută manual.
-- Sursele sunt în aplicație, la „Surse și limite”. Paginile de lege sunt din Monitorul Oficial al României, preluate de pe Wikimedia Commons (domeniu public). Fotografiile vin de acolo și de la NASA; autorii și licențele sunt în `foto/foto.json`.
+- Sursele sunt în aplicație, la „Surse și limite”. Paginile de lege sunt din Monitorul Oficial al României, preluate de pe Wikimedia Commons (domeniu public). Fotografiile vin de acolo și de la NASA; autorii și licențele sunt în `foto/foto.json`. Harta lumii este desenată după Natural Earth (domeniu public).
 - Titlurile de știri aparțin publicațiilor. Cele din presa străină sunt traduse automat, cu modelul MADLAD-400 3B al Google (Apache 2.0), și pot avea greșeli.
 - Notele de stânga și de dreapta ale publicațiilor vin de la [Ground News](https://ground.news/rating-system) și [Media Bias/Fact Check](https://mediabiasfactcheck.com/). Partidele sunt așezate după [Chapel Hill Expert Survey 2024](https://www.chesdata.eu/ches-europe). Fonturile au licența din `font/LICENSE.txt`.
