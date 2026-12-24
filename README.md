@@ -7,7 +7,7 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 ## Ce găsești
 - **Legea:** Constituția și codurile pe subiecte, cuvintele grele și jocul „Are voie sau nu?”
 - **Politica:** instituțiile, voturile și cei 464 de parlamentari
-- **Știri:** titluri din mai multe publicații, cu orientarea lor
+- **Știri:** titluri din presa română și din cea străină, așezate pe stânga, centru și dreapta, și subiecte mari, ca războiul din Ucraina
 - **Am o problemă:** cereri, termene, drepturi, ajutoare
 - **Istorie și cifre**: istoria dreptului românesc, idei politice și statistici despre Parlament
 
@@ -15,5 +15,6 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 - Informare civică, nu consultanță juridică.
 - Explicațiile sunt scrise de AI și nu au fost verificate de un jurist sau de un istoric.
 - Titlurile de știri se actualizează singure, cam la un sfert de oră. Voturile și celelalte date sunt de la ultima actualizare făcută manual.
-- Sursele sunt în aplicație, la „Surse și limite”. Paginile de lege sunt din Monitorul Oficial al României, preluate de pe Wikimedia Commons (domeniu public). Fotografiile vin tot de acolo; autorii și licențele sunt în `foto/foto.json`.
-- Titlurile de știri aparțin publicațiilor. Fonturile au licența din `font/LICENSE.txt`.
+- Sursele sunt în aplicație, la „Surse și limite”. Paginile de lege sunt din Monitorul Oficial al României, preluate de pe Wikimedia Commons (domeniu public). Fotografiile vin de acolo și de la NASA; autorii și licențele sunt în `foto/foto.json`.
+- Titlurile de știri aparțin publicațiilor. Cele din presa străină sunt traduse automat, cu modelul MADLAD-400 3B al Google (Apache 2.0), și pot avea greșeli.
+- Notele de stânga și de dreapta ale publicațiilor vin de la [Ground News](https://ground.news/rating-system) și [Media Bias/Fact Check](https://mediabiasfactcheck.com/). Partidele sunt așezate după [Chapel Hill Expert Survey 2024](https://www.chesdata.eu/ches-europe). Fonturile au licența din `font/LICENSE.txt`.

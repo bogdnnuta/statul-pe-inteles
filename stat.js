@@ -117,7 +117,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape')inchide()});
 // #pagina, #element dintr-o pagină sau #i-<instituție>
 function ruta(){const h=location.hash.slice(1),id=DIRECT[h]??h,inst=I[id.replace(/^i-/,'')]&&id.startsWith('i-')?id.slice(2):null;
 let el=inst||!id?null:$(id);if(!el?.closest('[data-v]'))el=null;
-const lege=/^(art-\d|cod-)/.test(id);const con=id.startsWith('con-');const v=lege?$('biblioteca'):con?$('concepte'):inst?$('stat'):el?el.closest('[data-v]'):$('acasa');STAT.pagina=v.id;
+const lege=/^(art-\d|cod-)/.test(id);const con=id.startsWith('con-');const v=id.startsWith('tema-')?$('stiri'):lege?$('biblioteca'):con?$('concepte'):inst?$('stat'):el?el.closest('[data-v]'):$('acasa');STAT.pagina=v.id;
 const comuta=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x!=v);
 if(el?.matches('details'))el.open=true;
 el&&el!=v?el.scrollIntoView():scrollTo({top:0,behavior:'instant'});if(inst)arata(inst,1);

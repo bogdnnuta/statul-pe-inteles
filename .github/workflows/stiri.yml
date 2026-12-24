@@ -1,4 +1,4 @@
-# La fiecare sfert de oră: preia titlurile, le pune pe ramura „date” și trimite notificările cerute.
+# La fiecare sfert de oră: preia titlurile, le traduce pe cele din lume, le pune pe ramura „date” și trimite notificările cerute.
 # Din două în două ore, titlurile intră și în site, ca rezervă.
 name: Știri
 on:
@@ -6,30 +6,81 @@ on:
     - cron: '7,22,37,52 * * * *'
       timezone: 'Europe/Bucharest'
   workflow_dispatch:
-permissions:
-  contents: write
-  pages: write
+permissions: {}
 concurrency:
   group: stiri
+env:
+  MODEL: Nextcloud-AI/madlad400-3b-mt-ct2-int8_float32
+  VERSIUNE: b8da9b9ff845763271d2d494128daf27de122ed3
 jobs:
-  stiri:
+  # Partea care citește internetul și folosește programe străine nu are nicio cheie și nu poate scrie nicăieri
+  aduna:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: Preia titlurile
         run: |
           L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/* "$L"
           # ramura „date” are mereu o singură versiune, ca depozitul să nu crească
-          git fetch -q --depth 1 origin date
-          for f in bias_istoric.json anunturi.json; do if git cat-file -e "FETCH_HEAD:$f"; then git show "FETCH_HEAD:$f" > "$L/$f"; fi; done
+          git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" date
+          for f in bias_istoric.json tradus.json teme_zile.json; do if git cat-file -e "FETCH_HEAD:$f"; then git show "FETCH_HEAD:$f" > "$L/$f"; fi; done
           cd "$L"; python3 preia_stiri.py
-          python3 verifica.py stiri.json "$GITHUB_WORKSPACE/stiri.json"
+          python3 -c "import json;T=json.load(open('tradus.json')) if __import__('os').path.exists('tradus.json') else {};n=sum(T.get(a['id'],[''])[0]!=a['t'] for g in json.load(open('stiri.json'))['lume'] for a in g);print('de tradus:',n);open('$GITHUB_ENV','a').write(f'DE_TRADUS={n}\n')"
+      - name: Ia modelul de traducere din memoria robotului
+        if: env.DE_TRADUS != '0'
+        uses: actions/cache@v6
+        with:
+          path: ~/model
+          key: model-${{ env.VERSIUNE }}
+      # Dacă traducerea nu merge, titlurile din lume rămân în engleză, dar știrile tot ajung pe site
+      - name: Traduce titlurile din lume
+        if: env.DE_TRADUS != '0'
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v"; "$RUNNER_TEMP/v/bin/pip" install -q --only-binary :all: ctranslate2==4.9.4 sentencepiece==0.2.3 numpy==2.5.5
+          mkdir -p ~/model
+          for f in config.json shared_vocabulary.json spiece.model model.bin; do [ -s ~/model/$f ] || curl -sSfL --retry 3 -o ~/model/$f "https://huggingface.co/$MODEL/resolve/$VERSIUNE/$f"; done
+          cd "$RUNNER_TEMP/lucru"; "$RUNNER_TEMP/v/bin/python" traduce.py ~/model; touch gata
+      - name: Unește știrile și fără traduceri noi
+        run: cd "$RUNNER_TEMP/lucru"; [ -f gata ] || python3 traduce.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: stiri
+          retention-days: 1
+          path: |
+            ${{ runner.temp }}/lucru/stiri.json
+            ${{ runner.temp }}/lucru/bias_istoric.json
+            ${{ runner.temp }}/lucru/tradus.json
+            ${{ runner.temp }}/lucru/teme_zile.json
+  pune:
+    needs: aduna
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: stiri
+          path: ${{ runner.temp }}/lucru
+      - name: Verifică și alege notificările
+        run: |
+          L="$RUNNER_TEMP/lucru"; cp actualizare/anunta.mjs actualizare/verifica.py "$L"
+          git fetch -q --depth 1 origin date
+          if git cat-file -e FETCH_HEAD:anunturi.json; then git show FETCH_HEAD:anunturi.json > "$L/anunturi.json"; fi
+          cd "$L"; python3 verifica.py stiri.json "$GITHUB_WORKSPACE/stiri.json"
           node anunta.mjs alege
       - name: Salvează titlurile
         run: |
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          t=$(for f in anunturi.json bias_istoric.json stiri.json; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$RUNNER_TEMP/lucru/$f")" "$f"; done | git mktree)
+          t=$(for f in anunturi.json bias_istoric.json stiri.json teme_zile.json tradus.json; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$RUNNER_TEMP/lucru/$f")" "$f"; done | git mktree)
           git push -qf origin "$(git commit-tree "$t" -m 'Datele știrilor'):refs/heads/date"
       - name: Trimite notificările
         env:
