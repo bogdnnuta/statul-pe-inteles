@@ -65,6 +65,7 @@ function scurt(a){const n=pub(a),t=surse(a).length,d=el('div','rs-b'),b=el('span
 function rand(a){const x=el('article','rs'),c=el('div');c.append(eticheta(a),titlu(a),scurt(a));x.append(c,poza(a));return x}
 function erou(a){const x=el('article','er'),c=el('div','er-c');c.append(eticheta(a),titlu(a));if(a.p)c.append(el('p','er-p',a.p));c.append(bara(pub(a)),el('p','er-n',cuNota(a)));x.append(poza(a,1),c);return x}
 /* Fișa unei știri: în stânga ce s-a întâmplat și titlurile, în dreapta cine scrie despre asta */
+$('std').addEventListener('close',()=>window.ASCULTA?.opreste());
 function deschide(a){const o=$('std'),q=el('div','fi1'),i=el('button','inch','Închide');i.onclick=()=>o.close();const h=el('h2','',a.t);h.id='sth';const z0=el('div','inch0');z0.append(i);const st=el('div','fi-x'),c=el('div');st.append(eticheta(a),h,c);q.append(z0,st);corp(a,c);
   if(a.foto){const p=el('p','note'),u=el('a','','fotografia');u.href=a.foto.pag;const l=el('a','',a.foto.lic);l.href=a.foto.licu||a.foto.pag;for(const z of[u,l]){z.target='_blank';z.rel='noopener noreferrer'}p.append('Imagine ilustrativă, nu din articol: ',u,` de ${a.foto.aut}, `,l,', micșorată.');st.append(p)}
   o.replaceChildren(q);o.scrollTop=0;if(!o.open)o.showModal()}
@@ -79,6 +80,7 @@ function cine(a,o){const n=pub(a),d=el('dl');o.append(el('h3','','Cum sunt scris
 function corp(a,cutie){const pv=a.v&&PV.find(x=>x.id==a.v),o=el('div'),sc=el('div'),su=el('div'),p0=[['Pe scurt',o],...(pv?[['Cum s-a ajuns aici',drum(pv)]]:[]),['Cine scrie',sc],[`Articolele (${a.art.length})`,su]],bt=el('div','fil fi-p');bt.setAttribute('role','group');bt.setAttribute('aria-label','Ce vrei să vezi');
   p0.forEach(([t,x],i)=>{const b=el('button','',t);b.setAttribute('aria-pressed',!i);x.hidden=!!i;b.onclick=()=>{p0.forEach(([,y],k)=>y.hidden=k!=i);for(const z of bt.querySelectorAll('button'))z.setAttribute('aria-pressed',z==b);window.aluneca?.(bt);$('std').scrollTop=0;requestAnimationFrame(()=>su.querySelector('.fil')&&window.aluneca?.(su.querySelector('.fil')))};bt.append(b)});
   cutie.replaceChildren(bt,...p0.map(x=>x[1]));requestAnimationFrame(()=>window.aluneca?.(bt));
+  {const b=window.ASCULTA?.('Ascultă știrea',()=>[a.t,a.p,a.n&&'Ce să verifici. '+a.n].filter(Boolean));if(b)o.append(b)}
   if(a.p)o.append(el('p','rz',a.p));else o.append(el('p','','Nu avem încă un rezumat. Vezi articolele.'));
   if(a.n){const p=el('p');p.append(el('strong','','Ce să verifici: '),a.n);o.append(p)}
   if(a.d){const p=el('p');p.append(el('strong','','Cum diferă titlurile: '),a.d);sc.append(p)}cine(a,sc);

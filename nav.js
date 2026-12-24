@@ -3,10 +3,10 @@
 window.NAV=[
 {id:'stiri',t:'Știri'},
 {id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
- ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
+ ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['grupe','Patru câte patru','joc zilnic cuvinte grupe puzzle'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
  ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema statului']]],
- ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
- ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['parlament','Harta locurilor','hemiciclu coaliție']]],
+ ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['drum','Unde e legea acum?','urmărește legea stadiu promulgare drumul unei legi'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
+ ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
  ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
 {id:'statul',t:'Legea',alt:'cum funcționează statul constituție drept',big:'Constituția, codurile și cuvintele grele, traduse în română normală.',c:[
  ['Pe întrebări','Pornești de la o întrebare și ajungi la articol.',[['statul','Legea pe întrebări']]],

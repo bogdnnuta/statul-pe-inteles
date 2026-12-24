@@ -31,7 +31,7 @@ $('ac-q').innerHTML=[['cereri','Am primit o amendă','amenda'],['concediat1','M-
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const but=(t,f,c)=>{const b=el('button',c,t);b.onclick=f;return b};
 const panou=k=>{for(const b of $('ax-t').children)b.setAttribute('aria-pressed',b.dataset.k==k);for(const p of document.querySelectorAll('.ax-p'))p.hidden=p.dataset.p!=k;
-  if(k=='quiz')window.QUIZ?.(document.querySelector('.ax-p[data-p=quiz]'));if(k=='rep')requestAnimationFrame(masoara);if(k=='guv')guvern()};
+  if(k=='quiz')joaca();if(k=='rep')requestAnimationFrame(masoara);if(k=='guv')guvern()};
 /* Rezultatul simulatorului de la Politica, pe scurt */
 let gt=0;function guvern(){const o=$('ax-g'),b=window.BALANTA;if(!b?.R){o.replaceChildren(el('p','note','Se calculează…'));if(gt++<20)setTimeout(guvern,300);return}
   b.pune([]);const T=[['Cum e azi',[]],['PNL trece de partea cealaltă',[],{PNL:'jos'}],['PNL și UDMR trec de partea cealaltă',[],{PNL:'jos',UDMR:'jos'}],['Toată opoziția și UPR',[],{PNL:'jos',USR:'jos',AUR:'jos','SOS RO':'jos',UDMR:'jos',UPR:'jos'}]];
@@ -39,18 +39,21 @@ let gt=0;function guvern(){const o=$('ax-g'),b=window.BALANTA;if(!b?.R){o.replac
   const arata=i=>{b.pune(T[i][1],T[i][2]);t.textContent=$('bz-v').textContent+': cade în '+$('bz-x').textContent+' de simulări';x.textContent=$('bz-d').textContent;[...f.querySelectorAll('button')].forEach((y,j)=>y.setAttribute('aria-pressed',i==j));window.aluneca?.(f)};
   T.forEach((q,i)=>f.append(but(q[0],()=>arata(i))));o.replaceChildren(f,t,x,l);arata(0)}
 $('ax-t').onclick=e=>{const b=e.target.closest('button');if(b)panou(b.dataset.k)};
-addEventListener('pagina',e=>{if(e.detail=='acasa'&&!document.querySelector('.ax-p[data-p=quiz]').hidden)window.QUIZ?.(document.querySelector('.ax-p[data-p=quiz]'))});
+let jk='grupe';const joaca=k=>{jk=k??jk;for(const b of $('ax-j').children)b.setAttribute('aria-pressed',b.dataset.k==jk);for(const d of document.querySelectorAll('[data-j]'))d.hidden=d.dataset.j!=jk;const d=document.querySelector(`[data-j=${jk}]`);jk=='quiz'?window.QUIZ?.(d):window.GRUPE?.(d);window.aluneca?.($('ax-j'))};
+$('ax-j').onclick=e=>{const b=e.target.closest('button');if(b)joaca(b.dataset.k)};
+addEventListener('pagina',e=>{if(e.detail=='acasa'&&!document.querySelector('.ax-p[data-p=quiz]').hidden)joaca()});
 /* Știrile zilei, una câte una */
 let sk=0,SL=[];
 function stire(mut){const a=SL[sk];if(!a)return;const o=$('ax-s'),c=el('article','ax-c'),t=el('div'),p=el('p','ax-x',a.p||'');
   if(a.p)window.cuvinte?.(p);
   const pg=el('div','ax-b');SL.forEach((x,i)=>{const b=but('',()=>{sk=i;stire(1)});b.setAttribute('aria-label',`Știrea ${i+1}: ${x.t}`);if(i==sk)b.setAttribute('aria-current','true');pg.append(b)});
   const n=el('div','ax-n'),i=but('Înapoi',()=>{sk=(sk+SL.length-1)%SL.length;stire(1)}),u=but('Următoarea',()=>{sk=(sk+1)%SL.length;stire(1)},'da2'),l=but('Citește pe larg',()=>STIRE(a));n.append(i,u,l);
-  const h=el('h3');h.append(but(a.t,()=>STIRE(a)));t.append(el('p','ax-e',`Știrea ${sk+1} din ${SL.length} · ${STIRE.cand(a)}`),h,p,STIRE.scurt(a),n);c.append(STIRE.poza(a,1),t);
+  const h=el('h3');h.append(but(a.t,()=>STIRE(a)));t.append(el('p','ax-e',`${sk+1} din ${SL.length} · ${STIRE.cand(a)}`),h,p,STIRE.scurt(a),n);c.append(STIRE.poza(a,1),t);
   if(mut&&!lin.matches)c.animate([{opacity:0,transform:'translateX(16px)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
-  const j=el('p','ax-l'),v=el('a','','Toate știrile');v.href='#stiri';const bz=el('a','','Unde se duc banii tăi');bz.href='#banii';j.append(v,bz);o.replaceChildren(pg,c,j)}
+  const j=el('p','ax-l'),v=el('a','','Toate știrile');v.href='#stiri';const bz=el('a','','Unde se duc banii tăi');bz.href='#banii';j.append(v,bz);const as=o.querySelector('.as-b[aria-pressed=true]')??window.ASCULTA?.('Ascultă cele 5 știri',()=>SL.map((a,i)=>`${['Prima','A doua','A treia','A patra','A cincea'][i]} știre. ${a.t}. ${a.p??''}`),i=>{sk=i;stire(1)}),sus=el('div','ax-as');sus.append(pg);if(as)sus.append(as);o.replaceChildren(sus,c,j)}
+addEventListener('voce:gata',()=>stire());
 {let x0=null;const o=$('ax-s');o.addEventListener('pointerdown',e=>{x0=e.pointerType=='mouse'?null:e.clientX});o.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)<60||!SL.length)return;sk=(sk+(d<0?1:SL.length-1))%SL.length;stire(1)});o.style.touchAction='pan-y'}
-const st=()=>{const L=window.STIRI;if(!L?.length)return;const id=SL[sk]?.t,cu=L.filter(a=>a.p);SL=(cu.length>4?cu:L).slice(0,6);sk=Math.max(0,SL.findIndex(a=>a.t==id));stire()};
+const st=()=>{const L=window.STIRI;if(!L?.length)return;const id=SL[sk]?.t,cu=L.filter(a=>a.p);SL=(cu.length>4?cu:L).slice(0,5);sk=Math.max(0,SL.findIndex(a=>a.t==id));stire()};
 addEventListener('stiri:gata',st);st();
 // Licențele cer numele autorului
 $('ac-cr').addEventListener('toggle',()=>fetch('foto/foto.json').then(r=>r.json()).then(F=>{const f=new Map(Object.values(F).flat().map(x=>['foto/'+x.f,x])),u=[...new Set([...document.querySelectorAll('#acasa img,.cap-f img')].map(i=>i.getAttribute('src')))];
