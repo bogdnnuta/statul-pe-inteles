@@ -1,0 +1,302 @@
+[
+{
+"q": "De câți parlamentari e nevoie ca moțiunea de cenzură să dea jos Guvernul?",
+"v": [
+"Mai mult de jumătate din toți",
+"Un sfert din toți",
+"Două treimi din cei prezenți"
+],
+"e": "Se numără toți deputații și senatorii, nu doar cei din sală. Acum, pragul este 233.",
+"a": 113
+},
+{
+"q": "Câți parlamentari trebuie să semneze ca o moțiune de cenzură să fie depusă?",
+"v": [
+"Cel puțin un sfert din toți",
+"Cel puțin jumătate din toți",
+"Cel puțin 10"
+],
+"e": "Un sfert ajunge ca să o depui. Ca să treacă, ai nevoie de majoritate.",
+"a": 113
+},
+{
+"q": "Guvernul își angajează răspunderea pe o lege. Cât timp are Parlamentul să depună o moțiune de cenzură?",
+"v": [
+"3 zile",
+"10 zile",
+"30 de zile"
+],
+"e": "Dacă nu se depune sau nu trece, legea se consideră adoptată.",
+"a": 114
+},
+{
+"q": "Când începe să se aplice o ordonanță de urgență?",
+"v": [
+"După ce ajunge la Parlament și apare în Monitorul Oficial",
+"Când o anunță premierul",
+"Abia după votul Parlamentului"
+],
+"e": "De aceea poate produce efecte înainte ca Parlamentul să o voteze.",
+"a": 115
+},
+{
+"q": "Cât poate dura, cel mult, reținerea unei persoane?",
+"v": [
+"24 de ore",
+"48 de ore",
+"72 de ore"
+],
+"e": "După 24 de ore, doar un judecător poate decide arestarea.",
+"a": 23
+},
+{
+"q": "Cât poate dura, în total, arestul preventiv în timpul urmăririi penale?",
+"v": [
+"Cel mult 180 de zile",
+"Cel mult 30 de zile",
+"Oricât cere procurorul"
+],
+"e": "Se dispune pentru cel mult 30 de zile și se prelungește tot cu cel mult 30. Totalul nu poate trece de 180.",
+"a": 23
+},
+{
+"q": "Un om este trimis în judecată. Este vinovat?",
+"v": [
+"Nu, până la o condamnare definitivă",
+"Da, altfel nu ajungea la judecător",
+"Da, dacă procurorul are probe"
+],
+"e": "Se numește prezumția de nevinovăție.",
+"a": 23
+},
+{
+"q": "Împlinești 18 ani chiar în ziua alegerilor. Poți vota?",
+"v": [
+"Da",
+"Nu, abia la următoarele",
+"Doar cu acordul primăriei"
+],
+"e": "Vârsta trebuie împlinită până în ziua alegerilor, inclusiv.",
+"a": 36
+},
+{
+"q": "Ce vârstă minimă trebuie să ai ca să candidezi la Președinție?",
+"v": [
+"35 de ani",
+"30 de ani",
+"40 de ani"
+],
+"e": "Vârsta trebuie împlinită până în ziua alegerilor, inclusiv.",
+"a": 37
+},
+{
+"q": "Cât durează mandatul Președintelui?",
+"v": [
+"5 ani",
+"4 ani",
+"6 ani"
+],
+"e": "Parlamentul are mandat de 4 ani, deci alegerile nu cad mereu în același an.",
+"a": 83
+},
+{
+"q": "Câte mandate poate avea o persoană ca Președinte?",
+"v": [
+"Cel mult două",
+"Unul singur",
+"Oricâte"
+],
+"e": "Mandatele pot fi și unul după altul.",
+"a": 81
+},
+{
+"q": "Poate Președintele să fie membru de partid cât timp e în funcție?",
+"v": [
+"Nu",
+"Da, dar fără funcție de conducere",
+"Da, fără limite"
+],
+"e": "Nu poate avea nici altă funcție publică sau privată.",
+"a": 84
+},
+{
+"q": "În cât timp trebuie să promulge Președintele o lege primită de la Parlament?",
+"v": [
+"Cel mult 20 de zile",
+"Cel mult 3 zile",
+"Nu există termen"
+],
+"e": "Termenul se schimbă dacă cere reexaminarea sau dacă legea ajunge la Curtea Constituțională.",
+"a": 77
+},
+{
+"q": "De câte ori poate trimite Președintele aceeași lege înapoi la Parlament, ca să fie reexaminată?",
+"v": [
+"O singură dată",
+"De trei ori",
+"De câte ori vrea"
+],
+"e": "După aceea trebuie să o promulge, dacă legea este constituțională.",
+"a": 77
+},
+{
+"q": "Când intră în vigoare o lege, dacă nu scrie altă dată în ea?",
+"v": [
+"La 3 zile după ce apare în Monitorul Oficial",
+"În ziua votului",
+"La începutul anului următor"
+],
+"e": "Legea poate spune singură o dată mai târzie.",
+"a": 78
+},
+{
+"q": "Câți judecători are Curtea Constituțională?",
+"v": [
+"9",
+"7",
+"15"
+],
+"e": "Au un mandat de 9 ani, care nu se poate prelungi.",
+"a": 142
+},
+{
+"q": "O lege nouă se poate aplica pentru ce s-a întâmplat înainte de ea?",
+"v": [
+"Nu, doar dacă e o lege penală sau contravențională mai blândă",
+"Da, întotdeauna",
+"Da, dacă spune Guvernul"
+],
+"e": "Legea se aplică pentru viitor. Excepția îl ajută pe cel acuzat.",
+"a": 15
+},
+{
+"q": "Statul bănuiește că averea ta e obținută ilegal. Cine trebuie să dovedească?",
+"v": [
+"Statul",
+"Tu",
+"Vecinii tăi"
+],
+"e": "Constituția spune că averea se consideră obținută legal până la proba contrară.",
+"a": 44
+},
+{
+"q": "Poate statul să verifice ziarele înainte să apară?",
+"v": [
+"Nu, cenzura e interzisă",
+"Da, în campanie",
+"Da, cu aprobarea unui ministru"
+],
+"e": "Pentru ce publici poți răspunde după aceea, de exemplu dacă jignești sau minți despre cineva.",
+"a": 30
+},
+{
+"q": "Cât este, în medie, ziua normală de lucru după Constituție?",
+"v": [
+"Cel mult 8 ore",
+"Cel mult 10 ore",
+"Cât scrie în contract"
+],
+"e": "Codul muncii spune cum se plătesc orele suplimentare.",
+"a": 41
+},
+{
+"q": "Cum se pot introduce impozitele pentru bugetul de stat?",
+"v": [
+"Doar prin lege",
+"Printr-un ordin al ANAF",
+"Printr-un anunț al ministrului"
+],
+"e": "Taxele locale se stabilesc de consiliile locale și județene, în limitele legii.",
+"a": 139
+},
+{
+"q": "Parlamentul votează o schimbare a Constituției. E de ajuns?",
+"v": [
+"Nu, trebuie aprobată și prin referendum",
+"Da",
+"Nu, trebuie să semneze și premierul"
+],
+"e": "Referendumul se ține în cel mult 30 de zile de la vot.",
+"a": 151
+},
+{
+"q": "Ce nu se poate schimba în Constituție, nici prin referendum?",
+"v": [
+"Forma de republică",
+"Numărul de parlamentari",
+"Durata mandatelor"
+],
+"e": "Nu se pot schimba nici independența, întinderea teritoriului, independența justiției, pluralismul politic și limba oficială.",
+"a": 152
+},
+{
+"q": "Parlamentul îl suspendă pe Președinte. Ce urmează?",
+"v": [
+"Un referendum, în cel mult 30 de zile",
+"Președintele pleacă definitiv",
+"Se aleg imediat parlamentari noi"
+],
+"e": "Doar votul oamenilor îl poate demite după suspendare.",
+"a": 95
+},
+{
+"q": "Când poate Președintele să dizolve Parlamentul?",
+"v": [
+"Dacă Parlamentul nu acceptă un guvern în 60 de zile și respinge cel puțin două cereri",
+"Oricând",
+"Când scade în sondaje"
+],
+"e": "Trebuie să îi consulte pe șefii celor două Camere și ai grupurilor parlamentare.",
+"a": 89
+},
+{
+"q": "Poate poliția să facă percheziție noaptea?",
+"v": [
+"Nu, doar în caz de infracțiune flagrantă",
+"Da, oricând",
+"Da, dacă nu deschizi"
+],
+"e": "Percheziția o dispune judecătorul.",
+"a": 27
+},
+{
+"q": "Cât costă să trimiți o petiție unei autorități?",
+"v": [
+"Nimic",
+"Un timbru de 20 de lei",
+"Depinde de primărie"
+],
+"e": "Autoritatea este obligată să îți răspundă în termenul din lege.",
+"a": 51
+},
+{
+"q": "Cum trece o lege organică?",
+"v": [
+"Cu votul a peste jumătate din toți membrii fiecărei Camere",
+"Cu votul a peste jumătate din cei prezenți",
+"Cu două treimi din voturi"
+],
+"e": "La legile obișnuite se numără doar cei prezenți.",
+"a": 76
+},
+{
+"q": "Pe cât timp este numit Avocatul Poporului?",
+"v": [
+"5 ani",
+"2 ani",
+"Pe viață"
+],
+"e": "Îi apără pe oameni când o instituție publică le încalcă drepturile.",
+"a": 58
+},
+{
+"q": "Cine este mai presus de lege?",
+"v": [
+"Nimeni",
+"Președintele",
+"Parlamentul"
+],
+"e": "Este scris exact așa, în articolul 16.",
+"a": 16
+}
+]

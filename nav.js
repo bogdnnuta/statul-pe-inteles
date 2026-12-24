@@ -7,7 +7,7 @@ window.NAV=[
  ['Concepte juridice','Ce înseamnă apel, prescripție, inculpat.',[['concepte','Concepte juridice','termeni juridici drept recunoaște conceptul apel arvună']]],
  ['Dicționar','Cuvintele din politică și cine are voie ce.',[['dictionar','Întrebări și dicționar','cuvintele din politică cine are voie ce']]]]},
 {id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
- ['Azi','Ce se decide acum și ce poate urma.',[['acum','Politica azi','feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt']]],
+ ['Azi','Ce se decide acum și ce poate urma.',[['acum','Politica azi','feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
  ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema statului']]],
  ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
  ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['parlament','Harta locurilor','hemiciclu coaliție']]],
