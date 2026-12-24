@@ -2,7 +2,7 @@
 window.CONT_CFG={
   pornit:true, // false ascunde complet conturile
   email:true, // codurile pleacă prin serverul de email pus în Supabase
-  anunturi:false, // true după ce în Supabase e rulat supabase-anunturi.sql
+  anunturi:true, // emailul săptămânal și notificările; false le ascunde și le oprește
   vapid:'BBlo0Vh4S4EH4IvykpAB5B6itQpqRTYLPHaNRsbl25KEj913awg5gDYOE6ACoqZmyLBNRbw2Ys0SOYWHB1aL4HU', // cheia publică pentru notificări
   url:'https://vxbycuskaddlzyrohlqt.supabase.co',
   cheie:'sb_publishable_yi7CW9FPEgtgJfwfYLNf_w_TIXoeFjH',
