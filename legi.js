@@ -8,43 +8,49 @@ const bun=u=>/^https:\/\/www\.(cdep|senat|ccr)\.ro\//.test(u)?esc(u):'#';
 const memo={ia(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},pune(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const greseala=(el)=>()=>{el.innerHTML='<p>Datele nu s-au putut încărca. Reîncarcă pagina.</p>'};
 
-/* ---------- Biblioteca ---------- */
-let C=null,K=[],raft='intrebari';
-const LEGI=window.LEGI={index:[]};
+/* ---------- Biblioteca: alegi un subiect, apoi o întrebare; în dreapta apare un singur articol, pe bucăți ---------- */
+let C=null,K=[],raft='constitutie',tema=0,toata=false,ales=null,fila='e',sir=[],cate=12;
+const LEGI=window.LEGI={index:[]},lat=matchMedia('(min-width:1000px)');
+const RAFT=[['constitutie','Constituția','Statul și drepturile tale','M4 21h16M5 10h14M12 3l8 5H4zM7 10v8M12 10v8M17 10v8M4 18h16'],['munca','La muncă','Salariu, concediu, demisie','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['civil','Casă și familie','Chirie, moștenire, pagube','M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6'],['penal','Fapte și pedepse','Furt, violență, mită','M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16v.5'],['procpenal','Dosar penal','Audiere, reținere, plângere','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'],['rutier','La volan','Amenzi, permis, accidente','M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v3M17 16v3']];
+const TEME={civil:[['Contracte',[14,1270,1707]],['Chirie',[1777,1824,1831]],['Familie și moștenire',[41,373,483,975,1088]],['Vecini și pagube',[73,630,1357,1375,2517]]],
+penal:[['Când răspunzi',[19,20,113,154]],['Violență și amenințări',[193,199,206,207,208,226]],['Furt și înșelăciune',[228,244]],['Mită și justiție',[268,289,290,297]],['La volan',[336,338]]],
+procpenal:[['Drepturile tale',[4,10,81,83,90]],['Reținere și arest',[209,223]],['Plângeri',[289,336]]],
+munca:[['Contractul',[16,31,38,41]],['Când pleci sau ești dat afară',[60,75,81]],['Program și ore suplimentare',[112,114,120,123]],['Zile libere',[139,145,146]],['Salariu și plângeri',[166,268]]],
+rutier:[['Amenzi',[36,98,118]],['Permis',[102,103,111]],['Accidente',[79]]]};
 // Literele a), b), c) pe rânduri separate, ca enumerările lungi să se poată citi
 const randuri=x=>x.flatMap(t=>t.replace(/^(\(\d+[¹²³⁴⁵⁶]*\))(?=\S)/,'$1 ').replace(/([:;.,]) ?(?=[a-z]\d?\) ?\S)/g,'$1\n').split('\n')).map(t=>t.replace(/^([a-z]\d?\))(?=\S)/,'$1 '));
-const articol=(a,cod)=>{const m=cod?ADNOTARI_COD[cod.k]?.[a.n]:ADNOTARI[a.n];return`<details class="lege" id="${cod?`cod-${cod.k}-${a.n}`:'art-'+a.n}"><summary><span class="nr">${a.n}</span><h3>${esc(!cod&&TITLURI[a.n]||a.t)}</h3></summary><div class="lx">
-<h4>Pe scurt</h4><p class="fr">${esc(a.s)}</p>${m?`<h4 class="adn-h">${cod?'Ce scrie în lege':'Ce scrie în Constituție'}</h4><div data-adn="${cod?cod.k+'-':''}${a.n}"></div>${a.z?'<p class="note">Fragment. Articolul întreg e mai lung.</p>':''}`:''}
-<div class="ex"><div><h4>${a.r?'S-a întâmplat':'Exemplu imaginat'}</h4><p>${esc(a.e)}</p></div><div><h4>E ca și cum</h4><p>${esc(a.a)}</p></div></div>
-${m?'':`<details class="of1"><summary>Textul oficial</summary><div>${a.x.map(x=>`<p>${esc(x)}</p>`).join('')}${a.z?'<p class="note">Fragment. Articolul întreg e mai lung.</p>':''}</div></details>`}
-<span class="art">${cod?`${esc(cod.t)}, art. ${a.n}`:`Constituția, art. ${a.n}${m&&TITLURI[a.n]?': '+esc(a.t):''}`}</span>${window.SALVB?.(cod?`cod-${cod.k}-${a.n}`:'art-'+a.n)??''}${cod?'':ORIGINI.leg(a.n)}</div></details>`};
 const cautat=a=>nz([a.n,a.t,a.s,a.e,...a.x].join(' '));
-function rafturi(){
-  const q=nz($('bq').value.trim()),acum=q&&raft=='intrebari'?'constitutie':raft;
-  $('braft').innerHTML=[{k:'intrebari',t:'Constituția, pe întrebări'},{k:'constitutie',t:'Toată Constituția'},...K].map(k=>`<button data-k="${k.k}" aria-pressed="${k.k==raft}">${esc(k.t)}</button>`).join('');
-  window.aluneca?.($('braft'));
-  const cod=K.find(k=>k.k==raft),num=/^(?:art\.? ?)?(\d+)$/.exec(q);
-  const ok=a=>!q||(num?a.n==num[1]:q.split(/\s+/).every(p=>a.c.includes(p)));
-  let h='',n=0;
-  if(cod){const l=cod.art.filter(ok);n=l.length;h=l.map(a=>articol(a,cod)).join('')}
-  else if(acum=='intrebari'){n=30;h=GRUPE.map(([t,l])=>`<h2 class="titlu">${t}</h2>`+l.map(x=>articol(C.art.find(a=>a.n==x))).join('')).join('')}
-  else{let v1='';C.cap.forEach((c,i)=>{const pana=C.cap[i+1]?.d??999,l=C.art.filter(a=>a.n>=c.d&&a.n<pana&&ok(a));if(!l.length)return;n+=l.length;
-    const[t,...r]=c.t;h+=(t!=v1?`<h2 class="titlu">${esc(t)}</h2>`:'')+(r.length?`<h3 class="capitol">${r.map(esc).join(' · ')}</h3>`:'')+l.map(a=>articol(a)).join('');v1=t})}
-  const tot=q&&raft=='intrebari';if(tot)for(const k of K){const l=k.art.filter(ok);if(l.length){n+=l.length;h+=`<h2 class="titlu">${esc(k.t)}</h2>`+l.map(a=>articol(a,k)).join('')}}
-  $('bn').innerHTML=tot?`${de(n,'rezultate','Un rezultat')} în Constituție și în coduri.`:cod?`${de(n,'articole explicate','Un articol explicat')} cuvânt cu cuvânt din ${esc(cod.act)}. Sunt alese cele mai folosite, nu tot codul. Textul oficial de aici e din ${esc(cod.v)} și poate fi schimbat între timp: verifică pe <a href="https://legislatie.just.ro/">legislatie.just.ro</a>.`
-    :acum=='intrebari'?'30 de articole explicate cuvânt cu cuvânt.':`${n==156?'Toate cele 156 de articole':de(n,'articole','Un articol')}, cu textul publicat de <a href="${bun(C.sursa)}">Curtea Constituțională</a>.`;
-  $('bl').innerHTML=h||'<p>Nimic nu se potrivește. Încearcă un cuvânt mai simplu, de exemplu „chirie”, „vot” sau „poliție”.</p>';
-}
-LEGI.arata=id=>{const m=/^(?:art-(\d+)|cod-(\w+)-(\d+))$/.exec(id);if(!m||!C)return;raft=m[2]??(ADNOTARI[m[1]]?'intrebari':'constitutie');$('bq').value='';rafturi();const e=$(id);if(e){e.open=true;e.scrollIntoView({behavior:'instant'})}};
-$('braft').onclick=e=>{const k=e.target.dataset.k;if(k){raft=k;rafturi()}};
-// Explicațiile de pe margine se așază când articolul se deschide, fiindcă depind de lățimea lui
-$('bl').addEventListener('toggle',e=>{const o=e.target.open&&e.target.querySelector?.('[data-adn]');if(o&&!o.firstChild){const[n,k]=o.dataset.adn.split('-').reverse();ADNOT(o,k?randuri(K.find(c=>c.k==k).art.find(a=>a.n==n).x):C.art.find(a=>a.n==n).x,k?ADNOTARI_COD[k][n]:ADNOTARI[n])}},true);
-$('bq').oninput=()=>C&&rafturi();
+const cheie=(k,n)=>k=='constitutie'?'art-'+n:`cod-${k}-${n}`,ia1=id=>{const m=/^(?:art-(\d+)|cod-(\w+)-(\d+))$/.exec(id);if(!m||!C)return null;const cod=m[2]&&K.find(k=>k.k==m[2]),a=(m[2]?cod?.art:C.art)?.find(a=>a.n==(m[1]??m[3]));return a?{id,a,cod,k:m[2]??'constitutie',t:!m[2]&&TITLURI[a.n]||a.t}:null};
+const teme=()=>raft!='constitutie'?TEME[raft]:toata?C.cap.map((c,i)=>[c.t.at(-1).replace(/^(?:Titlul|Capitolul) [IVX]+: /,''),C.art.filter(a=>a.n>=c.d&&a.n<(C.cap[i+1]?.d??999)).map(a=>a.n)]):GRUPE;
+const rand=x=>`<li><button data-id="${x.id}"${x.id==ales?' aria-current="true"':''}>${esc(x.t)}</button></li>`;
+function lista(){const q=nz($('bq').value.trim());
+  $('braft').innerHTML=RAFT.map(([k,t,d,i])=>`<button data-k="${k}" aria-pressed="${!q&&k==raft}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg><b>${t}</b><span>${d}</span></button>`).join('');
+  if(q){const num=/^(?:art\.? ?)?(\d+)$/.exec(q),w=q.split(/\s+/),ok=a=>num?a.n==num[1]:w.every(p=>a.c.includes(p)),R=[...C.art.filter(ok).map(a=>'art-'+a.n),...K.flatMap(k=>k.art.filter(ok).map(a=>cheie(k.k,a.n)))].map(ia1);
+    // Întâi cele la care cuvântul e chiar în titlu
+    R.sort((x,y)=>w.every(p=>nz(y.t).includes(p))-w.every(p=>nz(x.t).includes(p)));sir=R.map(x=>x.id);
+    $('bl').innerHTML=R.length?`<p class="lg-n" role="status">${de(R.length,'rezultate','Un rezultat')}</p><ul>${R.slice(0,cate).map(rand).join('')}</ul>${R.length>cate?'<button class="lg-m" data-mai>Arată mai multe</button>':''}`:'<p role="status">Nimic nu se potrivește. Încearcă un cuvânt mai simplu, de exemplu „chirie” sau „vot”.</p>';return}
+  const T=teme();sir=T.flatMap(([,l])=>l.map(n=>cheie(raft,n)));
+  $('bl').innerHTML=T.map(([t,l],i)=>`<div class="lg-t"><button data-t="${i}" aria-expanded="${i==tema}">${esc(t)}<span>${l.length}</span></button>${i==tema?`<ul>${l.map(n=>rand(ia1(cheie(raft,n)))).join('')}</ul>`:''}</div>`).join('')+(raft=='constitutie'?`<button class="lg-m" data-tot>${toata?'Arată doar întrebările importante':'Toate cele 156 de articole'}</button>`:'')}
+function cit(){const x=ia1(ales),o=$('bc');if(!x){o.replaceChildren();return}const{a,cod}=x,m=cod?ADNOTARI_COD[cod.k]?.[a.n]:ADNOTARI[a.n],i=sir.indexOf(ales);
+  o.innerHTML=`<button class="lg-b" data-inapoi>Înapoi la listă</button><p class="lg-s">${cod?esc(cod.t):'Constituția'}, art. ${a.n}</p><h2 tabindex="-1">${esc(x.t)}</h2><p class="lg-f">${esc(a.s)}</p>
+<div class="fil" role="group" aria-label="Ce vrei să vezi">${[['e','Exemplu'],['a','E ca și cum'],['x','Textul legii']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==fila}">${t}</button>`).join('')}</div>
+<div class="lg-p">${fila=='x'?`${m?'<p class="note">Apasă pe un cuvânt subliniat ca să vezi ce înseamnă.</p>':''}<div class="lg-x"></div><p class="note">${a.z?'Este un fragment. Articolul întreg e mai lung. ':''}${cod?`Text din ${esc(cod.v)}, ${esc(cod.act)}. Verifică forma de azi pe <a href="https://legislatie.just.ro/" target="_blank" rel="noopener noreferrer">legislatie.just.ro</a>.`:`Text publicat de <a href="${bun(C.sursa)}" target="_blank" rel="noopener noreferrer">Curtea Constituțională</a>.`}</p>${cod?'':ORIGINI.leg(a.n)}`:fila=='a'?`<p>${esc(a.a)}</p>`:`<p>${esc(a.e)}</p><p class="note">${a.r?'S-a întâmplat cu adevărat.':'Exemplu imaginat.'}</p>`}</div>
+<div class="lg-j">${window.SALVB?.(ales)??''}<span></span>${i>0?'<button data-pas="-1">Anterioara</button>':''}${i>=0&&i<sir.length-1?'<button class="da1" data-pas="1">Următoarea</button>':''}</div>`;
+  if(fila=='x')ADNOT(o.querySelector('.lg-x'),cod?randuri(a.x):a.x,m??[]);window.aluneca?.(o.querySelector('.fil'))}
+/* cum: 1 = l-a ales omul, deci pe telefon arătăm doar articolul */
+function alege(id,cum){ales=id;const q=$('bq').value.trim();if(!q){const T=teme(),n=+id.split('-').at(-1),i=T.findIndex(([,l])=>l.includes(n));if(i>=0)tema=i}lista();cit();if(!cum)return;
+  $('blg').classList.add('cit');history.replaceState(history.state,'','#'+id);if(!lat.matches)$('blg').scrollIntoView({behavior:'instant',block:'start'});$('bc').querySelector('h2').focus({preventScroll:true})}
+const inapoi=()=>$('blg').classList.remove('cit');
+LEGI.arata=id=>{const x=ia1(id);if(!x)return;raft=x.k;toata=raft=='constitutie'&&!GRUPE.some(([,l])=>l.includes(x.a.n));$('bq').value='';fila='e';alege(id,1)};
+$('braft').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;raft=k;tema=0;toata=false;$('bq').value='';inapoi();alege(cheie(k,teme()[0][1][0]))};
+$('bl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)alege(d.id,1);else if(d.t!=null){tema=tema==d.t?-1:+d.t;lista();$('bl').querySelector(`[data-t="${d.t}"]`).focus({preventScroll:true})}else if('tot'in d){toata=!toata;tema=toata?-1:0;lista()}else if('mai'in d){cate+=20;lista()}};
+$('bc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.f){fila=d.f;cit();if(fila=='x'&&$('bc').querySelector('.lg-x').getBoundingClientRect().top>innerHeight*.45)$('bc').scrollIntoView({block:'start',behavior:'instant'});$('bc').querySelector(`[data-f="${fila}"]`).focus({preventScroll:true})}else if(d.pas)alege(sir[sir.indexOf(ales)+ +d.pas],1);else if('inapoi'in d){inapoi();$('bl').querySelector('[aria-current]')?.focus({preventScroll:true});$('blg').scrollIntoView({behavior:'instant',block:'start'})}});
+$('bq').oninput=()=>{if(!C)return;cate=12;inapoi();lista();if(sir.length&&!sir.includes(ales)&&$('bq').value.trim()){ales=sir[0];lista();cit()}else if(ales)cit()};
 addEventListener('articol',e=>LEGI.arata(e.detail));
 Promise.all([ia('constitutie.json'),ia('coduri.json')]).then(([c,k])=>{C=c;K=k;
   C.art.forEach(a=>a.c=cautat(a)+' '+nz(TITLURI[a.n]??''));K.forEach(x=>x.art.forEach(a=>a.c=cautat(a)));
   LEGI.index=[...C.art.map(a=>({g:'Constituția',t:`Art. ${a.n}: ${TITLURI[a.n]??a.t}`,s:TITLURI[a.n]?a.t:'',e:a.s,h:'art-'+a.n})),...K.flatMap(x=>x.art.map(a=>({g:'Coduri',t:a.t,s:`${x.t}, art. ${a.n}`,e:a.s,h:`cod-${x.k}-${a.n}`})))];
-  dispatchEvent(new Event('legi:gata'));rafturi();LEGI.arata(location.hash.slice(1))}).catch(greseala($('bl')));
+  dispatchEvent(new Event('legi:gata'));alege('art-1');LEGI.arata(location.hash.slice(1))}).catch(greseala($('bl')));
 
 /* ---------- Date comune pentru voturi ---------- */
 const CAM={'Cameră':'Camera Deputaților',Senat:'Senat'},TOT={'Cameră':330,Senat:134},JUM={'Cameră':166,Senat:68};
@@ -132,7 +138,7 @@ function altfel(){const R=calc(camA);$('acam').querySelectorAll('button').forEac
 $('acam').onclick=e=>{const c=e.target.dataset.c;if(c){camA=c;cateA=8;altfel()}};$('amai').onclick=()=>{cateA+=20;altfel()};
 
 ia('parlamentari.json').then(p=>{PA=p.parlamentari;NOM=p.nominal;const sus=()=>{if(!VOT.D)return;D=VOT.D;nevazute();listaAbs();absenti();analiza={};altfel()};sus();addEventListener('voturi:gata',sus)}).catch(()=>['nev','abs','alis'].forEach(i=>greseala($(i))()));
-addEventListener('pagina',e=>{if(e.detail=='altfel')window.aluneca?.($('acam'));if(e.detail=='biblioteca')window.aluneca?.($('braft'))});
+addEventListener('pagina',e=>{if(e.detail=='altfel')window.aluneca?.($('acam'));if(e.detail=='biblioteca'&&ales)cit()});
 
 /* ---------- Legi trecute fără vot ---------- */
 ia('legi_fara_vot.json').then(F=>{const L=F.legi,ST={'la comisii':'Se discută la Camera Deputaților','la Senat':'A ajuns la Senat','raport depus':'Așteaptă votul Camerei Deputaților','respinsa definitiv':'Respins până la urmă','la promulgare':'Așteaptă semnătura Președintelui','sesizare de neconstitutionalitate':'Contestat la CCR'},st=l=>/^Lege \d/.test(l.stadiu)?`A devenit Legea ${l.stadiu.slice(5)}`:ST[l.stadiu]??(l.stadiu=='-'?'Stadiu nespecificat':l.stadiu),lege=l=>/^Lege \d/.test(l.stadiu);

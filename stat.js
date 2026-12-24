@@ -102,7 +102,7 @@ const W=[
 ['Suspendare','Președintele este oprit temporar din funcție, până decid cetățenii la referendum.','suspend\\p{L}*'],
 ['Trimis în judecată','Procurorul a dus cazul la judecător. Omul e acuzat, nu condamnat.','trimi\\p{L}* (?:omul )?în judecată'],
 ['Vot final','Votul care decide soarta propunerii în acea Cameră, după discuții.','vot\\p{L}* final\\p{L}*']];
-$('dic').innerHTML=W.map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+
 const RX=W.map(w=>new RegExp('(?<!\\p{L})(?:'+w[2]+')(?!\\p{L})','iu'));
 // Subliniază prima apariție a fiecărui termen într-un bloc.
 function cuvinte(r){const gata=new Set(),T=document.createTreeWalker(r,4),n=[];while(T.nextNode())if(!T.currentNode.parentElement.closest('a,button,summary,.art,h4,h1,h2,h3,dl,label,svg'))n.push(T.currentNode);

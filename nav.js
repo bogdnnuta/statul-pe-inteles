@@ -9,10 +9,9 @@ window.NAV=[
  ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
  ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
 {id:'statul',t:'Legea',alt:'cum funcționează statul constituție drept',big:'Constituția, codurile și cuvintele grele, traduse în română normală.',c:[
- ['Pe întrebări','Pornești de la o întrebare și ajungi la articol.',[['statul','Legea pe întrebări']]],
- ['Constituția și codurile','96 de articole explicate cuvânt cu cuvânt.',[['biblioteca','Constituția și codurile','biblioteca de legi']]],
- ['Concepte juridice','Ce înseamnă apel, prescripție, inculpat.',[['concepte','Concepte juridice','termeni juridici drept recunoaște conceptul apel arvună']]],
- ['Dicționar','Cuvintele din politică și cine are voie ce.',[['dictionar','Întrebări și dicționar','cuvintele din politică cine are voie ce']]]]},
+ ['Constituția și codurile','Alegi un subiect și vezi ce spune legea.',[['biblioteca','Constituția și codurile','legea pe întrebări biblioteca de legi codul muncii civil penal rutier']]],
+ ['Cuvinte grele','Ce înseamnă apel, prescripție, moțiune.',[['concepte','Cuvinte grele','concepte juridice dicționar termeni juridici drept apel arvună cuvintele din politică']]],
+ ['Are voie sau nu?','Ce pot face Președintele, Guvernul și Parlamentul.',[['dictionar','Are voie sau nu?','întrebări cine are voie ce președinte guvern']]]]},
 {id:'ajutor',t:'Am o problemă',alt:'rezolvă o problemă ajutor practic',big:'Alege ce ți s-a întâmplat și vezi ce ai de făcut.',c:[
  ['Situația ta','Alegi ce ți s-a întâmplat și vezi ce ai de făcut.',[['ajutor','Situația ta']]],
  ['Cereri și termene','Modele gata de trimis și până când le poți trimite.',[['cereri','Cereri și contestații','fă o cerere plângere amendă anpc'],['termene','Termene','cât timp mai am termen limită']]],
@@ -25,9 +24,9 @@ window.NAV=[
  ['Parlamentul în cifre','Vârste, prezență, sondaje și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['exitpoll','Exit-polluri','alegeri sondaje'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
-// Politica și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
-window.DIRECT={parl:'acum',statistici:'cifre',origini:'epoci'};
-const CAP={ajutor:'judecator-1',statul:'justitie-0'};
+// Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
+window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci'};
+const CAP={ajutor:'judecator-1'};
 for(const s of NAV)if(s.c){
  if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p><div class="cap-f"><img src="foto/${CAP[s.id]}.jpg" alt="" loading="lazy" decoding="async"></div></div></div></section>`);
  // Pe fiecare pagină: filele secțiunii și, unde e cazul, paginile din aceeași filă

@@ -5,7 +5,7 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 **[Deschide aplicația](https://bogdnnuta.github.io/statul-pe-inteles/)**
 
 ## Ce găsești
-- **Legea:** Constituția articol cu articol, coduri și concepte juridice, cu explicații pe margine
+- **Legea:** Constituția și codurile pe subiecte, cuvintele grele și jocul „Are voie sau nu?”
 - **Politica:** instituțiile, voturile și cei 464 de parlamentari
 - **Știri:** titluri din mai multe publicații, cu orientarea lor
 - **Am o problemă:** cereri, termene, drepturi, ajutoare

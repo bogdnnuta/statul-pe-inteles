@@ -1,43 +1,55 @@
-// Concepte juridice: explicații scurte și jocul „Recunoaște conceptul”. Datele stau în concepte.json.
+// „Cuvinte grele”: cartonașe care se deschid pe rând și jocul „Recunoaște cuvântul” (concepte.json și dicționarul din stat.js).
+// „Are voie sau nu?”: întrebările din VOT.QA, una câte una.
 {
 const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const LEGATURI={hartie:'Explică-mi o scrisoare',termene:'Vezi termenele',drepturi:'Vezi ce drepturi ai'};
-let D=null,grup='toate';
-const dupa=id=>D.c.find(c=>c.id==id);
-const fisa=c=>`<details class="lege conc" id="con-${c.id}"><summary><div><h3>${esc(c.t)}</h3></div></summary><div class="lx">
-<h4>Pe scurt</h4><p class="fr">${esc(c.s)}</p>
-<div class="ex"><div><h4>Exemplu imaginat</h4><p>${esc(c.e)}</p></div><div><h4>E ca și cum</h4><p>${esc(c.a)}</p></div></div>
-<h4 class="conf">Nu confunda cu: ${esc(c.c[0])}</h4><p>${esc(c.c[1])}</p>
-<span class="art">${esc(c.l)}</span>${c.h?`<p><a href="#${esc(c.h)}">${LEGATURI[c.h]||(c.h.startsWith('art-')?`Citește articolul ${esc(c.h.slice(4))} din Constituție`:'Citește un articol legat de asta')}</a></p>`:''}</div></details>`;
+let D=null,T=[],grup='reguli',desc=null,fila='e',mod='c';
+const dupa=id=>T.find(c=>c.id==id);
+const lege=c=>c.h?`<a href="#${esc(c.h)}">${LEGATURI[c.h]||(c.h.startsWith('art-')?`Constituția, art. ${esc(c.h.slice(4))}`:'Vezi articolul')}</a>`:c.l?`<span class="note">${esc(c.l)}</span>`:'';
+const inauntru=c=>`<div class="cc-d"><p class="lg-f">${esc(c.s)}</p>${c.e?`<div class="fil" role="group" aria-label="Ce vrei să vezi">${[['e','Exemplu'],['a','E ca și cum'],['c','Nu confunda']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==fila}">${t}</button>`).join('')}</div><p class="cc-p">${fila=='c'?`<b>${esc(c.c[0])}.</b> ${esc(c.c[1])}`:esc(c[fila])}</p>`:''}<div class="cc-j">${lege(c)}</div></div>`;
 function lista(){
-  $('cong').innerHTML=[['toate','Toate'],...D.g].map(([k,t])=>`<button data-k="${k}" aria-pressed="${k==grup}">${t}</button>`).join('');
-  window.aluneca?.($('cong'));
-  const q=nz($('conq').value.trim()).split(/\s+/).filter(Boolean),l=D.c.filter(c=>(grup=='toate'||c.g==grup)&&q.every(x=>c.z.includes(x)));
-  $('conn').textContent=l.length==1?'Un concept':`${l.length}${l.length%100>19||(l.length&&l.length%100==0)?' de':''} concepte`;
-  $('conl').innerHTML=D.g.map(([k,t])=>{const x=l.filter(c=>c.g==k);return x.length?`<h2 class="titlu">${t}</h2>${x.map(fisa).join('')}`:''}).join('')||'<p>Nimic nu se potrivește. Încearcă un cuvânt mai simplu, de exemplu „casă”, „bani” sau „furt”.</p>';
-}
-$('cong').onclick=e=>{const k=e.target.dataset.k;if(k){grup=k;lista()}};
-$('conq').oninput=()=>D&&lista();
+  $('cong').innerHTML=[...D.g,['politica','Politică']].map(([k,t])=>`<button data-k="${k}" aria-pressed="${!$('conq').value.trim()&&k==grup}">${t}</button>`).join('');
+  const q=nz($('conq').value.trim()).split(/\s+/).filter(Boolean),l=T.filter(c=>q.length?q.every(x=>c.z.includes(x)):c.g==grup);
+  if(q.length)l.sort((a,b)=>q.every(x=>nz(b.t).includes(x))-q.every(x=>nz(a.t).includes(x)));
+  $('conl').innerHTML=l.map(c=>`<article class="cc${c.id==desc?' desc':''}" id="con-${c.id}"><h3><button data-c="${c.id}" aria-expanded="${c.id==desc}">${esc(c.t)}</button></h3>${c.id==desc?inauntru(c):''}</article>`).join('')||'<p>Nimic nu se potrivește. Încearcă un cuvânt mai simplu, de exemplu „casă”, „bani” sau „furt”.</p>';
+  window.aluneca?.($('cong'));const f=$('conl').querySelector('.fil');if(f)window.aluneca?.(f)}
+$('cong').onclick=e=>{const k=e.target.dataset.k;if(k){grup=k;desc=null;$('conq').value='';lista()}};
+$('conq').oninput=()=>{desc=null;D&&lista()};
+$('conl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f){fila=b.dataset.f;lista();$('conl').querySelector(`[data-f="${fila}"]`).focus({preventScroll:true})}else if(b.dataset.c){const c=b.dataset.c;desc=desc==c?null:c;fila='e';lista();const x=$('con-'+c);x.querySelector('button').focus({preventScroll:true});x.scrollIntoView({block:'nearest',behavior:'instant'})}};
+const modul=k=>{mod=k;for(const b of $('conm').children)if(b.dataset.m)b.setAttribute('aria-pressed',b.dataset.m==k);$('con-c').hidden=k!='c';$('con-j').hidden=k!='j';window.aluneca?.($('conm'));if(k=='c'&&D)window.aluneca?.($('cong'))};
+$('conm').onclick=e=>{if(e.target.dataset.m)modul(e.target.dataset.m)};
 
 // Joc: o situație, trei variante
 let i=0,bune=0,ordine=[],spus=null;
 const amesteca=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 function joc(focus){
-  if(i>=D.t.length)$('conj').innerHTML=`<p class="fr" tabindex="-1">Ai recunoscut ${bune} din ${D.t.length}.</p><button data-iar="1">Încearcă din nou</button>`;
+  if(i>=D.t.length)$('conj').innerHTML=`<p class="lg-f" tabindex="-1">Ai recunoscut ${bune} din ${D.t.length}.</p><button data-iar="1">Încearcă din nou</button>`;
   else{const[s,ok,,de]=D.t[i];
-  $('conj').innerHTML=`<p class="note">Situația ${i+1} din ${D.t.length}</p><p class="fr" tabindex="-1">${esc(s)}</p>`+(spus==null
+  $('conj').innerHTML=`<p class="note">Situația ${i+1} din ${D.t.length}</p><p class="lg-f" tabindex="-1">${esc(s)}</p>`+(spus==null
     ?`<div class="par">${ordine.map(x=>`<button data-o="${x}">${esc(dupa(x).t)}</button>`).join('')}</div>`
-    :`<p><b>${spus==ok?'Corect':'Nu. Răspunsul era'}: ${esc(dupa(ok).t)}.</b> ${esc(de)}</p><p><a href="#con-${ok}">Citește explicația</a></p><button data-mai="1">${i+1<D.t.length?'Situația următoare':'Vezi rezultatul'}</button>`)}
-  if(focus)$('conj').querySelector('.fr').focus({preventScroll:true});
-}
+    :`<p><b>${spus==ok?'Corect':'Nu. Răspunsul era'}: ${esc(dupa(ok).t)}.</b> ${esc(de)}</p><div class="ctl"><button class="da1" data-mai="1">${i+1<D.t.length?'Următoarea':'Vezi rezultatul'}</button></div>`)}
+  if(focus)$('conj').querySelector('.lg-f').focus({preventScroll:true})}
 const pune=()=>{spus=null;ordine=i<D.t.length?amesteca([D.t[i][1],...D.t[i][2]]):[]};
 $('conj').onclick=e=>{const d=e.target.dataset;
   if(d.o){spus=d.o;if(spus==D.t[i][1])bune++}else if(d.mai){i++;pune()}else if(d.iar){i=bune=0;pune()}else return;joc(1)};
 
-const arata=id=>{if(!D||!/^con-/.test(id))return;grup='toate';$('conq').value='';lista();const e=$(id);if(e){e.open=true;e.scrollIntoView({behavior:'instant'})}};
+const arata=id=>{const c=D&&/^con-/.test(id)&&dupa(id.slice(4));if(!c)return;grup=c.g;desc=c.id;fila='e';$('conq').value='';modul('c');lista();requestAnimationFrame(()=>$(id)?.scrollIntoView({behavior:'instant',block:'center'}))};
 addEventListener('concept',e=>arata(e.detail));
+addEventListener('pagina',e=>{if(e.detail=='concepte')modul(mod)});
 fetch('concepte.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
-  D.c.forEach(c=>c.z=nz([c.t,c.s,c.e,c.a,...c.c,c.l].join(' ')));
+  T=[...D.c,...STAT.W.map(([t,s],n)=>({id:'dic'+n,g:'politica',t,s}))];
+  T.forEach(c=>c.z=nz([c.t,c.s,c.e,c.a,...(c.c??[]),c.l].join(' ')));
   window.CONCEPTE=D.c;pune();lista();joc();arata(location.hash.slice(1))}).catch(()=>{$('conl').innerHTML='<p>Datele nu s-au putut încărca. Reîncarcă pagina.</p>'});
+
+/* ---------- Are voie sau nu? ---------- */
+const QA=window.VOT.QA,bun=b=>/^Nu/.test(b)?['nu']:b=='Da.'?['da']:/^Da/.test(b)?['da','lim']:['lim'],BT=[['da','Da'],['lim','Da, dar cu limite'],['nu','Nu']];
+let n=0,scor=0,rasp=null;
+const art=d=>`<a href="#art-${/\d+/.exec(d)[0]}">Constituția, ${d}</a>`;
+function intreb(focus){const o=$('avn');if(n>=QA.length){o.innerHTML=`<h2 tabindex="-1">Ai răspuns bine la ${scor} din ${QA.length}</h2><div class="ctl"><button class="da1" data-iar>Ia-o de la capăt</button></div>`}
+  else{const[a,b,c,d]=QA[n];o.innerHTML=`<div class="av-s" aria-hidden="true">${QA.map((_,k)=>`<i${k<n?' class="da"':k==n?' class="aici"':''}></i>`).join('')}</div><p class="note">Întrebarea ${n+1} din ${QA.length}</p><h2 tabindex="-1">${esc(a)}</h2>${rasp==null?`<div class="av-b">${BT.map(([k,t])=>`<button data-r="${k}">${t}</button>`).join('')}</div>`:`<p class="av-o">${bun(b).includes(rasp)?'Ai răspuns bine.':'Nu e așa.'}</p><p class="lg-f"><strong>${esc(b)}</strong> ${esc(c)}</p><div class="ctl"><button class="da1" data-mai>${n+1<QA.length?'Următoarea':'Vezi rezultatul'}</button>${art(d)}</div>`}`}
+  if(focus)o.querySelector('h2').focus({preventScroll:true})}
+$('avn').onclick=e=>{const d=e.target.dataset;if(d.r){rasp=d.r;if(bun(QA[n][1]).includes(rasp))scor++}else if('mai'in d){n++;rasp=null}else if('iar'in d){n=scor=0;rasp=null}else return;intreb(1)};intreb();
+VOT.intreaba=t=>{$('q').value=t;$('q').dispatchEvent(new Event('input'));$('av-t').open=true;const x=$('qa').querySelector('details');if(x)x.open=true;location.hash='dictionar';setTimeout(()=>$('av-t').scrollIntoView({behavior:'instant',block:'start'}),350)};
+VOT.termen=t=>{const c=T.find(c=>c.g=='politica'&&c.t==t);location.hash=c?'con-'+c.id:'concepte'};
 }

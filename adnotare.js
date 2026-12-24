@@ -36,9 +36,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&art&&zi!=
 const iaJ=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
 Promise.all([iaJ('constitutie.json'),iaJ('coduri.json').catch(()=>null)]).then(([c,k])=>{art=c.art;cod=k;arata()}).catch(()=>{$('ac-ad').textContent='Textul nu s-a putut încărca. Reîncarcă pagina.'});
 
-/* ---------- Pagina „Legea”: începe cu o întrebare ---------- */
-$('statul').insertAdjacentHTML('beforeend',`<section class="band"><div class="in"><h2>Începe cu o întrebare</h2><p class="big">Cele mai importante 30 de articole din Constituție, explicate cuvânt cu cuvânt.</p><div class="intr">${GRUPE.map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(n=>`<li><a href="#art-${n}">${TITLURI[n]}</a></li>`).join('')}</ul></div>`).join('')}</div></div></section>`);
-
 /* ---------- Cuvinte grele: [regulă pe text fără diacritice, cuvântul, explicația] ---------- */
 const CV=[
 ['motiun\\w* de cenzura|\\bmotiun(?!\\w* simpl)','Moțiune de cenzură','Votul prin care Parlamentul dă jos Guvernul. Trebuie mai mult de jumătate din toți parlamentarii. {113}'],
