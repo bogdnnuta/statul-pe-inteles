@@ -4,7 +4,7 @@ window.NAV=[
 {id:'stiri',t:'Știri'},
 {id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
  ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['grupe','Patru câte patru','joc zilnic cuvinte grupe puzzle'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
- ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema statului']]],
+ ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema harta statului cum devine o idee lege plângere penală cade guvernul suspendare președinte']]],
  ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['drum','Unde e legea acum?','urmărește legea stadiu promulgare drumul unei legi'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
  ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
  ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
@@ -25,7 +25,7 @@ window.NAV=[
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
-window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci'};
+window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',drumuri:'harta-lege',plangere:'harta-plangere'};
 const CAP={ajutor:'judecator-1'};
 for(const s of NAV)if(s.c){
  if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p><div class="cap-f"><img src="foto/${CAP[s.id]}.jpg" alt="" loading="lazy" decoding="async"></div></div></div></section>`);

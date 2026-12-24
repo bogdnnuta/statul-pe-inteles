@@ -66,9 +66,6 @@ input,textarea{font:16px/24px "IBM Plex Sans",Arial,sans-serif;display:block;wid
 
 /* Schema statului */
 .casa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;margin-top:32px;align-items:start}
-.tmp,.col{display:grid;gap:8px}.col{grid-template-columns:repeat(3,minmax(0,1fr))}
-.tmp button{text-align:center;padding:16px 8px;border-color:var(--line);background:var(--soft)}.tmp button:hover{border-color:var(--line)}.tmp button[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}.tmp .col button{padding:32px 4px}
-.tmp b,.tmp span{display:block}.tmp span{font-size:15px;line-height:20px;font-weight:400;color:var(--dim)}.tmp [aria-pressed=true] span{color:inherit}
 #alte{margin-top:24px}#alte div{display:flex;flex-wrap:wrap;gap:0 4px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}#alte span{flex:0 0 132px;font-size:15px;color:var(--dim)}#alte button{border-color:transparent;font-size:15px;font-weight:400;min-height:36px;padding:5px 8px}#alte button:not([aria-pressed=true]){text-decoration:underline;text-decoration-color:var(--gri);text-underline-offset:4px;background:none}
 #card{border:1px solid var(--line);border-radius:2px;padding:24px;scroll-margin-top:12px}#card h3{font-size:15px;line-height:20px;color:var(--dim);margin-top:16px}
 ul.da,ul.nu{list-style:none;padding:0;margin:4px 0 0}.da li,.nu li{padding:2px 0 2px 24px;position:relative}.da li:before,.nu li:before{position:absolute;left:0}.da li:before{content:"\2713";color:var(--act)}.nu li:before{content:"\2715";color:var(--dim)}
@@ -174,7 +171,7 @@ footer{font-size:15px;line-height:20px;border-top:1px solid var(--line)}footer h
 @media(max-width:860px){.tb{padding:0 8px}.tb button{min-height:40px;min-width:40px;justify-content:center}.tb .cauta{min-width:40px;background:none;border-color:transparent}.cauta span,.cauta kbd,.fir .fir-1,.fir-1+li svg,.pal-jos{display:none}.lat-a{min-height:44px}.pal-camp input{font-size:16px}.pal-fundal{padding:8px}
 .casa,.pb,.ap,.two,.step,#qa,#dic{grid-template-columns:minmax(0,1fr)}.band{padding:32px 16px}[data-v]>.band+.band .in{padding-top:32px}#alte button{min-height:44px}footer ul{columns:1}
 .vot summary{grid-template-columns:minmax(0,1fr) 16px}.vot summary>*{grid-column:1}.vot summary:after{grid-column:2;grid-row:1}.vd{grid-template-columns:minmax(0,1fr);gap:16px}.vd>div:last-child{grid-column:1}}
-@media(max-width:560px){.fir li:has(+.fir-3),.fir-3 svg{display:none}.lx{padding-left:0}.ex,.doua,.cifre{grid-template-columns:minmax(0,1fr)}.rand{flex-wrap:wrap}.alg button{min-height:44px}#pb{grid-template-columns:minmax(0,1fr)}#alte span{flex-basis:100%;padding-top:8px}#alte button{padding-inline:0;margin-right:16px}#cff div{gap:16px}.now li{grid-template-columns:minmax(0,1fr)}.tmp .col button{padding:24px 2px}.fil button,.par button{min-height:44px}#hemi text:not(.n){font-size:26px}}
+@media(max-width:560px){.fir li:has(+.fir-3),.fir-3 svg{display:none}.lx{padding-left:0}.ex,.doua,.cifre{grid-template-columns:minmax(0,1fr)}.rand{flex-wrap:wrap}.alg button{min-height:44px}#pb{grid-template-columns:minmax(0,1fr)}#alte span{flex-basis:100%;padding-top:8px}#alte button{padding-inline:0;margin-right:16px}#cff div{gap:16px}.now li{grid-template-columns:minmax(0,1fr)}.fil button,.par button{min-height:44px}#hemi text:not(.n){font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,#con,.tb{transition:none}}
 
 /* Pagina de start */
@@ -285,17 +282,12 @@ button.ac-poza{position:absolute;left:23%;right:23%;bottom:0;top:46%;height:auto
 <section class="ac-cr"><div class="ac-in"><details id="ac-cr"><summary>Autorii fotografiilor</summary><ul></ul></details></div></section>
 </div>
 <div data-v id="stat" hidden>
-<section class="band"><div class="in"><h1>Cine ce face</h1><p class="big">Statul e ca o clădire. Apasă pe o parte ca să vezi ce face.</p>
-<div class="casa"><div>
-<div class="tmp"><button class="acop" data-i="ccr"><b>Constituția</b><span>păzită de CCR</span></button>
-<button class="grd" data-i="presedinte"><b>Președintele</b><span>îi ține împreună</span></button>
-<div class="col"><button data-i="parlament"><b>Parlamentul</b><span>face legile</span></button><button data-i="guvern"><b>Guvernul</b><span>conduce țara</span></button><button data-i="instante"><b>Judecătorii</b><span>fac dreptate</span></button></div>
-<button class="baza" data-i="tu"><b>Tu, cetățeanul</b><span>puterea pornește de aici</span></button></div>
-<div id="alte"></div></div>
+<section class="band"><div class="in"><h1>Cine ce face</h1><p class="big">Nicio instituție nu conduce singură. Apasă pe una și vezi pe cine poate opri și cine o poate opri pe ea.</p>
+<div class="fil hz-p" id="hz-p" role="group" aria-label="Ce arată harta"></div>
+<div class="hz0" id="hz"><div><div class="hz-h" id="hz-h"></div><p class="note hz-g">Săgeata pleacă de la cine are puterea și ajunge la cel asupra căruia o are. Harta arată doar legăturile importante.</p></div><div class="hz-d" id="hz-d" aria-live="polite"></div></div></div></section>
+<section class="band"><div class="in"><h2>Fiecare instituție, pe scurt</h2><div class="casa"><div id="alte"></div>
 <article id="card" aria-live="polite"></article></div></div></section>
 <section class="band"><div class="in"><h2 style="margin-bottom:16px">Mai multe explicații</h2>
-<details class="sec" id="drumuri"><summary><h3>Cum devine o idee lege</h3></summary><ol class="pasi" id="d1" data-g></ol></details>
-<details class="sec" id="plangere"><summary><h3>Ce se întâmplă după o plângere penală</h3></summary><ol class="pasi" id="d2" data-g></ol></details>
 <details class="sec" id="confuzii"><summary><h3>Se confundă des</h3></summary><div id="cf"></div></details>
 <details class="sec" id="test"><summary><h3>Verifică ce ai reținut</h3></summary><div id="tq" aria-live="polite"></div></details></div></section>
 </div>
@@ -378,7 +370,7 @@ button.ac-poza{position:absolute;left:23%;right:23%;bottom:0;top:46%;height:auto
 <div class="bg"><div><div class="bf"><div class="fil" id="bm" role="group" aria-label="Ce salariu știi"><button data-m="brut">Salariul brut</button><button data-m="net">Cât iau în mână</button></div><div class="fil" id="bp" role="group" aria-label="Perioada"><button data-p="1">Pe lună</button><button data-p="12">Pe an</button></div></div>
 <label for="bv">Salariul lunar, în lei<input id="bv" inputmode="numeric" autocomplete="off" value="6.000"></label><input type="range" id="br" min="3000" max="30000" step="100" aria-label="Salariul lunar, cu glisorul"><p class="note" id="be" role="status"></p>
 <div id="bx"><p class="btot"><strong id="bnt" aria-live="polite"></strong><span id="btl"></span></p><div class="bs" id="bs" aria-hidden="true"></div><ul class="bl" id="bnl"></ul></div></div>
-<aside><div class="bon" id="bb"></div><div class="ctl"><button id="bc">Copiază bonul</button><a href="#salariu">Calcul detaliat de salariu</a></div><p class="note" id="bcs" role="status"></p><details class="of1" id="bcd"><summary>Vezi textul</summary><textarea id="btx" rows="12" readonly aria-label="Bonul ca text"></textarea></details></aside></div></div></section>
+<aside><div class="bon" id="bb"></div><div class="ctl"><button id="bcop">Copiază bonul</button><a href="#salariu">Calcul detaliat de salariu</a></div><p class="note" id="bcs" role="status"></p><details class="of1" id="bcd"><summary>Vezi textul</summary><textarea id="btx" rows="12" readonly aria-label="Bonul ca text"></textarea></details></aside></div></div></section>
 <section class="band"><div class="in"><h2>Pe domenii</h2><p class="lead">Aceiași bani, priviți altfel: cât ar reveni fiecărui domeniu din taxele tale. Sumele nu se adună cu cele de sus, pentru că un profesor, de exemplu, apare și la salarii, și la școli.</p><ul class="bd" id="bd"></ul></div></section>
 <section class="band"><div class="in bi"><div><h2>Din 100 de lei cheltuiți, <span id="bimp"></span> sunt împrumutați</h2><p>În 2027 statul vrea să cheltuiască 859,2 miliarde de lei și să încaseze 737,4 miliarde. Diferența o împrumută, iar pentru datorii plătește dobânzi.</p></div><div class="bsu" id="bsuta" role="img" aria-label="100 de pătrate, câte unul pentru fiecare leu. Cele violet sunt lei împrumutați."></div></div></section>
 <section class="band"><div class="in"><details class="of1" open><summary>Cum am calculat</summary><div><p>Este o estimare: împărțim taxele tale la fel cum e împărțit bugetul întreg. În realitate, contribuția la pensii merge la pensii și cea la sănătate la sănătate, iar o parte din impozit ajunge la primării.</p><p>Taxele din salariu sunt cele din decembrie 2026, pentru un loc de muncă de bază, fără persoane în întreținere. Contribuția firmei e inclusă. TVA-ul și accizele pe care le plătești la cumpărături nu sunt.</p><p>Cifrele sunt din <a href="https://mfinante.gov.ro/despre-minister/-/asset_publisher/uwgr/content/ministerul-finan-c8-9belor-a-publicat-c3-aen-transparen-c8-9b-c4-83-proiectul-bugetului-pentru-2027">comunicatul Ministerului Finanțelor din 21 decembrie 2026</a>. Categoria „Restul” e calculată de noi, prin scădere, și presupune că investițiile nu se suprapun cu celelalte trei. Bugetul era atunci un proiect, deci sumele se pot schimba.</p></div></details></div></section></div>
@@ -528,6 +520,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):window.claude?.hot?.dat
 <script src="banii.js"></script>
 <script src="asculta.js"></script><script src="stiri.js"></script><script src="quiz.js"></script><script src="balanta.js"></script><script src="grupe.js"></script><script src="drum.js"></script><script src="apropiati.js"></script>
 <script src="portal.js"></script>
-<script src="acasa.js"></script><script src="file.js"></script>
+<script src="acasa.js"></script><script src="file.js"></script><script src="harta.js"></script>
 <script src="aprobare.js"></script>
 <script src="ux.js"></script><script src="cuprins.js"></script></body></html>

@@ -36,7 +36,7 @@ function moment(d){
   const x=M[k],m=azi.getMonth()+1,de=azi.getFullYear()-x.a-(m<x.l||m==x.l&&azi.getDate()<x.z),o=$('fs-c'),s=el('div','fs-d'),p=el('div','fs-p'),r=el('div','fs-r'),j=el('p','fs-l');
   s.append(el('p','fs-zi',`${x.z} ${LU[x.l-1]}`),el('p','fs-an',x.a),el('p','fs-de',(x.l==azi.getMonth()+1&&x.z==azi.getDate()?'Chiar azi, acum ':'Acum ')+(de==1?'un an':de+(de%100>0&&de%100<20?' ani':' de ani'))+(x.v?', pe calendarul vechi':'')));
   p.append(el('h3','',x.t),el('p','',x.s));r.append(el('h4','','Ce a rămas'),el('p','',x.u));
-  j.append(leg('Constituția, articolul '+x.art,'#art-'+x.art),leg('Sursa: '+x.src[0],x.src[1]));r.append(j);
+  if(x.h)j.append(leg('Vezi pe harta statului','#harta-'+x.h));j.append(leg('Constituția, articolul '+x.art,'#art-'+x.art),leg('Sursa: '+x.src[0],x.src[1]));r.append(j);
   o.replaceChildren(s,p,r);
   const g=$('fs-g');g.value=k;g.setAttribute('aria-valuetext',`${x.z} ${LU[x.l-1]} ${x.a}: ${x.t}`);
   [...$('fs-t').children].forEach((t,i)=>t.classList.toggle('da',i==k));$('fs-i').disabled=!k;$('fs-u').disabled=k==M.length-1;

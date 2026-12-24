@@ -25,7 +25,7 @@ sie:{n:'SIE',f:'Adună informații din afara țării.',da:['Caută din timp peri
 primar:{n:'Primarul',f:'Conduce primăria și rezolvă treburile localității.',da:['Se ocupă de străzi, curățenie, parcuri, autorizații și taxe locale.','Pune în practică ce votează consiliul local.'],nu:['Nu face legi pentru țară.','Nu este șeful poliției și nici al judecătorilor.','Nu este subordonat prefectului.'],cine:'Îl votezi tu, o dată la 4 ani.',tu:'Groapă în stradă, gunoi neridicat, certificat de urbanism, taxe pe casă.',s:'art. 121, 123'},
 consiliu:{n:'Consiliul local și județean',f:'Votează regulile și bugetul localității sau ale județului.',da:['Consiliul local decide pentru oraș sau comună.','Consiliul județean se ocupă de lucruri comune: drumuri județene, unele spitale.'],nu:['Nu poate încălca legile țării.'],cine:'Consilierii sunt votați de tine, o dată la 4 ani.',tu:'Ședințele sunt publice: poți merge să vezi ce votează.',s:'art. 121, 122'},
 prefect:{n:'Prefectul',f:'Este omul Guvernului în județ.',da:['Verifică dacă primăriile și consiliile respectă legea.','Poate cere judecătorului să anuleze o decizie ilegală a lor.'],nu:['Nu este șeful primarului.','Nu este ales prin vot.'],cine:'Numit de Guvern, câte unul în fiecare județ și în București.',tu:'Când crezi că primăria a luat o decizie ilegală.',s:'art. 123'}};
-const G=[['Cine anchetează',['politie','parchet','dna','diicot']],['Cine verifică',['avp','conturi','ani','csm']],['Aproape de tine',['primar','consiliu','prefect']],['Alte instituții',['iccj','sri','sie']]];
+const G=[['Pe hartă',['tu','parlament','guvern','presedinte','instante','ccr']],['Cine anchetează',['politie','parchet','dna','diicot']],['Cine verifică',['avp','conturi','ani','csm']],['Aproape de tine',['primar','consiliu','prefect']],['Alte instituții',['iccj','sri','sie']]];
 
 const STAT=window.STAT={I,pagina:'acasa',curent:'parlament',deVerificat:undefined};
 function arata(k,mut){const x=I[k];if(!x)return;
@@ -33,8 +33,9 @@ document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',b
 STAT.curent=k;dispatchEvent(new CustomEvent('institutie',{detail:k}));
 $('card').innerHTML=`<h2>${x.n}</h2><p class="fr">${x.f}</p><h3>Ce face</h3><ul class="da">${x.da.map(t=>`<li>${t}</li>`).join('')}</ul><h3>Ce nu face</h3><ul class="nu">${x.nu.map(t=>`<li>${t}</li>`).join('')}</ul><h3>Cum ajung acolo</h3><p>${x.cine}</p><h3>Când te interesează pe tine</h3><p>${x.tu}</p>${x.plus?`<p class="note">${x.plus}</p>`:''}${x.s?`<p class="art">Constituția, ${x.s}</p>`:''}`;
 cuvinte($('card'));
-if(mut&&$('card').getBoundingClientRect().top>innerHeight*.6)$('card').scrollIntoView({block:'start'})}
+if(mut&&!STAT.harta?.has(k)&&$('card').getBoundingClientRect().top>innerHeight*.6)$('card').scrollIntoView({block:'start'})}
 $('alte').innerHTML=G.map(([t,l])=>`<div><span>${t}</span>${l.map(k=>`<button data-i="${k}">${I[k].n.replace(/ \(.*/,'')}</button>`).join('')}</div>`).join('');
+STAT.arata=arata;
 $('stat').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)arata(b.dataset.i,1)});
 
 // ---------- Unde mă duc ----------
@@ -56,12 +57,6 @@ $('pb').innerHTML=U.map((u,i)=>`<button data-u="${i}">${u[0]}</button>`).join(''
 function merg(i){const u=U[i];document.querySelectorAll('#pb button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
 $('pr').innerHTML=`<h3>${u[0]}</h3><p class="fr">${u[2]}</p><p>${u[3]}</p><div class="ctl">${FA[u[0]]||''}${u[1]?`<button data-i="${u[1]}">Ce este: ${I[u[1]].n}</button>`:''}</div>`;cuvinte($('pr'))}
 $('pb').onclick=e=>{if(e.target.dataset.u){merg(+e.target.dataset.u);if($('pr').getBoundingClientRect().top>innerHeight*.7)$('pr').scrollIntoView({block:'center'})}};
-
-// ---------- Drumuri pas cu pas ----------
-const D1=[['Cineva are o idee','Guvernul, un parlamentar sau cel puțin 100.000 de cetățeni propun o lege.'],['Prima Cameră votează','Unele legi încep la Camera Deputaților, altele la Senat. Dacă trece termenul de 45 sau 60 de zile fără vot, propunerea merge mai departe ca adoptată.'],['A doua Cameră decide','Ea are, de regulă, ultimul cuvânt: o adoptă sau o respinge.'],['Se poate cere o verificare','CCR se uită dacă legea respectă Constituția, dar doar dacă cineva îndreptățit cere asta.'],['Președintele semnează','Are cel mult 20 de zile. O poate trimite înapoi la Parlament, dar o singură dată.'],['Legea se publică','Apare în Monitorul Oficial și se aplică după 3 zile sau de la data scrisă în ea.']];
-const D2=[['Cineva anunță fapta','Victima sau altcineva merge la poliție ori la parchet.'],['Se strâng probe','Poliția caută dovezi, iar procurorul conduce ancheta.'],['Procurorul alege','Închide dosarul sau trimite omul în judecată. Asta înseamnă acuzație, nu condamnare.'],['Judecătorul decide','Ascultă ambele părți și hotărăște: vinovat sau nevinovat.'],['Se poate face apel','O instanță mai mare verifică. Omul este considerat nevinovat până la hotărârea definitivă.']];
-const pasi=l=>l.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
-$('d1').innerHTML=pasi(D1);$('d2').innerHTML=pasi(D2);
 
 // ---------- Se confundă des ----------
 const C=[['Parchet','Tribunal','Procurorii acuză.','Judecătorii decid.'],['CCR','Înalta Curte','Verifică legile.','Judecă oameni și cazuri.'],['Președinte','Premier','Reprezintă țara și propune premierul.','Conduce Guvernul zi de zi.'],['Primar','Prefect','Îl alegi tu.','Îl trimite Guvernul.'],['Reținut','Condamnat','Oprit de anchetatori pentru cel mult 24 de ore.','Găsit vinovat de judecător.'],['Lege','Ordonanță de urgență','O votează Parlamentul.','O dă Guvernul repede, apoi ajunge la Parlament.']];
@@ -117,11 +112,11 @@ addEventListener('keydown',e=>{if(e.key=='Escape')inchide()});
 // #pagina, #element dintr-o pagină sau #i-<instituție>
 function ruta(){const h=location.hash.slice(1),id=DIRECT[h]??h,inst=I[id.replace(/^i-/,'')]&&id.startsWith('i-')?id.slice(2):null;
 let el=inst||!id?null:$(id);if(!el?.closest('[data-v]'))el=null;
-const lege=/^(art-\d|cod-)/.test(id);const con=id.startsWith('con-');const v=id.startsWith('tema-')?$('stiri'):lege?$('biblioteca'):con?$('concepte'):inst?$('stat'):el?el.closest('[data-v]'):$('acasa');STAT.pagina=v.id;
+const lege=/^(art-\d|cod-)/.test(id);const con=id.startsWith('con-'),hr=id.startsWith('harta-');const v=hr?$('stat'):id.startsWith('tema-')?$('stiri'):lege?$('biblioteca'):con?$('concepte'):inst?$('stat'):el?el.closest('[data-v]'):$('acasa');STAT.pagina=v.id;
 const comuta=()=>{document.querySelectorAll('[data-v]').forEach(x=>x.hidden=x!=v);
 if(el?.matches('details'))el.open=true;
 el&&el!=v?el.scrollIntoView():scrollTo({top:0,behavior:'instant'});if(inst)arata(inst,1);
-dispatchEvent(new CustomEvent('pagina',{detail:v.id}));if(lege||con)dispatchEvent(new CustomEvent(con?'concept':'articol',{detail:id}))};
+dispatchEvent(new CustomEvent('pagina',{detail:v.id}));if(hr)dispatchEvent(new CustomEvent('harta',{detail:id}));if(lege||con)dispatchEvent(new CustomEvent(con?'concept':'articol',{detail:id}))};
 window.tranzitie?tranzitie(v,comuta):comuta()}
 STAT.ruta=ruta;
 addEventListener('hashchange',ruta);

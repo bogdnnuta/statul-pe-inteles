@@ -26,7 +26,7 @@ function arata(){document.querySelectorAll('#bm button').forEach(b=>b.setAttribu
 $('bm').onclick=e=>{const m=e.target.dataset.m;if(!m||m==mod)return;const r=calc();mod=m;if(r)$('bv').value=nr(m=='net'?r.net:r.b);arata()};
 $('bp').onclick=e=>{if(e.target.dataset.p){per=+e.target.dataset.p;arata()}};
 $('bv').oninput=arata;$('br').oninput=()=>{$('bv').value=nr(+$('br').value);arata()};
-$('bc').onclick=async()=>{const a=$('btx');let ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch{$('bcd').open=true;a.focus();a.select();try{ok=document.execCommand('copy')}catch{}}$('bcs').textContent=ok?'Bonul a fost copiat ca text.':'Textul e selectat. Copiază-l cu Ctrl C.'};
+$('bcop').onclick=async()=>{const a=$('btx');let ok=false;try{await navigator.clipboard.writeText(a.value);ok=true}catch{$('bcd').open=true;a.focus();a.select();try{ok=document.execCommand('copy')}catch{}}$('bcs').textContent=ok?'Bonul a fost copiat ca text.':'Textul e selectat. Copiază-l cu Ctrl C.'};
 $('bimp').textContent=nr(DEF/TOT*100);$('bsuta').innerHTML=Array.from({length:100},(_,i)=>`<i${i>=100-Math.round(DEF/TOT*100)?' class="im"':''}></i>`).join('');
 arata();
 }
