@@ -7,7 +7,7 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 ## Ce găsești
 - **Legea:** Constituția și codurile pe subiecte, cuvintele grele și jocul „Are voie sau nu?”
 - **Politica:** instituțiile, voturile, cei 464 de parlamentari și ce urmează în Parlament
-- **Știri:** titluri din presa română și din cea străină, așezate pe stânga, centru și dreapta, și subiecte mari, ca războiul din Ucraina
+- **Știri:** titluri din presa română și din cea străină, așezate la stânga, la centru și la dreapta, și subiecte mari, ca războiul din Ucraina
 - **Am o problemă:** cereri, termene, drepturi, ajutoare
 - **Banii publici:** bugetul țării, cheltuielile și licitațiile fiecărui municipiu, contractele mari ale statului, comerțul și banii partidelor
 - **Istorie și cifre**: toate alegerile din 1864 încoace, istoria dreptului românesc, idei politice și statistici despre Parlament
@@ -20,4 +20,4 @@ Constituția, legile, Parlamentul și știrile politice din România, explicate 
 - „Fila zilei” folosește texte scurtate de pe [Wikipedia în română](https://ro.wikipedia.org/), licența [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ro), păstrată și pentru fișierele din `zile/`. Evenimentele nu au fost verificate unul câte unul. Sursele pentru „Fila statului” sunt lângă fiecare moment.
 - Banii: [Eurostat](https://ec.europa.eu/eurostat) (buget, datorie, comerț), [Ministerul Dezvoltării](https://dpfbl.mdlpa.ro/) (bugetele orașelor), [SEAP, prin data.gov.ro](https://data.gov.ro/) (contracte, licența CC BY 4.0), [TED](https://ted.europa.eu/) (licitații deschise) și [Expert Forum](https://expertforum.ro/) (banii partidelor). Rezultatele alegerilor sunt adunate de pe [Wikipedia](https://en.wikipedia.org/wiki/Elections_in_Romania), licența [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.ro), păstrată și pentru `alegeri.json`.
 - Titlurile de știri aparțin publicațiilor. Cele din presa străină sunt traduse automat, cu modelul MADLAD-400 3B al Google (Apache 2.0), și pot avea greșeli.
-- Notele de stânga și de dreapta ale publicațiilor vin de la [Ground News](https://ground.news/rating-system) și [Media Bias/Fact Check](https://mediabiasfactcheck.com/). Partidele sunt așezate după [Chapel Hill Expert Survey 2024](https://www.chesdata.eu/ches-europe). Fonturile au licența din `font/LICENSE.txt`.
+- Articolele din presa română primesc nota de la un model propriu, experimental, care citește textul și poate greși. Textul articolelor nu se păstrează. Sunt sărite publicațiile care nu permit citirea automată. Notele publicațiilor străine vin de la [Ground News](https://ground.news/rating-system) și [Media Bias/Fact Check](https://mediabiasfactcheck.com/). Fonturile au licența din `font/LICENSE.txt`.

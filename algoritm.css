@@ -7,13 +7,13 @@
 .al-a li:first-child{font:500 22px/30px "IBM Plex Serif",Georgia,serif}
 .al-a mark{background:var(--ink);color:var(--bg);padding:0 6px;border-radius:2px}
 .al-a small{display:block;font:400 15px/22px "IBM Plex Sans",Arial,sans-serif;color:var(--dim);margin-top:2px}
-.al-a li.gol{color:var(--dim)}.al-a li.S{border-color:#0f766e;background:var(--soft)}.al-a li.D{border-color:var(--ink);background:var(--soft)}
+.al-a li.gol{color:var(--dim)}.al-a li.S{border-color:var(--st);background:var(--soft)}.al-a li.D{border-color:var(--dr);background:var(--soft)}
 .al-p{border-left:1px solid var(--line);padding:24px 0 24px 32px;min-width:0}
 .al-s>ol{list-style:none;display:flex;gap:6px;margin:0 0 20px;padding:0}.al-s>ol li{flex:1;height:4px;background:var(--line);border-radius:2px}.al-s>ol li.da{background:var(--act)}
 .al-p h3{font:500 24px/32px "IBM Plex Serif",Georgia,serif;margin:0 0 8px}.al-p p{margin:0 0 12px;font-size:17px;line-height:26px}
 .al-n{margin:0 0 24px;display:flex;gap:8px}.al-n button:disabled{opacity:.45}.al-s{position:sticky;top:64px}
 .al-b{margin:12px 0 28px}.al-b>div{margin-bottom:14px}.al-b span{display:flex;justify-content:space-between;font-size:16px;line-height:24px}.al-b i{display:block;position:relative;height:14px;background:var(--soft);border-radius:2px;margin-top:4px}
-.al-b u{position:absolute;inset:0 auto 0 0;border-radius:2px;background:#0f766e;transition:width .4s var(--mers)}.al-b .D u{background:var(--ink)}.al-b.prag i:after{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;border-left:2px solid var(--cald)}
+.al-b u{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--st);transition:width .4s var(--mers)}.al-b .D u{background:var(--dr)}.al-b.prag i:after{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;border-left:2px solid var(--cald)}
 .al-b small{display:block;padding-left:60%;font-size:15px;line-height:20px;color:var(--dim)}
 .al-v{display:flex;align-items:center;gap:10px;font-size:17px;line-height:26px;font-weight:500;border-top:1px solid var(--line);padding-top:12px}.al-v:before{content:"";width:10px;height:10px;border-radius:2px;background:var(--gri);flex:none}.al-v.ok:before{background:#0f766e}.al-v.nu:before{background:var(--cald)}
 .al-t{width:100%;border-collapse:collapse;margin-top:16px}.al-t th,.al-t td{text-align:left;vertical-align:top;padding:14px 24px 14px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:26px}.al-t th{font-weight:500}.al-t tbody th{width:18%}
