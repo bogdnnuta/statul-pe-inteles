@@ -25,5 +25,5 @@ let nt=6;const tl=()=>{$('ur-t').replaceChildren(...(ter.length?ter.slice(0,nt).
 const cd=['plen','comisii','termene'].map(k=>D.la?.[k]).filter(Boolean).sort()[0],se=D.la?.senat;$('ur-la').textContent=[cd&&`Camera Deputaților: citit pe ${zi(cd)}.`,se&&`Senatul: citit pe ${zi(se)}.`].filter(Boolean).join(' ');
 });
 /* Pe prima pagină: ce e pe ordinea de zi */
-CIF.ia('calendar.json').then(D=>{const a=document.getElementById('rc-u'),p=n=>String(n).padStart(2,'0'),t=new Date(),azi=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`,z=D.plen?.zile?.find(d=>d>=azi),T=(D.termene??[]).filter(x=>x.data>=azi).length,n=z?D.plen.puncte.length:T;if(!n)return;
+CIF.ia('calendar.json').then(D=>{const a=document.getElementById('rc-u'),p=n=>String(n).padStart(2,'0'),t=new Date();if(!a)return;const azi=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`,z=D.plen?.zile?.find(d=>d>=azi),T=(D.termene??[]).filter(x=>x.data>=azi).length,n=z?D.plen.puncte.length:T;if(!n)return;
 a.querySelector('b').textContent=CIF.deLa(n,n==1?'lege':'legi');a.querySelector('span').textContent=z?`pe ordinea de zi a deputaților, ${z==azi?'azi':'pe '+CIF.zi(z).replace(/ \d{4}$/,'')}`:'pot trece de Cameră fără vot, la termen';a.hidden=false}).catch(()=>{});

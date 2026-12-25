@@ -32,11 +32,11 @@ addEventListener('pastila',e=>[...$('ac-fun').children].forEach((x,j)=>x.classLi
 let gt=0;function guvern(){const b=window.BALANTA;if(!b?.R){if(gt++<40)setTimeout(guvern,300);return}
   const p=b.pe_scurt();$('gv-s').replaceChildren(p.sala);$('gv-n').textContent=p.voturi;
   $('gv-t').textContent=p.voturi>=p.prag?`Ajung pentru demitere. Pragul este ${p.prag}.`:`voturi pentru demitere. Mai lipsesc ${p.prag-p.voturi} până la pragul de ${p.prag}.`;
-  $('ac-i-g').textContent=`Azi, în ${p.suta} din 100 de simulări`}
+}
 
-/* ---------- Azi, pe scurt: cinci știri, prima cu fotografia mare ---------- */
-function azi(){const L=window.STIRI;if(!L?.length||!window.STIRE)return;const cu=L.filter(a=>a.p),S=(cu.length>4?cu:L).slice(0,5),w=window.LUME?.[0];if(w)S.splice(3,0,w);
-  const luate=new Set();$('az-l').replaceChildren(...S.slice(0,5).map((a,i)=>{const l=el('li',i?'':'az-p'),d=el('div'),b=el('button','',a.t),f=STIRE.altaPoza(a,luate);if(f.foto)luate.add(f.foto.f);else l.classList.add('fara');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>STIRE(a);d.append(b,STIRE.scurt(a));l.append(STIRE.poza(f),d);return l}));
+/* ---------- Azi, pe scurt: cinci știri (șase pe ecrane mari), prima cu fotografia mare ---------- */
+function azi(){const L=window.STIRI;if(!L?.length||!window.STIRE)return;const cu=L.filter(a=>a.p),S=(cu.length>4?cu:L).slice(0,6),w=window.LUME?.[0];if(w)S.splice(3,0,w);
+  const luate=new Set();$('az-l').replaceChildren(...S.slice(0,6).map((a,i)=>{const l=el('li',i?'':'az-p'),d=el('div'),b=el('button','',a.t),f=STIRE.altaPoza(a,luate);if(f.foto)luate.add(f.foto.f);else l.classList.add('fara');b.setAttribute('aria-haspopup','dialog');b.onclick=()=>STIRE(a);d.append(b,STIRE.scurt(a));l.append(STIRE.poza(f),d);return l}));
   const v=$('az-v');v.replaceChildren();const k=window.ASCULTA?.('Ascultă știrile',()=>S.slice(0,5).map((a,i)=>`${['Prima','A doua','A treia','A patra','A cincea'][i]} știre. ${a.t}. ${a.p??''}`));if(k)v.append(k)}
 addEventListener('stiri:gata',azi);addEventListener('voce:gata',azi);azi();
 

@@ -8,6 +8,7 @@ for(const r of D.orase)C[r[0]]=r;const sect=r=>/^Sector/.test(r[1]),nume=r=>sect
 $('or-dl').append(...D.orase.map(r=>{const o=el('option');o.value=nume(r);return o}));
 let cod='179132',infl='n',imp='dom',f='top';try{const x=localStorage.getItem('oras');if(C[x])cod=x}catch{}
 const x3=(t,b,s)=>{const d=el('div');d.append(el('span','',t),el('b','',b),el('small','',s));return d};
+addEventListener('oras',e=>{if(C[e.detail]&&e.detail!=cod)deschide(e.detail)});
 function deschide(k,sus){cod=k;try{localStorage.setItem('oras',k)}catch{}arata();if(sus)$('or-x').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function arata(){const r=C[cod],[,n,j,pop,A,fel,dom]=r,o=$('or-x'),ch=A[2025][2],l=loc(r),p=ord.indexOf(r)+1,inv=(fel[4]+fel[5])/ch*100;
  const h=el('h2','or-t',nume(r)),s=el('p','lead',`${sect(r)?'':n=='București'?'Primăria generală, fără sectoare. ':`Județul ${j}. `}${deLa(Math.round(pop/1e3)*1e3,'locuitori').replace(/ de de /,' de ')}.`),c=el('div','cf-3');
