@@ -119,14 +119,28 @@ def main():
             vechi = json.load(f)
     cunoscute = vechi.get("nominal", {})
     noi = [v for v in voturi if v["id"] not in cunoscute]
-    # câte 5 cereri deodată la fiecare site
-    with ThreadPoolExecutor(5) as cd, ThreadPoolExecutor(5) as se:
-        fise = [ex.map(cu_fisa, lista) for ex, lista in ((cd, deputati()), (se, senatori()))]
-        citite = {v["id"]: (se if v["camera"] == "Senat" else cd).submit(nominal, v) for v in noi}
-        activi = [p for f in fise for p in f]
-        citite = {k: f.result() for k, f in citite.items()}
+    def citeste(camera, lista):
+        with ThreadPoolExecutor(5) as ex:  # câte 5 cereri deodată la fiecare site
+            try:
+                a = list(ex.map(cu_fisa, lista()))
+                f = {v["id"]: ex.submit(nominal, v) for v in noi if (v["camera"] == "Senat") == (camera == "Senat")}
+                return a, {k: x.result() for k, x in f.items()}, 0
+            except OSError as e:  # site-ul nu răspunde: rămân datele lui de până acum
+                ex.shutdown(cancel_futures=True)
+                print(f"EROARE {camera}: {type(e).__name__}: {e}; păstrez datele vechi", file=sys.stderr)
+                return [p for p in vechi.get("parlamentari", []) if p["camera"] == camera], {}, 1
+    with ThreadPoolExecutor(2) as ex:
+        (d, n1, l1), (s, n2, l2) = ex.map(citeste, ("Camera Deputaților", "Senat"), (deputati, senatori))
+    activi, citite, lipsa = d + s, {**n1, **n2}, l1 + l2
+    if lipsa == 2:
+        return 1
+    fara = [v["id"] for v in voturi if v["id"] not in citite and v["id"] not in cunoscute]
+    if fara:
+        print("EROARE: nu știm cine a votat la", ", ".join(fara), file=sys.stderr)
+        return 1
     for v in voturi:
-        citite.setdefault(v["id"], cunoscute.get(v["id"]))
+        if v["id"] not in citite:
+            citite[v["id"]] = cunoscute[v["id"]]
     for c in ("Camera Deputaților", "Senat"):
         g = collections.Counter(p["partid"] for p in activi if p["camera"] == c)
         print(c, sum(g.values()), dict(g))

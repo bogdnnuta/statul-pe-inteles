@@ -10,7 +10,7 @@ def voturi(n,v):
         rau(ZI.match(x['data']) and CAM.match(x['url']),x['id'])
         for k in('pentru','contra','abtineri'): rau(0<=int(x[k])<=470,x['id'])
 def parlamentari(n,v):
-    rau(430<=len(n['parlamentari'])<=470,'număr de parlamentari');rau(len(n['nominal'])>=len(v['nominal']),'mai puține voturi nominale');rau(set(n['nominal'])<={x['id'] for x in ia(N,'voturi.json')['voturi']},'voturi nepotrivite')
+    rau(430<=len(n['parlamentari'])<=470,'număr de parlamentari');rau(len(n['nominal'])>=len(v['nominal']),'mai puține voturi nominale');rau(set(n['nominal'])=={x['id'] for x in ia(N,'voturi.json')['voturi']},'voturi nepotrivite')
     for p in n['parlamentari']: rau(CAM.match(p['url']),p['id'])
 def calendar(n,v):
     rau(set(v)<=set(n),'lipsesc părți');rau(n['la'],'fără dată')

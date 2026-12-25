@@ -22,7 +22,7 @@ const lista=()=>{const w=norm(q).split(/\s+/).filter(Boolean),R=L.filter(x=>w.ev
 $('ur-m').onclick=()=>{n+=20;lista()};$('ur-q').oninput=e=>{q=e.target.value;n=8;lista()};lista();
 /* Termene */
 let nt=6;const tl=()=>{$('ur-t').replaceChildren(...(ter.length?ter.slice(0,nt).map(x=>{const l=el('li'),b=el('b');b.append(leg(x.t,x.u));b.title=x.o;l.append(b,el('strong','ur-s',cap(cand(x.data))),el('p','',`${x.nr} · termen de ${x.zile} de zile, până pe ${zi(x.data)}`));return l}):[el('li','','Niciun termen apropiat.')]));$('ur-tm').hidden=ter.length<=nt};$('ur-tm').onclick=()=>{nt=99;tl()};tl();
-const la=Object.values(D.la??{}).sort().at(-1);$('ur-la').textContent=la?`Citit de pe site-urile Camerei și Senatului pe ${zi(la)}.`:'';
+const cd=['plen','comisii','termene'].map(k=>D.la?.[k]).filter(Boolean).sort()[0],se=D.la?.senat;$('ur-la').textContent=[cd&&`Camera Deputaților: citit pe ${zi(cd)}.`,se&&`Senatul: citit pe ${zi(se)}.`].filter(Boolean).join(' ');
 });
 /* Pe prima pagină: ce e pe ordinea de zi */
 CIF.ia('calendar.json').then(D=>{const a=document.getElementById('rc-u'),p=n=>String(n).padStart(2,'0'),t=new Date(),azi=`${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`,z=D.plen?.zile?.find(d=>d>=azi),T=(D.termene??[]).filter(x=>x.data>=azi).length,n=z?D.plen.puncte.length:T;if(!n)return;
