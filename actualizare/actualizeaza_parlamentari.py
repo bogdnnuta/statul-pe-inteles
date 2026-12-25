@@ -132,6 +132,8 @@ def main():
     with ThreadPoolExecutor(2) as ex:
         (d, n1, l1), (s, n2, l2) = ex.map(citeste, ("Camera Deputaților", "Senat"), (deputati, senatori))
     activi, citite, lipsa = d + s, {**n1, **n2}, l1 + l2
+    acum, vechi_la = D.datetime.now().astimezone().isoformat(timespec="minutes"), vechi.get("la", {})
+    la = {c: vechi_la.get(c, vechi.get("actualizat", acum)) if l else acum for c, l in (("Camera Deputaților", l1), ("Senat", l2))}
     if lipsa == 2:
         return 1
     fara = [v["id"] for v in voturi if v["id"] not in citite and v["id"] not in cunoscute]
@@ -152,7 +154,7 @@ def main():
         print("EROARE: număr neașteptat de parlamentari; păstrez fișierul vechi", file=sys.stderr)
         return 1
     with open(FISIER + ".tmp", "w", encoding="utf-8") as f:
-        json.dump({"actualizat": D.datetime.now().astimezone().isoformat(timespec="minutes"),
+        json.dump({"actualizat": min(la.values(), key=D.datetime.fromisoformat), "la": la,  # pe site apare data cea mai veche
                    "parlamentari": activi, "nominal": citite}, f, ensure_ascii=False, separators=(",", ":"))
     os.replace(FISIER + ".tmp", FISIER)
     return 0
