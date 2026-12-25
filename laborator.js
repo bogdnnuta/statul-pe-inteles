@@ -153,6 +153,6 @@ window.LAB={CUL,VAR,interval,butoane,rezumat,dens,ro,esc,de,lent};
 for(const[k,f]of redes)if(!$(k).hidden)f();
 
 /* Hemiciclul 3D se încarcă doar când e deschis */
-let cerut=0;const cere=()=>{if(cerut++)return;const s=document.createElement('script');s.src='hemi3d.js';s.onerror=()=>$('h3').innerHTML='<p>Scena 3D nu s-a putut încărca.</p>';document.body.append(s)};
+let cerut=0;const cere=()=>{if(cerut++)return;const s=document.createElement('script');s.src='hemi3d.js?v=9f52af63';s.onerror=()=>$('h3').innerHTML='<p>Scena 3D nu s-a putut încărca.</p>';document.body.append(s)};
 addEventListener('pagina',e=>e.detail=='hemi3d'&&cere());if(!$('hemi3d').hidden)cere();
 }

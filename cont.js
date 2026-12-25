@@ -15,7 +15,7 @@ const spune=t=>{stare=t;const o=$('cos');if(o)o.textContent=t};
 
 /* ---------- Legătura cu Supabase ---------- */
 let incarc=null;
-const auth=()=>incarc??=new Promise((da,nu)=>{const s=document.createElement('script');s.src='cont-auth.js';s.onload=()=>{
+const auth=()=>incarc??=new Promise((da,nu)=>{const s=document.createElement('script');s.src='cont-auth.js?v=63c03676';s.onload=()=>{
   A=new window.AuthClient({url:G.url+'/auth/v1',headers:{apikey:G.cheie},storageKey:SES,flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true});
   // SIGNED_OUT vine și când sesiunea expiră: lista de pe dispozitiv rămâne, se golește doar la „Ieși din cont”
   A.onAuthStateChange((e,s)=>{if(e=='SIGNED_OUT'&&u){u=null;anunta()}else if(e=='SIGNED_IN'&&s&&u?.id!=s.user.id)setTimeout(()=>intrat(s.user))});da(A)};s.onerror=()=>{incarc=null;s.remove();nu()};document.head.append(s)});
