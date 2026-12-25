@@ -52,10 +52,10 @@ function calcul(){const o=pozitii(),r=simuleaza(o,4000);r.o=o;
 const LOC=(()=>{const L=[],R=11,rs=[...Array(R)].map((_,i)=>170+i*21),sum=rs.reduce((a,b)=>a+b);let left=464;rs.forEach((r,i)=>{const n=i==R-1?left:Math.round(464*r/sum);left-=n;for(let k=0;k<n;k++){const a=Math.PI*(1-k/(n-1));L.push([a,400+r*Math.cos(a),400-r*Math.sin(a)])}});return L.sort((a,b)=>b[0]-a[0]||a[1]-b[1])})();
 const NS='http://www.w3.org/2000/svg',svg=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
 const suta=x=>x>0&&x<.01?'sub 1':String(Math.round(x*100)),VERD=x=>x<.03?'Foarte puțin probabil':x<.15?'Puțin probabil':x<.4?'Se poate, dar greu':x<.6?'Poate fi oricum':x<.85?'Probabil că da':'Foarte probabil că da';
-function sala(){const s=$('bz-h');if(!s.firstChild){LOC.forEach(([,x,y],i)=>s.append(svg('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:7.8,style:'--i:'+i})));
-    s.append(svg('line',{x1:400,x2:400,y1:0,y2:252,class:'pr'}));const t=svg('text',{x:400,y:-14,class:'pt'});t.textContent='233, pragul';s.append(t,svg('g',{id:'bz-e'}),svg('text',{x:400,y:372,class:'n'}),svg('text',{x:400,y:404,class:'m'}))}
+function sala(s=$('bz-h')){if(!s.firstChild){LOC.forEach(([,x,y],i)=>s.append(svg('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:7.8,style:'--i:'+i})));
+    s.append(svg('line',{x1:400,x2:400,y1:0,y2:252,class:'pr'}));const t=svg('text',{x:400,y:-14,class:'pt'});t.textContent='233, pragul';s.append(t,svg('g',{class:'bz-et'}),svg('text',{x:400,y:372,class:'n'}),svg('text',{x:400,y:404,class:'m'}))}
   const G=[];for(const[p,n]of P){const d=R.da[p];if(p=='Neafiliați'){const j=Math.round(n*d);G.push([p,j,'jos',.9],[p,n-j,'sus',.25])}else G.push([p,n,d>.68?'jos':d<.32?'sus':'nu',d])}
-  const r={jos:0,nu:1,sus:2};G.sort((a,b)=>r[a[2]]-r[b[2]]||b[3]-a[3]||b[1]-a[1]);const c=s.querySelectorAll('circle'),e=s.querySelector('#bz-e');e.replaceChildren();let i=0;
+  const r={jos:0,nu:1,sus:2};G.sort((a,b)=>r[a[2]]-r[b[2]]||b[3]-a[3]||b[1]-a[1]);const c=s.querySelectorAll('circle'),e=s.querySelector('.bz-et');e.replaceChildren();let i=0;
   for(const[p,n,k]of G){if(!n)continue;const m=LOC[Math.min(463,i+(n>>1))][0];if(n>=30||p=='SOS RO'&&0){const t=svg('text',{x:(400+408*Math.cos(m)).toFixed(0),y:(404-406*Math.sin(m)).toFixed(0),style:`text-anchor:${Math.cos(m)<-.2?'end':Math.cos(m)>.2?'start':'middle'}`});t.textContent=p;if(Math.abs(Math.cos(m))>.16)e.append(t)}for(let q=0;q<n;q++,i++)c[i].setAttribute('class','bz-'+k)}
   s.querySelector('.n').textContent=R.v[1];s.querySelector('.m').textContent='voturi pentru demitere';
   s.setAttribute('aria-label',`Calculul arată cam ${R.v[1]} voturi pentru demitere. Pragul este 233.`)}
@@ -96,5 +96,6 @@ addEventListener('pagina',e=>{if(e.detail=='acum')requestAnimationFrame(()=>{win
 fetch('balanta.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{B=b;const t=b.termen,m=$('bz-te');m.textContent=t?azi()<=t.d?t.x:'Termenul pentru moțiunea pe buget a trecut. Calculul arată ce s-ar întâmpla la o moțiune nouă.':'';
   $('bz-la').textContent=`Poziții actualizate pe ${zi(b.la)}.`;evenimente();refa();dispute();stiri()}).catch(()=>{$('bz-v').textContent='Datele nu s-au putut încărca';$('bz-d').textContent='Reîncarcă pagina.'});
 addEventListener('voturi:gata',refa);addEventListener('stiri:gata',stiri);
-window.BALANTA={calcul:()=>calcul(),get R(){return R},pune(e,m){ev=new Set(e);mana=m??{};refa();return R}};
+// Cum stau lucrurile azi, fără scenariul încercat pe pagină
+window.BALANTA={pe_scurt(){const a=ev,b=mana,r=R;if(ev.size||Object.keys(mana).length){ev=new Set();mana={};R=calcul()}const s=svg('svg',{viewBox:'0 -40 800 440','aria-hidden':'true'});sala(s);const o={sala:s,voturi:R.v[1],prag:VOT1,suta:suta(R.tot)};ev=a;mana=b;R=r;return o},calcul:()=>calcul(),get R(){return R},pune(e,m){ev=new Set(e);mana=m??{};refa();return R}};
 }

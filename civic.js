@@ -93,6 +93,6 @@ const ia=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
 ia('promisiuni.json').then(d=>{R=d;promisiuni()}).catch(()=>{$('pro').innerHTML='<p>Promisiunile nu s-au putut încărca. Reîncarcă pagina.</p>'});
 ia('parlamentari.json').then(d=>{P=d;urmarite()}).catch(()=>{});
 const tot=()=>{saptamana();teme();urmarite();promisiuni()};
-addEventListener('voturi:gata',tot);addEventListener('stiri:gata',urmarite);
+addEventListener('voturi:gata',tot);addEventListener('load',teme);addEventListener('stiri:gata',urmarite);
 (async()=>{const C=window.claude;db=await C?.use?.('db')??null;if(!db)return;db.collection('promisiuni').limit(200).onSnapshot(s=>{OK=Object.fromEntries(s.docs.map(d=>[d.id,1]));promisiuni()},()=>{});const u=await C.use('user');eu=(await u?.isOwner())??false;promisiuni()})();
 }

@@ -25,7 +25,7 @@ window.NAV=[
  ['Banii partidelor','De unde fac bani și pe ce îi cheltuie.',[['bpartide','Banii partidelor','subvenții donații împrumuturi cotizații presă finanțarea partidelor']]]]},
 {id:'origini',t:'Istorie și cifre',alt:'istorie filosofie istoria dreptului de unde vine legea statistici date',c:[
  ['Istoria legii','Cum s-a schimbat același drept și ce legi au fost înainte.',[['epoci','Același drept, altă epocă','constituția 1866 1923 1938 1948 1952 1965 1991 comunism cenzură naționalizare'],['istoria','Istoria dreptului românesc','pravila cuza calimach caragea regulamentul organic robie romi'],['pastile','Pastile de istorie','interbelic interbelică hitler nazism nürnberg antonescu legionari holocaust evrei romi legi rasiale carol goga cuza']]],
- ['Idei politice','Patru întrebări și cine a răspuns la ele.',[['idei','Idei politice','filosofie politică montesquieu hobbes locke rousseau beccaria mill']]],
+ ['Filosofie politică','Cinci întrebări și cine a răspuns la ele.',[['idei','Filosofie politică','idei politice stânga dreapta burke paine bobbio montesquieu hobbes locke rousseau beccaria mill']]],
  ['Alegeri','Toate votările din 1864 încoace.',[['alegeri','Toate alegerile din România','istoria alegerilor rezultate prezidențiale parlamentare locale referendum prezență la vot'],['exitpoll','Exit-polluri','alegeri sondaje']]],
  ['Parlamentul în cifre','Vârste, prezență și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}

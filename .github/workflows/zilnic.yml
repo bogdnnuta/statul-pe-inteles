@@ -1,4 +1,4 @@
-# Dimineața și seara: citește voturile, calendarul Parlamentului și licitațiile deschise și le pune pe site.
+# Dimineața și seara: citește voturile, calendarul Parlamentului, licitațiile deschise și ce pagini politice se citesc pe Wikipedia și le pune pe site.
 # cdep.ro nu răspunde mașinilor GitHub, deci de aici se actualizează doar Senatul și licitațiile. Camera păstrează ultima citire.
 # Ca să-l oprești: Actions > Date zilnice > Disable workflow.
 name: Date zilnice
@@ -23,11 +23,12 @@ jobs:
           persist-credentials: false
       - name: Citește datele oficiale
         run: |
-          L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/actualizeaza_*.py voturi.json parlamentari.json calendar.json licitatii.json orase.json "$L"; cd "$L"
+          L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/actualizeaza_*.py voturi.json parlamentari.json calendar.json licitatii.json orase.json cautari.json legi_drum.json actualizare/cautari_lista.json "$L"; cd "$L"
           # Dacă o sursă nu răspunde, rămân datele ei de până acum
           timeout 420 python3 actualizeaza_voturi.py || echo '::warning::Nu toate voturile s-au putut citi'
           timeout 420 python3 actualizeaza_parlamentari.py || echo '::warning::Parlamentarii nu s-au putut citi'
           timeout 300 python3 actualizeaza_calendar.py || echo '::warning::Calendarul nu s-a putut citi'
+          timeout 240 python3 actualizeaza_cautari.py || echo '::warning::Citirile de pe Wikipedia nu s-au putut lua'
           timeout 300 python3 actualizeaza_licitatii.py || echo '::warning::Licitațiile nu s-au putut citi'
       - uses: actions/upload-artifact@v7
         with:
@@ -38,6 +39,7 @@ jobs:
             ${{ runner.temp }}/lucru/parlamentari.json
             ${{ runner.temp }}/lucru/calendar.json
             ${{ runner.temp }}/lucru/licitatii.json
+            ${{ runner.temp }}/lucru/cautari.json
   pune:
     needs: aduna
     runs-on: ubuntu-latest
@@ -56,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 actualizare/verifica_date.py "$RUNNER_TEMP/lucru" .
-          git add voturi.json parlamentari.json calendar.json licitatii.json
+          git add voturi.json parlamentari.json calendar.json licitatii.json cautari.json
           if git diff --cached --quiet; then echo 'Nimic nou'; exit 0; fi
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -qm 'Date zilnice'

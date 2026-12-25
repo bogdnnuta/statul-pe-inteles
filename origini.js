@@ -84,14 +84,33 @@ const T=[
 ['1990','Fără pedeapsa cu moartea','La câteva săptămâni după Revoluție, un decret-lege din 7 ianuarie elimină pedeapsa cu moartea.','Articolul 22 o interzice.',null,['Mediafax, 7 ianuarie 1990','https://www.mediafax.ro/social/pe-7-ianuarie-1990-a-fost-semnat-decretul-care-anunta-abolirea-pedepsei-cu-moartea-in-romania-19838601/amp']],
 ['1991','Constituția democratică','Se întorc mai multe partide, proprietatea privată și presa liberă. Apare Curtea Constituțională. Oamenii aprobă textul la referendum, pe 8 decembrie.','8 decembrie este Ziua Constituției.',['Nici un grup și nici o persoană nu pot exercita suveranitatea în numele poporului.','Constituția din 1991, art. 2'],['TVR Info, istoria Constituției',TV]],
 ['2003','Revizuirea','Constituția e adaptată pentru intrarea în Uniunea Europeană. Mandatul Președintelui devine de cinci ani, iar naționalizarea e interzisă.','Este Constituția pe care o avem azi.',null,['Constituția în vigoare, CCR',SUR[2003]]]]]];
+// Ce gândea cineva despre aceeași problemă: [cine, când, pe scurt, sursa]. Ideile sunt rezumate, nu citate.
+const FIL={"Obiceiul pământului":["Aristotel", "secolul IV î.Hr.", "Legea are putere pentru că oamenii s-au obișnuit s-o respecte. De aceea nu e bine s-o schimbi prea des.", "https://plato.stanford.edu/entries/aristotle-politics/"],
+"Carte românească de învățătură":["Toma d’Aquino", "în jur de 1270", "Ca să te oblige, o lege trebuie întâi făcută cunoscută. Una pe care n-o știe nimeni nu e încă lege.", "https://plato.stanford.edu/entries/aquinas-moral-political/"],
+"Îndreptarea legii":["Cicero", "secolul I î.Hr.", "Legea dreaptă nu poate fi una la Roma și alta la Atena. E aceeași pentru toți.", "https://plato.stanford.edu/entries/cicero/"],
+"Codul Calimach și Legiuirea Caragea":["Immanuel Kant", "1785", "Omul nu e o unealtă pentru scopurile altuia. Lucrurile au preț, oamenii au demnitate.", "https://plato.stanford.edu/entries/kant-moral/"],
+"Regulamentele Organice":["John Locke", "1689", "Cine conduce trebuie s-o facă după reguli stabile și cunoscute, nu după hotărâri luate pe moment.", "https://plato.stanford.edu/entries/locke-political/"],
+"Proclamația de la Islaz":["Cesare Beccaria", "1764", "Pe infractor nu-l oprește cruzimea pedepsei, ci siguranța că va fi prins.", "https://www.gutenberg.org/ebooks/58700"],
+"Sfârșitul robiei romilor":["Jean-Jacques Rousseau", "1762", "Cuvintele „sclavie” și „drept” se bat cap în cap. Niciun om nu poate fi proprietatea altuia.", "https://plato.stanford.edu/entries/rousseau/"],
+"Reformele lui Cuza și Codul civil":["John Stuart Mill", "1869", "Supunerea femeii față de bărbat, scrisă în lege, e nedreaptă și ține toată societatea pe loc.", "https://plato.stanford.edu/entries/mill-moral-political/"],
+"Prima Constituție a României":["Emmanuel Sieyès", "1789", "Puterea vine de la națiune, nu de la rege sau de la nobili.", "https://en.wikipedia.org/wiki/What_Is_the_Third_Estate%3F"],
+"Constituția României Mari":["Olympe de Gouges", "1791", "Femeia se naște liberă și are aceleași drepturi ca bărbatul. I-a răspuns astfel Declarației drepturilor omului, din 1789.", "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_Woman_and_of_the_Female_Citizen"],
+"Dictatura regală":["Lord Acton", "1887", "Puterea tinde să corupă, iar puterea fără limite corupe fără limite.", "https://en.wikipedia.org/wiki/John_Dalberg-Acton,_1st_Baron_Acton"],
+"Legile antisemite":["Gustav Radbruch", "1946", "Când o lege e nedreaptă peste orice măsură, nu mai e drept, chiar dacă a fost dată după toate regulile. A scris-o după nazism.", "https://en.wikipedia.org/wiki/Radbruch_formula"],
+"Prima constituție comunistă":["Karl Marx și Friedrich Engels", "1848", "Când fabricile și pământul sunt ale câtorva, oamenii se împart în clase care se luptă. Soluția lor: proprietatea comună.", "https://www.gutenberg.org/ebooks/61"],
+"Partidul intră în Constituție":["Lenin", "1902", "Muncitorii au nevoie de un partid restrâns și disciplinat, care să-i conducă.", "https://en.wikipedia.org/wiki/What_Is_to_Be_Done%3F"],
+"Republica Socialistă":["Hannah Arendt", "1951", "Un regim totalitar nu vrea doar să te supui. Vrea să controleze toată viața ta, inclusiv ce gândești.", "https://plato.stanford.edu/entries/arendt/"],
+"Fără pedeapsa cu moartea":["Albert Camus", "1957", "Execuția făcută de stat e tot un omor, doar că pregătit dinainte, la rece.", "https://en.wikipedia.org/wiki/Reflections_on_the_Guillotine"],
+"Constituția democratică":["Karl Popper", "1945", "Nu contează atât cine conduce, cât dacă îi putem schimba pe cei răi fără vărsare de sânge.", "https://plato.stanford.edu/entries/popper/"],
+"Revizuirea":["Immanuel Kant", "1795", "Pacea ține când state libere se leagă între ele prin reguli comune.", "https://www.gutenberg.org/ebooks/50922"]};
 {const Q=T.flatMap(([g,l])=>l.map(a=>[g,...a]));let k=0;
 $('ist').innerHTML=`<div class="is-e" role="group" aria-label="Alege epoca">${T.map(([g,l])=>`<div><h2>${g}</h2><div>${l.map(a=>`<button data-i="${k++}">${a[0]}</button>`).join('')}</div></div>`).join('')}</div><div class="is-c" id="is-c" aria-live="polite"></div><div class="is-n"><button data-d="-1">Înapoi</button><span></span><button data-d="1">Următoarea oprire</button></div>`;
 let n=0;const arata=i=>{n=i;const[,y,t,s,r,q,z,p]=Q[i];document.querySelectorAll('.is-e button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
-  $('is-c').innerHTML=`<b class="is-a">${y}</b><div><h3>${t}</h3><p>${s}</p>${q?`<blockquote>„${esc(q[0])}”<cite>${q[1]}</cite></blockquote>`:''}<div class="is-r"><b>Ce a rămas azi</b><p>${r}</p></div><a class="is-s" href="${z[1]}" target="_blank" rel="noopener">${z[0]}</a>${p?`<a class="is-s is-p" href="#pastile" data-pastila="${p}">Citește pastila</a>`:''}</div>`;
+  $('is-c').innerHTML=`<b class="is-a">${y}</b><div><h3>${t}</h3><p>${s}</p>${q?`<blockquote>„${esc(q[0])}”<cite>${q[1]}</cite></blockquote>`:''}<div class="is-r"><b>Ce a rămas azi</b><p>${r}</p></div><a class="is-s" href="${z[1]}" target="_blank" rel="noopener">${z[0]}</a>${p?`<a class="is-s is-p" href="#pastile" data-pastila="${p}">Citește pastila</a>`:''}${FIL[t]?`<div class="is-f"><b>Ideea din spate</b><p>${FIL[t][2]}</p><span>${FIL[t][0]}, ${FIL[t][1]}. <a href="${FIL[t][3]}" target="_blank" rel="noopener">Citește mai mult, în engleză</a></span></div>`:''}</div>`;
   const N=document.querySelector('.is-n');N.children[0].disabled=!i;N.children[1].textContent=`${i+1} din ${Q.length}`;N.children[2].disabled=i==Q.length-1};
 $('ist').onclick=e=>{const b=e.target.closest('button');if(b)arata(b.dataset.i!=null?+b.dataset.i:n+ +b.dataset.d)};arata(0)}
 
-/* ---------- Idei politice ---------- */
+/* ---------- Filosofie politică ---------- */
 const P=[
 {t:'De ce nu are nimeni toată puterea?',f:'Imaginează-ți un meci în care echipa adversă e și arbitru, și face regulile. Chiar dacă ar fi cinstită, ai avea încredere?',
  g:[['Montesquieu','1748','Cine are putere ajunge să abuzeze de ea. Soluția lui: unii fac legile, alții le aplică, alții judecă, și fiecare îl poate opri pe celălalt.','https://plato.stanford.edu/entries/montesquieu/']],
@@ -116,7 +135,13 @@ const P=[
  n:30,al:5,l:[['nu poate prejudicia','Limita: răul făcut unei persoane.'],['demnitatea, onoarea, viața particulară','Insulta, minciuna despre cineva, secretele din viața lui.']],
  d:'Cineva scrie pe internet o părere care jignește mulți oameni, fără să amenințe pe nimeni. Ar trebui ștearsă din ordinul statului?',v:['Da, face rău','Nu, să rămână'],
  a:['Cuvintele pot umili și pot pregăti violența. Cei loviți se retrag din discuție, deci pierd și ei libertatea de a vorbi.','Cine hotărăște ce e jignitor poate șterge mâine și critica la adresa lui. La o părere proastă poți răspunde cu una mai bună.'],
- z:'Constituția interzice cenzura, dar și îndemnul la ură, discriminare sau violență. Dacă textul te lovește pe tine, poți cere despăgubiri în instanță.',az:30}];
+ z:'Constituția interzice cenzura, dar și îndemnul la ură, discriminare sau violență. Dacă textul te lovește pe tine, poți cere despăgubiri în instanță.',az:30},
+{t:'De unde vin stânga și dreapta?',f:'Vara lui 1789, în Franța. Deputații care vor să păstreze puterea regelui se strâng în dreapta sălii, cei care vor s-o micșoreze, în stânga. Cuvintele au rămas până azi.',
+ g:[['Edmund Burke','1790','Schimbă încet. Obiceiurile care au rezistat mult au în ele o înțelepciune pe care n-o vezi dintr-odată. De aici pornește conservatorismul, idee de dreapta.','https://www.gutenberg.org/ebooks/15679'],['Thomas Paine','1791','Cei vii nu sunt datori să trăiască după hotărârile celor morți. Fiecare generație își poate schimba regulile. Îi răspundea lui Burke.','https://www.gutenberg.org/ebooks/3742'],['Norberto Bobbio','1994','Diferența e cum privești egalitatea: stânga vrea să micșoreze inegalitățile, dreapta le acceptă mai ușor. Între ele e loc pentru centru.','https://en.wikipedia.org/wiki/Norberto_Bobbio']],
+ n:8,al:0,l:[['Pluralismul','E normal să existe păreri diferite, nu doar una.'],['condiție și o garanție a democrației','Dacă există o singură părere, votul nu mai alege nimic.']],
+ d:'Statul are un miliard de lei în plus. Ce faci cu el?',v:['Scad taxele','Dau mai mult la școli și spitale'],
+ a:['Banii rămân la cei care i-au câștigat, iar ei știu mai bine de ce au nevoie. Argumentul apare mai des la dreapta.','Cine nu are aproape o școală sau un spital bun pornește din urmă, iar statul poate repara asta. Argumentul apare mai des la stânga.'],
+ z:'Constituția nu alege o parte. Cere ca taxele să fie așezate just, iar restul se hotărăște la vot.',az:56}];
 let art=null,p=0;
 function idee(){
   const x=P[p];$('id-t').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==p));window.aluneca?.($('id-t'));
@@ -132,7 +157,7 @@ fetch('constitutie.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{a
 addEventListener('pagina',e=>{if(e.detail=='idei')requestAnimationFrame(()=>window.aluneca?.($('id-t')))});
 
 /* ---------- Legătura dinspre articolele Constituției ---------- */
-const DIN={44:['epoci','proprietate'],36:['epoci','vot'],30:['epoci','presa'],1:['idei',0],2:['idei',1],22:['idei',2]};
+const DIN={8:['idei',4],44:['epoci','proprietate'],36:['epoci','vot'],30:['epoci','presa'],1:['idei',0],2:['idei',1],22:['idei',2]};
 window.ORIGINI={leg:n=>DIN[n]?`<p class="or-l"><a href="#${DIN[n][0]}" data-or="${n}">De unde vine: ${DIN[n][0]=='epoci'?'cum suna în fiecare constituție':'ideea din spatele articolului'}</a></p>`:'',D,T,P};
 document.addEventListener('click',e=>{const n=e.target.closest?.('[data-or]')?.dataset.or;if(!n)return;const[u,k]=DIN[n];if(u=='epoci'){tem=k;an=2003;epoca()}else{p=k;idee()}});
 }

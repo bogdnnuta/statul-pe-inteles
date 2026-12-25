@@ -1,28 +1,5 @@
 // Comportamentul comun: liste pe două coloane, „Surse și limite”, pagini legate între ele, situațiile din căutare.
 {
-const $=i=>document.getElementById(i),lat=matchMedia('(min-width:1100px)');
-
-/* ---------- Două coloane: lista rămâne pe loc, detaliile stau alături ---------- */
-let clic=0;
-const masoara=()=>{for(const d of document.querySelectorAll('.dl')){if(!d.offsetParent)continue;const y=d.getBoundingClientRect().top+scrollY;d.style.setProperty('--dlh',Math.round(innerHeight-y-24)+'px')}};
-const titlu=d=>{const c=d.querySelector('.vd,.lx'),h=d.querySelector('summary h3');if(c&&h&&!c.querySelector('.dl-t')){const t=document.createElement('h2');t.className='dl-t';t.textContent=h.textContent;c.prepend(t)}};
-const prima=o=>{if(!lat.matches)return;let d=o.querySelector('details[open]');if(!d){d=o.querySelector('details');if(d){d.dataset.auto=1;d.open=true}}if(d)titlu(d)};
-for(const o of document.querySelectorAll('.dl-l>div:first-child')){
-  new MutationObserver(()=>prima(o)).observe(o,{childList:true});prima(o);
-  const l=o.parentElement;
-  l.addEventListener('click',e=>{const s=e.target.closest('summary');if(!s||s.parentElement.parentElement.closest('details'))return;clic=Date.now();if(lat.matches&&s.parentElement.open)e.preventDefault()});
-  l.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.matches('.lege,.vot>details'))return;titlu(d);if(!lat.matches)return;
-    for(const x of l.querySelectorAll('details[open]'))if(x!=d&&x.matches('.lege,.vot>details'))x.open=false;
-    d.querySelector('.vd,.lx').scrollTop=0;
-    if(d.dataset.auto){delete d.dataset.auto;return}
-    if(Date.now()-clic>400){const a=d.getBoundingClientRect(),b=l.getBoundingClientRect();l.scrollTop+=a.top-b.top-8;scrollTo({top:0,behavior:'instant'})}},true);
-  // Săgețile trec de la un rând la altul
-  l.addEventListener('keydown',e=>{if(!lat.matches||!/^Arrow(Up|Down)$/.test(e.key)||!e.target.matches('summary'))return;const s=[...l.querySelectorAll('.lege>summary,.vot>details>summary')],n=s[s.indexOf(e.target)+(e.key=='ArrowDown'?1:-1)];if(n){e.preventDefault();n.focus({preventScroll:true});n.scrollIntoView({block:'nearest',behavior:'instant'});clic=Date.now();n.parentElement.open=true}});
-}
-addEventListener('resize',masoara);addEventListener('pagina',()=>requestAnimationFrame(masoara));
-{const r=new ResizeObserver(masoara);document.querySelectorAll('.un1').forEach(x=>r.observe(x))}
-lat.addEventListener('change',()=>{document.querySelectorAll('.dl-l>div:first-child').forEach(prima);masoara()});
-
 /* ---------- Pagini legate între ele ---------- */
 const NUME={};for(const s of NAV){NUME[s.id]=s.t;for(const[,,p]of s.c??[])for(const[id,t]of p)NUME[id]=t}
 const LEG={cereri:['termene','drepturi','institutii'],termene:['cereri','drepturi'],hartie:['termene','cereri','concepte'],drepturi:['cereri','termene','institutii'],ajutoare:['acte','institutii','salariu'],salariu:['banii','ajutoare','drepturi'],banii:['buget','salariu','bpartide'],acte:['institutii','ajutoare'],institutii:['cereri','acte','mei'],
@@ -74,5 +51,5 @@ window.PROBLEME=S.map(([k,c,f])=>{const t=TERMEN.T[k],z=TERMEN.de(t.n,t.u=='ani'
   return{t:t.t,k:c,r:[...fa(f),{g:'Până când',t:`${t.ei?'Au':'Ai'} ${z} de la ${t.z[0].toLowerCase()+t.z.slice(1)}`,s:'Calculează data',f:()=>TERMEN.alege(k)},
   ...t.s.map(a=>{const m=/href="([^"]+)">([^<]+)</.exec(a);return{g:'Ce spune legea',t:m[2],s:/^#/.test(m[1])?'explicat aici':'sursă externă',f:du(m[1].replace(/^#/,''))}})]}})
   .concat(X.map(([t,k,f])=>({t,k,r:fa(f)})));
-masoara();
+
 }

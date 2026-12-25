@@ -20,7 +20,7 @@ function aseaza(g,W,H,R){const ck=W+'x'+H;if(g.pus[ck])return g.pus[ck];const m=
     for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1];if(Math.abs(dx)>d0||Math.abs(dy)>d0)continue;const d=Math.hypot(dx,dy)||.01;if(d<d0){const k=(d0-d)/d/2;Q[i][0]-=dx*k;Q[i][1]-=dy*k;Q[j][0]+=dx*k;Q[j][1]+=dy*k}}
     for(const q of Q){q[0]=Math.max(R+2,Math.min(W-R-2,q[0]));q[1]=Math.max(R+2,Math.min(H-R-2,q[1]))}}
   return g.pus[ck]=Q}
-function harta(){const s=$('ap-h'),w=s.parentElement.clientWidth;if(!w)return;const mic=w<560,W=mic?420:1000,H=mic?520:560,R=mic?7:8.5,g=pregateste(cam),Q=aseaza(g,W,H,R);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.replaceChildren();
+function harta(){const s=$('ap-h'),w=s.parentElement.clientWidth;if(!w)return;const mic=w<560,W=mic?420:1000,H=mic?520:560,R=mic?7:8.5,g=pregateste(cam),Q=aseaza(g,W,H,R);s.setAttribute('viewBox',`-14 -14 ${W+28} ${H+28}`);s.replaceChildren();
   const ln=svg('g',{class:'ap-ln'});const puse=[];s.append(ln);g.A.forEach((o,i)=>{o.x=Q[i][0];o.y=Q[i][1];const c=svg('circle',{cx:o.x.toFixed(1),cy:o.y.toFixed(1),r:R,fill:CUL[o.partid],'data-i':i,'data-tt':`${o.nume}|${o.partid}, ${o.judet}`});o.c=c;s.append(c)});
   for(const p of Object.keys(CUL)){const m=g.A.filter(o=>o.partid==p);if(m.length<8||p=='Neafiliați')continue;const med=k=>m.map(o=>o[k]).sort((a,b)=>a-b)[m.length>>1],x=med('x');let y=med('y');for(const[a,b]of puse)if(Math.abs(a-x)<100&&Math.abs(b-y)<24)y=b+26;puse.push([x,y]);const t=svg('text',{x:x.toFixed(0),y:y.toFixed(0),class:'ap-et'});t.textContent=SC[p]??p;s.append(t)}
   marcheaza()}

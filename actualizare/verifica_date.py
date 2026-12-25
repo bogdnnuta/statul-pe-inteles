@@ -18,12 +18,19 @@ def calendar(n,v):
 def licitatii(n,v):
     rau(len(n['l'])>=100,'prea puține licitații')
     for x in n['l']: rau(re.fullmatch(r'\d+-20\d\d',x['nr']) and ZI.match(x['d']),x['nr'])
+def cautari(n,v):
+    rau(len(n['zile'])==7 and all(ZI.match(z) for z in n['zile']) and n['zile'][-1]>=v['zile'][-1],'zile greșite');rau(7<=len(n['p'])<=60,'număr de pagini')
+    for x in n['p']: rau(x['u'].startswith('https://ro.wikipedia.org/wiki/') and len(x['v'])==7 and all(type(k) is int and 0<=k<10**7 for k in x['v']) and x['t'] and x['d'],x['t'])
+def legi_drum(n,v):
+    rau(ZI.match(n['la']) and n['la']>=v['la'],'dată mai veche');rau(len(n['legi'])>=.8*len(v['legi']),'prea puține legi')
+    for x in n['legi']: rau(CAM.match(x['u']) and ZI.match(x['d']) and x['p'],x['nr'])
 ok={}
-for f,t in(('voturi',voturi),('parlamentari',parlamentari),('calendar',calendar),('licitatii',licitatii)):
+for f,t in(('voturi',voturi),('parlamentari',parlamentari),('calendar',calendar),('licitatii',licitatii),('cautari',cautari),('legi_drum',legi_drum)):
+    if not os.path.exists(os.path.join(N,f+'.json')): continue
     try: t(ia(N,f+'.json'),ia(S,f+'.json'));ok[f]=1
     except Exception as e: print(f,'rămâne ca înainte:',type(e).__name__,str(e)[:200]);ok[f]=0
 # voturile și cine le-a dat merg împreună
-if not(ok['voturi'] and ok['parlamentari']): ok['voturi']=ok['parlamentari']=0
+if not(ok.get('voturi') and ok.get('parlamentari')): ok['voturi']=ok['parlamentari']=0
 for f,k in ok.items():
     if k: shutil.copy(os.path.join(N,f+'.json'),os.path.join(S,f+'.json'));print(f,'actualizat')
 sys.exit(0 if any(ok.values()) else 1)
