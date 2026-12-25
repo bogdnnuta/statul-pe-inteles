@@ -1,0 +1,63 @@
+# Dimineața și seara: citește voturile, calendarul Parlamentului și licitațiile deschise și le pune pe site.
+# Ca să-l oprești: Actions > Date zilnice > Disable workflow.
+name: Date zilnice
+on:
+  schedule:
+    - cron: '23 6,19 * * *'
+      timezone: 'Europe/Bucharest'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: zilnic
+jobs:
+  # Partea care citește internetul nu are nicio cheie și nu poate scrie nicăieri
+  aduna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Citește datele oficiale
+        run: |
+          L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/actualizeaza_*.py voturi.json parlamentari.json calendar.json licitatii.json orase.json "$L"; cd "$L"
+          # Dacă o sursă nu răspunde, rămân datele ei de până acum
+          (timeout 600 python3 actualizeaza_voturi.py && timeout 600 python3 actualizeaza_parlamentari.py) || echo '::warning::Voturile nu s-au putut citi'
+          timeout 300 python3 actualizeaza_calendar.py || echo '::warning::Calendarul nu s-a putut citi'
+          timeout 300 python3 actualizeaza_licitatii.py || echo '::warning::Licitațiile nu s-au putut citi'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: date
+          retention-days: 1
+          path: |
+            ${{ runner.temp }}/lucru/voturi.json
+            ${{ runner.temp }}/lucru/parlamentari.json
+            ${{ runner.temp }}/lucru/calendar.json
+            ${{ runner.temp }}/lucru/licitatii.json
+  pune:
+    needs: aduna
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: date
+          path: ${{ runner.temp }}/lucru
+      - name: Verifică și pune pe site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 actualizare/verifica_date.py "$RUNNER_TEMP/lucru" .
+          git add voturi.json parlamentari.json calendar.json licitatii.json
+          if git diff --cached --quiet; then echo 'Nimic nou'; exit 0; fi
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -qm 'Date zilnice'
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done; [ "$ok" = 1 ]
+          # o urcare făcută de robot nu reconstruiește singură site-ul
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent

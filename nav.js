@@ -5,7 +5,7 @@ window.NAV=[
 {id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
  ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['grupe','Patru câte patru','joc zilnic cuvinte grupe puzzle'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
  ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema harta statului cum devine o idee lege plângere penală cade guvernul suspendare președinte']]],
- ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat'],['drum','Unde e legea acum?','urmărește legea stadiu promulgare drumul unei legi'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
+ ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat voturi la limită strânse cine a lipsit'],['urmeaza','Ce urmează în Parlament','calendar ordinea de zi săptămâna viitoare ședință plen comisii termen adoptare tacită'],['drum','Unde e legea acum?','urmărește legea stadiu promulgare drumul unei legi'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
  ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
  ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
 {id:'statul',t:'Legea',alt:'cum funcționează statul constituție drept',big:'Constituția, codurile și cuvintele grele, traduse în română normală.',c:[
@@ -16,16 +16,22 @@ window.NAV=[
  ['Situația ta','Alegi ce ți s-a întâmplat și vezi ce ai de făcut.',[['ajutor','Situația ta']]],
  ['Cereri și termene','Modele gata de trimis și până când le poți trimite.',[['cereri','Cereri și contestații','fă o cerere plângere amendă anpc'],['termene','Termene','cât timp mai am termen limită']]],
  ['Drepturile tale','Poliție, audieri, executor, concediere.',[['drepturi','Drepturile tale','ce drepturi am acum']]],
- ['Bani','Ajutoare, salariu și taxe.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație'],['salariu','Calculator de salariu','brut net taxe'],['banii','Unde se duc banii tăi','buget 2027 taxe bon pe ce se cheltuie']]],
+ ['Bani','Ajutoare, salariu și taxe.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație'],['salariu','Calculator de salariu','brut net taxe']]],
  ['Acte și instituții','Ce acte îți trebuie și la ce ghișeu mergi.',[['acte','Acte necesare','ce acte îmi trebuie buletin pașaport'],['institutii','Instituții din zona ta','unde e instituția mea localitate judecătorie primărie']]]]},
+{id:'publici',t:'Banii publici',alt:'buget bani publici cheltuieli contracte licitații primării partide',c:[
+ ['Bugetul țării','Cât adună, cât cheltuie și cât împrumută statul.',[['buget','Bugetul României','venituri cheltuieli deficit datorie dobânzi eurostat'],['banii','Unde se duc banii tăi','buget 2027 taxe bon pe ce se cheltuie salariu']]],
+ ['Orașul tău','Cheltuielile, contractele și licitațiile fiecărui municipiu.',[['oras','Orașul tău','primărie municipiu cheltuieli buget local licitații contracte sector']]],
+ ['Contractele statului','Cele mai mari cumpărături publice și licitațiile deschise.',[['contracte','Contractele statului','licitații seap achiziții autostrăzi firme tranzacții'],['comert','Comerțul României','importuri exporturi tranzacții țări cumpără vinde']]],
+ ['Banii partidelor','De unde fac bani și pe ce îi cheltuie.',[['bpartide','Banii partidelor','subvenții donații împrumuturi cotizații presă finanțarea partidelor']]]]},
 {id:'origini',t:'Istorie și cifre',alt:'istorie filosofie istoria dreptului de unde vine legea statistici date',c:[
  ['Istoria legii','Cum s-a schimbat același drept și ce legi au fost înainte.',[['epoci','Același drept, altă epocă','constituția 1866 1923 1938 1948 1952 1965 1991 comunism cenzură naționalizare'],['istoria','Istoria dreptului românesc','pravila cuza calimach caragea regulamentul organic robie romi'],['pastile','Pastile de istorie','interbelic interbelică hitler nazism nürnberg antonescu legionari holocaust evrei romi legi rasiale carol goga cuza']]],
  ['Idei politice','Patru întrebări și cine a răspuns la ele.',[['idei','Idei politice','filosofie politică montesquieu hobbes locke rousseau beccaria mill']]],
- ['Parlamentul în cifre','Vârste, prezență, sondaje și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['exitpoll','Exit-polluri','alegeri sondaje'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
+ ['Alegeri','Toate votările din 1864 încoace.',[['alegeri','Toate alegerile din România','istoria alegerilor rezultate prezidențiale parlamentare locale referendum prezență la vot'],['exitpoll','Exit-polluri','alegeri sondaje']]],
+ ['Parlamentul în cifre','Vârste, prezență și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
-window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',drumuri:'harta-lege',plangere:'harta-plangere'};
+window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'buget',drumuri:'harta-lege',plangere:'harta-plangere'};
 const CAP={ajutor:'judecator-1'};
 for(const s of NAV)if(s.c){
  if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p><div class="cap-f"><img src="foto/${CAP[s.id]}.jpg" alt="" loading="lazy" decoding="async"></div></div></div></section>`);
