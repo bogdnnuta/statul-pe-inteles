@@ -77,7 +77,7 @@ function drum(x){const o=el('div','pv1'),l=el('ol','pv-l');for(const q of x.pas)
   if(x.l){const p=el('p');p.append(aici(x.l));o.append(p)}return o}
 // Rândul de sub titlu: bara mică și ce înseamnă, în cuvinte
 function scurt(a){const n=pub(a),d=el('div','rs-b'),b=el('span','rs-m'),k=Object.keys(P).filter(x=>n[x]);b.setAttribute('aria-hidden','true');for(const x of k)for(let q=0;q<Math.min(n[x],9);q++)b.append(el('i',x));if(k.length)d.append(b);
-  const m=k.filter(x=>x!='C');d.append(el('span','',de(surse(a).length,'publicații','publicație')+(m.length?`. ${inCuvinte({...n,C:0})}`:n.C?n.C<a.art.length?`. ${n.C} la centru`:n.C>1?'. Toate la centru':'. La centru':'')));return d}
+  const m=k.filter(x=>x!='C');d.append(el('span','',(surse(a).length==1?`Scrie doar ${surse(a)[0]}`:de(surse(a).length,'publicații','publicație'))+(m.length?`. ${inCuvinte({...n,C:0})}`:n.C?n.C<a.art.length?`. ${n.C} la centru`:n.C>1?'. Toate la centru':'. La centru':'')));return d}
 function rand(a){const x=el('article','rs'),c=el('div');c.append(eticheta(a),titlu(a),scurt(a));x.append(c,poza(a));return x}
 function erou(a){const x=el('article','er'),c=el('div','er-c');c.append(eticheta(a),titlu(a));if(a.p)c.append(el('p','er-p',a.p));c.append(scurt(a));x.append(poza(a,1),c);return x}
 // Un titlu cu link; dacă e tradus automat, dedesubt stă cel scris de jurnaliști

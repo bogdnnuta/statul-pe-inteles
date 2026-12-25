@@ -18,7 +18,8 @@ window.NAV=[
  ['Drepturile tale','Poliție, audieri, executor, concediere.',[['drepturi','Drepturile tale','ce drepturi am acum']]],
  ['Bani','Ajutoare, salariu și taxe.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație'],['salariu','Calculator de salariu','brut net taxe']]],
  ['Acte și instituții','Ce acte îți trebuie și la ce ghișeu mergi.',[['acte','Acte necesare','ce acte îmi trebuie buletin pașaport'],['institutii','Instituții din zona ta','unde e instituția mea localitate judecătorie primărie']]]]},
-{id:'publici',t:'Banii publici',alt:'buget bani publici cheltuieli contracte licitații primării partide',c:[
+{id:'publici',t:'Economie',alt:'economie buget bani publici cheltuieli contracte licitații primării partide',c:[
+ ['Pe înțeles','Ce înseamnă inflație, deficit, datorie și PIB.',[['economie','Economia, pe înțeles','inflație inflația prețuri scumpiri pib deficit datorie dobândă bnr recesiune șomaj ircc robor salarii economie']]],
  ['Bugetul țării','Cât adună, cât cheltuie și cât împrumută statul.',[['buget','Bugetul României','venituri cheltuieli deficit datorie dobânzi eurostat'],['banii','Unde se duc banii tăi','buget 2027 taxe bon pe ce se cheltuie salariu']]],
  ['Orașul tău','Cheltuielile, contractele și licitațiile fiecărui municipiu.',[['oras','Orașul tău','primărie municipiu cheltuieli buget local licitații contracte sector']]],
  ['Contractele statului','Cele mai mari cumpărături publice și licitațiile deschise.',[['contracte','Contractele statului','licitații seap achiziții autostrăzi firme tranzacții'],['comert','Comerțul României','importuri exporturi tranzacții țări cumpără vinde']]],
@@ -31,7 +32,7 @@ window.NAV=[
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
-window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'buget',drumuri:'harta-lege',plangere:'harta-plangere'};
+window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'economie',drumuri:'harta-lege',plangere:'harta-plangere'};
 const CAP={ajutor:'judecator-1'};
 for(const s of NAV)if(s.c){
  if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p><div class="cap-f"><img src="foto/${CAP[s.id]}.jpg" alt="" loading="lazy" decoding="async"></div></div></div></section>`);

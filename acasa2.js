@@ -77,4 +77,13 @@ cand(jd,()=>Promise.all([ia('judete.json'),ia('parlamentari.json'),ia('orase.jso
   const na=Q.parlamentari.filter(p=>p.judet=='La nivel național').length,di=Q.parlamentari.filter(p=>p.judet=='Diaspora').length;
   $('jdh-n').textContent=`Pe hartă nu apar ${deLa(na,'deputați')} ai minorităților, aleși la nivel național, și ${deLa(di,'parlamentari')} din diaspora. Contur: Natural Earth.`;
   culori();arata();jd.classList.add('gata')}).catch(()=>{jd.hidden=true}));
+
+/* ---------- Datoria statului, pe om: tragi de ani și cad monedele ---------- */
+const dto=$('dto');if(dto)cand(dto,()=>ia('economie.json').then(({om})=>{
+  const S=$('dto-m'),R=$('dto-r'),b=$('dto-p'),M=[],ani=Object.keys(om);R.min=ani[0];R.max=ani.at(-1);$('dto-0').textContent=ani[0];
+  for(let k=0;k<60;k++){const x=31+k%10*62,y=164-(k/10|0)*25,g=CIF.sv('g',{class:'nu'});g.style.setProperty('--k',k%10);g.append(CIF.sv('path',{d:`M${x-27} ${y-12}v12a27 8 0 0 0 54 0v-12Z`,fill:'#a8561a'}),CIF.sv('ellipse',{cx:x,cy:y-12,rx:27,ry:8,fill:'#e8924a'}),CIF.sv('ellipse',{cx:x,cy:y-12,rx:19,ry:5,fill:'none',stroke:'#a8561a','stroke-width':1.4}));M.push(g);S.append(g)}
+  const E=[[2000,'Datorii mici.'],[2004,'Economia crește repede.'],[2009,'Criza. Statul se împrumută mult.'],[2012,'Datoria crește mai încet.'],[2020,'Pandemia. Împrumuturi mari.'],[2022,'Război la graniță, prețuri mari.'],[2023,'Datoria crește din nou repede.']];
+  const f=()=>{const a=+R.value,v=Math.round(om[a]/100)*100;$('dto-a').textContent=a;$('dto-e').textContent=E.filter(e=>e[0]<=a).at(-1)[1];$('dto-n').textContent=nr(v)+' de lei';$('dto-x').textContent=`datorie pentru fiecare om, în ${a}`;R.setAttribute('aria-valuetext',`${a}, ${nr(v)} de lei`);M.forEach((g,i)=>g.classList.toggle('nu',i>=Math.round(v/1000)))};
+  let h=0;const stop=()=>{clearInterval(h);h=0;b.textContent='Dă drumul timpului'},start=()=>{if(+R.value>=+R.max){R.value=R.min;f()}b.textContent='Oprește';h=setInterval(()=>{R.value=+R.value+1;f();if(+R.value>=+R.max)stop()},lin.matches?900:330)};
+  b.onclick=()=>h?stop():start();R.oninput=()=>{if(h)stop();f()};f()}).catch(()=>{dto.hidden=true}));
 }
