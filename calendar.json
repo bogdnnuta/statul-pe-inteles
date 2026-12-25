@@ -3,8 +3,8 @@
 "plen": "2026-12-25T03:49+02:00",
 "comisii": "2026-12-25T03:49+02:00",
 "termene": "2026-12-25T03:49+02:00",
-"pareri": "2026-12-25T18:48+02:00",
-"senat": "2026-12-25T18:48+02:00"
+"pareri": "2026-12-26T00:04+02:00",
+"senat": "2026-12-26T00:04+02:00"
 },
 "plen": {
 "zile": [
@@ -1055,20 +1055,6 @@
 }
 ],
 "pareri": [
-{
-"nr": "B664/2026",
-"t": "Se completează Legea 227/2015 privind Codul fiscal",
-"o": "Propunere legislativă pentru completarea Legii nr.227/2015 privind Codul fiscal",
-"data": "2026-12-25",
-"u": "https://www.senat.ro/Legis/Lista.aspx?cod=28105&pos=0&NR=b664&AN=2026"
-},
-{
-"nr": "B665/2026",
-"t": "Se modifică Legea 227/2015 privind Codul fiscal",
-"o": "Propunere legislativă pentru modificarea Legii nr.227/2015 privind Codul fiscal",
-"data": "2026-12-25",
-"u": "https://www.senat.ro/Legis/Lista.aspx?cod=28108&pos=0&NR=b665&AN=2026"
-},
 {
 "nr": "B667/2026",
 "t": "Se completează art.27 din Legea fondului funciar nr.18/1991",
