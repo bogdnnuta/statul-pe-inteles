@@ -11,7 +11,7 @@ const greseala=(el)=>()=>{el.innerHTML='<p>Datele nu s-au putut încărca. Reîn
 /* ---------- Biblioteca: alegi un subiect, apoi o întrebare; în dreapta apare un singur articol, pe bucăți ---------- */
 let C=null,K=[],raft='constitutie',tema=0,toata=false,ales=null,fila='x',sir=[],cate=12;
 const LEGI=window.LEGI={index:[]},lat=matchMedia('(min-width:1000px)');
-const RAFT=[['constitutie','Constituția','Statul și drepturile tale','M4 21h16M5 10h14M12 3l8 5H4zM7 10v8M12 10v8M17 10v8M4 18h16'],['munca','La muncă','Salariu, concediu, demisie','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],['civil','Casă și familie','Chirie, moștenire, pagube','M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6'],['penal','Fapte și pedepse','Furt, violență, mită','M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM12 8v5M12 16v.5'],['procpenal','Dosar penal','Audiere, reținere, plângere','M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5'],['rutier','La volan','Amenzi, permis, accidente','M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v3M17 16v3']];
+const RAFT=[['constitutie','Constituția'],['munca','La muncă'],['civil','Casă și familie'],['penal','Fapte și pedepse'],['procpenal','Dosar penal'],['rutier','La volan']];
 const TEME={civil:[['Contracte',[14,1270,1707]],['Chirie',[1777,1824,1831]],['Familie și moștenire',[41,373,483,975,1088]],['Vecini și pagube',[73,630,1357,1375,2517]]],
 penal:[['Când răspunzi',[19,20,113,154]],['Violență și amenințări',[193,199,206,207,208,226]],['Furt și înșelăciune',[228,244]],['Mită și justiție',[268,289,290,297]],['La volan',[336,338]]],
 procpenal:[['Drepturile tale',[4,10,81,83,90]],['Reținere și arest',[209,223]],['Plângeri',[289,336]]],
@@ -24,7 +24,7 @@ const cheie=(k,n)=>k=='constitutie'?'art-'+n:`cod-${k}-${n}`,ia1=id=>{const m=/^
 const teme=()=>raft!='constitutie'?TEME[raft]:toata?C.cap.map((c,i)=>[c.t.at(-1).replace(/^(?:Titlul|Capitolul) [IVX]+: /,''),C.art.filter(a=>a.n>=c.d&&a.n<(C.cap[i+1]?.d??999)).map(a=>a.n)]):GRUPE;
 const rand=x=>`<li><button data-id="${x.id}"${x.id==ales?' aria-current="true"':''}>${esc(x.t)}</button></li>`;
 function lista(){const q=nz($('bq').value.trim());
-  $('braft').innerHTML=RAFT.map(([k,t,d,i])=>`<button data-k="${k}" aria-pressed="${!q&&k==raft}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i}"/></svg><b>${t}</b><span>${d}</span></button>`).join('');
+  $('braft').innerHTML=RAFT.map(([k,t])=>`<button data-k="${k}" aria-pressed="${!q&&k==raft}">${t}</button>`).join('');window.aluneca?.($('braft'));
   if(q){const num=/^(?:art\.? ?)?(\d+)$/.exec(q),w=q.split(/\s+/),ok=a=>num?a.n==num[1]:w.every(p=>a.c.includes(p)),R=[...C.art.filter(ok).map(a=>'art-'+a.n),...K.flatMap(k=>k.art.filter(ok).map(a=>cheie(k.k,a.n)))].map(ia1);
     // Întâi cele la care cuvântul e chiar în titlu
     R.sort((x,y)=>w.every(p=>nz(y.t).includes(p))-w.every(p=>nz(x.t).includes(p)));sir=R.map(x=>x.id);
@@ -32,7 +32,7 @@ function lista(){const q=nz($('bq').value.trim());
   const T=teme();sir=T.flatMap(([,l])=>l.map(n=>cheie(raft,n)));
   $('bl').innerHTML=T.map(([t,l],i)=>`<div class="lg-t"><button data-t="${i}" aria-expanded="${i==tema}">${esc(t)}<span>${l.length}</span></button>${i==tema?`<ul>${l.map(n=>rand(ia1(cheie(raft,n)))).join('')}</ul>`:''}</div>`).join('')+(raft=='constitutie'?`<button class="lg-m" data-tot>${toata?'Arată doar întrebările importante':'Toate cele 156 de articole'}</button>`:'')}
 function cit(){const x=ia1(ales),o=$('bc');if(!x){o.replaceChildren();return}const{a,cod}=x,m=cod?ADNOTARI_COD[cod.k]?.[a.n]:ADNOTARI[a.n],i=sir.indexOf(ales);
-  o.innerHTML=`<button class="lg-b" data-inapoi>Înapoi la listă</button><p class="lg-s">${cod?esc(cod.t):'Constituția'}, art. ${a.n}</p><h2 tabindex="-1">${esc(x.t)}</h2><p class="lg-f">${esc(a.s)}</p>
+  o.innerHTML=`<button class="lg-b" data-inapoi>Înapoi la listă</button><p class="lg-s">${cod?esc(cod.t):'Constituția'}, art. ${a.n}</p><div class="nu-r"><h2 tabindex="-1"><strong>${esc(x.t)}</strong></h2><p>${esc(a.s)}</p></div>
 <div class="fil" role="group" aria-label="Ce vrei să vezi">${[['x','Pagina din lege'],['e','Exemplu'],['a','E ca și cum']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${k==fila}">${t}</button>`).join('')}</div>
 <div class="lg-p">${fila=='x'?`<div class="pg"></div>${m?'<p class="note">Apasă pe ce e subliniat ca să vezi ce înseamnă.</p>':''}<details class="lg-y"><summary>Citește ca text simplu</summary><div class="lg-x"></div><p class="note">${a.z?'Este un fragment. Articolul întreg e mai lung. ':''}${cod?`Text din ${esc(cod.v)}, ${esc(cod.act)}. Verifică forma de azi pe <a href="https://legislatie.just.ro/" target="_blank" rel="noopener noreferrer">legislatie.just.ro</a>.`:`Text publicat de <a href="${bun(C.sursa)}" target="_blank" rel="noopener noreferrer">Curtea Constituțională</a>.`}</p></details>${cod?'':ORIGINI.leg(a.n)}`:fila=='a'?`<p>${esc(a.a)}</p>`:`<p>${esc(a.e)}</p><p class="note">${a.r?'S-a întâmplat cu adevărat.':'Exemplu imaginat.'}</p>`}</div>
 <div class="lg-j">${window.SALVB?.(ales)??''}<span></span>${i>0?'<button data-pas="-1">Anterioara</button>':''}${i>=0&&i<sir.length-1?'<button class="da1" data-pas="1">Următoarea</button>':''}</div>`;
@@ -42,8 +42,8 @@ function cit(){const x=ia1(ales),o=$('bc');if(!x){o.replaceChildren();return}con
       pg.querySelector('[data-azi]')?.addEventListener('click',()=>{y.open=true;y.scrollIntoView({block:'start',behavior:'instant'});y.firstChild.focus({preventScroll:true})})}).catch(()=>{y.open=true;pg.innerHTML='<p role="status">Pagina originală nu s-a încărcat. Textul articolului e mai jos.</p>'})}window.aluneca?.(o.querySelector('.fil'))}
 /* cum: 1 = l-a ales omul, deci pe telefon arătăm doar articolul */
 function alege(id,cum){ales=id;const q=$('bq').value.trim();if(!q){const T=teme(),n=+id.split('-').at(-1),i=T.findIndex(([,l])=>l.includes(n));if(i>=0)tema=i}lista();cit();if(!cum)return;
-  $('blg').classList.add('cit');history.replaceState(history.state,'','#'+id);if(!lat.matches)$('blg').scrollIntoView({behavior:'instant',block:'start'});$('bc').querySelector('h2').focus({preventScroll:true})}
-const inapoi=()=>$('blg').classList.remove('cit');
+  $('blg').classList.add('lg-des');history.replaceState(history.state,'','#'+id);if(!lat.matches)$('blg').scrollIntoView({behavior:'instant',block:'start'});$('bc').querySelector('h2').focus({preventScroll:true})}
+const inapoi=()=>$('blg').classList.remove('lg-des');
 LEGI.arata=id=>{const x=ia1(id);if(!x)return;raft=x.k;toata=raft=='constitutie'&&!GRUPE.some(([,l])=>l.includes(x.a.n));$('bq').value='';fila='x';alege(id,1)};
 $('braft').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;raft=k;tema=0;toata=false;$('bq').value='';inapoi();alege(cheie(k,teme()[0][1][0]))};
 $('bl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.id)alege(d.id,1);else if(d.t!=null){tema=tema==d.t?-1:+d.t;lista();$('bl').querySelector(`[data-t="${d.t}"]`).focus({preventScroll:true})}else if('tot'in d){toata=!toata;tema=toata?-1:0;lista()}else if('mai'in d){cate+=20;lista()}};

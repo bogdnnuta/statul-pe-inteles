@@ -158,6 +158,6 @@ addEventListener('pagina',e=>{if(e.detail=='idei')requestAnimationFrame(()=>wind
 
 /* ---------- Legătura dinspre articolele Constituției ---------- */
 const DIN={8:['idei',4],44:['epoci','proprietate'],36:['epoci','vot'],30:['epoci','presa'],1:['idei',0],2:['idei',1],22:['idei',2]};
-window.ORIGINI={leg:n=>DIN[n]?`<p class="or-l"><a href="#${DIN[n][0]}" data-or="${n}">De unde vine: ${DIN[n][0]=='epoci'?'cum suna în fiecare constituție':'ideea din spatele articolului'}</a></p>`:'',D,T,P};
+window.ORIGINI={leg:n=>DIN[n]?`<p class="or-v"><a href="#${DIN[n][0]}" data-or="${n}">De unde vine: ${DIN[n][0]=='epoci'?'cum suna în fiecare constituție':'ideea din spatele articolului'}</a></p>`:'',D,T,P};
 document.addEventListener('click',e=>{const n=e.target.closest?.('[data-or]')?.dataset.or;if(!n)return;const[u,k]=DIN[n];if(u=='epoci'){tem=k;an=2003;epoca()}else{p=k;idee()}});
 }
