@@ -1,10 +1,10 @@
 {
 "la": {
-"plen": "2026-12-25T03:49+02:00",
-"comisii": "2026-12-25T03:49+02:00",
-"termene": "2026-12-25T03:49+02:00",
-"pareri": "2026-12-26T13:11+02:00",
-"senat": "2026-12-26T13:11+02:00"
+"plen": "2026-12-26T15:24+02:00",
+"comisii": "2026-12-26T15:24+02:00",
+"termene": "2026-12-26T15:24+02:00",
+"pareri": "2026-12-26T15:24+02:00",
+"senat": "2026-12-26T15:24+02:00"
 },
 "plen": {
 "zile": [
@@ -845,22 +845,6 @@
 }
 ],
 "termene": [
-{
-"nr": "PL-x 591/2026",
-"t": "Se modifică Legea 415/2002 privind organizarea și funcționarea Consiliului Suprem de Apărare a Țării",
-"o": "Propunere legislativă pentru modificarea și completarea Legii nr.415/2002 privind organizarea și funcționarea Consiliului Suprem de Apărare a Țării",
-"u": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?idp=23508",
-"data": "2026-12-25",
-"zile": "45"
-},
-{
-"nr": "PL-x 592/2026",
-"t": "Regimul porturilor militare maritime și fluviale",
-"o": "Propunere legislativă privind regimul porturilor militare maritime și fluviale",
-"u": "https://www.cdep.ro/ords/pls/proiecte/upl_pck2015.proiect?idp=23509",
-"data": "2026-12-25",
-"zile": "45"
-},
 {
 "nr": "PL-x 670/2026",
 "t": "Se completează Ordonanța de urgență 33/2007 privind organizarea și funcționarea Autorității Naționale de Reglementare în Domeniul Energiei",
