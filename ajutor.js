@@ -38,14 +38,14 @@ petitie:{t:'Am trimis o cerere la o instituție',z:'Ziua în care cererea a prim
 info:{t:'Am cerut informații publice',z:'Ziua în care cererea a fost înregistrată',n:10,ei:1,x:'Până atunci trebuie să primești informațiile sau un anunț scris că durează mai mult. Cu tot cu prelungire, nu pot depăși 30 de zile.',s:[LEGE.info],m:'Dacă refuză sau tac, ai 30 de zile să te plângi conducătorului instituției. Poți merge și la tribunal, fără taxă de timbru.',c:'informatii'}};
 $('tt1').innerHTML='<option value="">Alege situația</option>'+Object.entries(T).map(([k,t])=>`<option value="${k}">${t.t}</option>`).join('');
 $('td').max=iso(azi());TERMEN.T=T;TERMEN.alege=k=>{$('tt1').value=k;termen();location.hash='termene'};window.CERERE=k=>{alege(k);location.hash='cereri'};
-function termen(){const t=T[$('tt1').value],o=$('to');$('td').closest('label').firstChild.data=t?t.z:'Ziua în care ai primit hârtia';if(!t){o.innerHTML='';return}
-  let h='';const v=$('td').value;
-  if(!v)h='<p>Alege data ca să vezi până când ai timp.</p>';
-  else if(din(v)>azi())h='<p>Data e în viitor. Alege ziua în care ai primit hârtia.</p>';
-  else if(t.ei){const d=plus(din(v),t.n),r=Math.round((d-azi())/ZI);h=`<p class="mare">${scris(d)}</p><p>${t.x}</p><p class="fr">${r>0?`Mai au ${de(r,'zile','o zi')}.`:r==0?'Termenul lor se împlinește azi.':`Termenul lor a trecut de ${de(-r,'zile','o zi')}. Poți merge mai departe.`}</p>`}
-  else{const d=sigur(din(v),t.n,t.u),r=Math.round((d-azi())/ZI);h=r>=0?`<p>Acționează cel târziu</p><p class="mare">${scris(d)}</p><p class="fr">${r?`Mai ai ${de(r,'zile','o zi')}.`:'E ultima zi sigură: azi.'}</p><p>${t.x}</p>`
-    :`<p class="mare">Data sigură a trecut</p><p>Era ${scris(d)}. Vorbește azi cu un avocat: contează exact când și cum ai primit hârtia, iar termenul din lege se numără uneori cu una sau mai multe zile în plus.</p>`}
-  o.innerHTML=h+`<p class="note"><strong>Regula:</strong> ${de(t.n,t.u=='ani'?'ani':'zile','')}. ${t.s.join(', ')}.</p>${t.m?`<p class="note">${t.m}</p>`:''}<div class="ctl">${t.c?`<button class="da1" data-cerere="${t.c}">Fă cererea</button>`:''}${t.dr?`<a class="bt1" href="#${t.dr}">Ce drepturi ai</a>`:''}<a class="bt1" href="#institutii">Găsește instituția</a></div>`}
+function termen(){const t=T[$('tt1').value],o=$('to'),R=(a,b,c)=>RASP('termene',a,b,c);$('td').closest('label').firstChild.data=t?t.z:'Ziua în care ai primit hârtia';if(!t){R('','Cât timp ai?','Alege situația și ziua în care ai primit hârtia.');o.innerHTML='';return}
+  const v=$('td').value;
+  if(!v)R(de(t.n,t.u=='ani'?'ani':'zile',''),'',`${t.x} Alege data ca să vezi ziua exactă.`);
+  else if(din(v)>azi())R('','Data e în viitor','Alege ziua în care ai primit hârtia.');
+  else if(t.ei){const d=plus(din(v),t.n),r=Math.round((d-azi())/ZI);R(scris(d),'',`${r>0?`Mai au ${de(r,'zile','o zi')}.`:r==0?'Termenul lor se împlinește azi.':`Termenul lor a trecut de ${de(-r,'zile','o zi')}. Poți merge mai departe.`} ${t.x}`)}
+  else{const d=sigur(din(v),t.n,t.u),r=Math.round((d-azi())/ZI);r>=0?R(scris(d),'',`${r?`Mai ai ${de(r,'zile','o zi')}.`:'E ultima zi sigură: azi.'} ${t.x}`)
+    :R('','Data sigură a trecut',`Era ${scris(d)}. Vorbește azi cu un avocat: contează exact când și cum ai primit hârtia, iar termenul din lege se numără uneori cu una sau mai multe zile în plus.`)}
+  o.innerHTML=`${t.m?`<p>${t.m}</p>`:''}<p class="note">Regula: ${de(t.n,t.u=='ani'?'ani':'zile','')}. ${t.s.join(', ')}.</p><div class="ctl">${t.c?`<button class="da1" data-cerere="${t.c}">Fă cererea</button>`:''}${t.dr?`<a class="bt1" href="#${t.dr}">Ce drepturi ai</a>`:''}<a class="bt1" href="#institutii">Găsește instituția</a></div>`}
 $('tt1').onchange=$('td').oninput=termen;
 
 /* ---------- Cereri ---------- */
@@ -69,12 +69,12 @@ anpc:{t:'Reclamație la ANPC',d:'Produs stricat, bani nereturnați, preț greși
 salariu:{t:'Sesizare pentru salariu neplătit',d:'Către Inspecția Muncii (ITM).',f:[...C1,['judet','Județul unde lucrezi'],['firma','Numele firmei'],['adrf','Adresa firmei sau a locului de muncă'],['functie','Funcția ta'],['luni','Lunile neplătite',{e:'octombrie și noiembrie 2026'}],['suma','Cât ai de primit, aproximativ, în lei',{o:1}],['ce','Alte detalii',{l:1,o:1}],['secret','Cer ca firma să nu afle cine a făcut sesizarea',{b:1}]],
  x:v=>`${cap(v,'SESIZARE',`Inspectoratul Teritorial de Muncă ${g(v,'judet','județul')}`)}\n\nangajat(ă) la ${g(v,'firma','numele firmei')}, ${g(v,'adrf','adresa')}, în funcția de ${g(v,'functie','funcția')}, vă sesizez că angajatorul nu mi-a plătit salariul pentru: ${g(v,'luni','lunile')}.${v.suma?.trim()?`\n\nSuma datorată este de aproximativ ${v.suma.trim()} lei.`:''}${v.ce?.trim()?`\n\n${v.ce.trim()}`:''}\n\nPotrivit art. 166 din Codul muncii, salariul se plătește cel puțin o dată pe lună. Vă rog să verificați situația și să dispuneți măsurile legale.${v.secret?'\n\nVă rog să păstrați confidențialitatea identității mele față de angajator.':''}\n\nVă rog să îmi comunicați rezultatul verificării.\n\nANEXEZ\n1. Copie de pe contractul de muncă, dacă îl am\n2. Extrase de cont, fluturași de salariu sau mesaje${coada(v)}`,
  u:['Depune sesizarea la ITM din județul în care lucrezi. Contactele sunt pe <a href="https://www.inspectiamuncii.ro/">inspectiamuncii.ro</a>.','ITM verifică firma, dar banii îi poți cere sigur la tribunal, în cel mult 3 ani.','Păstrează contractul, pontajele și mesajele.'],s:[L('Codul muncii, art. 166','#cod-munca-166'),LEGE.munca],k:'salariu'}};
-let cer='amenda';const val={};
+let cer='amenda',aratat='';const val={};
 const camp=([k,t,o={}])=>`<label for="c-${k}"${o.b?' class="bif"':''}>${o.b?'':esc(t)+(o.o?' (opțional)':'')}${o.l?`<textarea id="c-${k}" data-k="${k}" rows="4" placeholder="${esc(o.e||'')}"></textarea>`:`<input id="c-${k}" data-k="${k}" type="${o.b?'checkbox':o.d?'date':'text'}" placeholder="${esc(o.e?'De exemplu: '+o.e:'')}" autocomplete="off">`}${o.b?esc(t):''}</label>`;
 function alege(k){cer=k;const c=CER[k];$('cl').innerHTML=Object.entries(CER).map(([i,c])=>`<button data-k="${i}" aria-pressed="${i==k}">${c.t}</button>`).join('');window.aluneca?.($('cl'));
-  $('cd').innerHTML=c.d+' <a href="#institutii">Nu știi unde o depui? Găsește instituția</a>';$('cff').innerHTML=c.f.map(camp).join('');for(const e of $('cff').querySelectorAll('[data-k]'))e.type=='checkbox'?e.checked=!!val[e.dataset.k]:e.value=val[e.dataset.k]||'';
+  $('cff').innerHTML=c.f.map(camp).join('');for(const e of $('cff').querySelectorAll('[data-k]'))e.type=='checkbox'?e.checked=!!val[e.dataset.k]:e.value=val[e.dataset.k]||'';
   $('cu').innerHTML=c.u.map(x=>`<li>${x}</li>`).join('');$('cs').innerHTML='Bazat pe: '+c.s.join(', ')+'.';scrie()}
-function scrie(){const c=CER[cer];$('ctx').value=c.x(val);const lip=c.f.filter(([k,,o={}])=>!o.o&&!o.b&&!val[k]?.trim()).length;$('cg2').textContent=lip?`Mai ai ${de(lip,'câmpuri','un câmp')} de completat. Locurile goale sunt între paranteze.`:'Textul e complet. Citește-l o dată înainte să îl trimiți.';
+function scrie(){const c=CER[cer];$('ctx').value=c.x(val);const lip=c.f.filter(([k,,o={}])=>!o.o&&!o.b&&!val[k]?.trim()).length;$('cg2').textContent=lip?'Locurile goale sunt între paranteze.':'';if(aratat!=cer+lip){aratat=cer+lip;lip?RASP('cereri',lip,lip==1?'câmp de completat':(lip%100>19?'de ':'')+'câmpuri de completat',c.d):RASP('cereri','','Gata de trimis','Citește textul o dată înainte să îl trimiți.')}
   const t=T[c.k];if(c.dt&&val[c.dt]&&t){const d=sigur(din(val[c.dt]),t.n,t.u),r=Math.round((d-azi())/ZI);$('ctm').innerHTML=r>=0?`Depune cererea cel târziu <strong>${scris(d)}</strong>.`:`Data sigură a trecut: era ${scris(d)}. Vorbește azi cu un avocat.`}else $('ctm').innerHTML=`<a href="#termene" data-termen="${c.k}">Vezi termenul</a>`}
 window.CERERI={pune:(o,k)=>{Object.assign(val,o);alege(k||cer)}};
 $('cl').onclick=e=>{if(e.target.dataset.k)alege(e.target.dataset.k)};
@@ -118,7 +118,22 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-mei]');if(
 $('mo').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;catre=P.parlamentari.find(p=>p.id==b.dataset.p);$('mm1').hidden=false;mesaj();$('mm1').scrollIntoView({block:'start'})};
 $('mn').oninput=$('mp1').onchange=()=>catre&&mesaj();$('mc').onclick=()=>copiaza('mx','ms');
 
-/* ---------- Am primit o hârtie ---------- */
+/* ---------- Drepturile tale: o situație odată, cu fraza de spus, mare ---------- */
+const FI=[...document.querySelectorAll('#drepturi .fisa')];let fi=(FI.find(x=>x.id==location.hash.slice(1))??FI[0]).id;
+for(const x of FI){const q=x.querySelector('.fr');x.open=true;x.dataset.fr=q.textContent;q.previousElementSibling.remove();q.remove()}
+function fisa(id){fi=id;for(const x of FI)x.hidden=x.id!=id;$('drl').innerHTML=FI.map(x=>`<button data-k="${x.id}" aria-pressed="${x.id==id}">${esc(x.querySelector('h3').textContent)}</button>`).join('');window.aluneca?.($('drl'));RASP('drepturi','',$(id).dataset.fr,'Asta poți spune, cu calm.')}
+$('drl').onclick=e=>{const k=e.target.dataset.k;if(k){fisa(k);$('drl').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+addEventListener('pagina',e=>{if(e.detail!='drepturi')return;const h=location.hash.slice(1),x=FI.find(x=>x.id==h);fisa(x?h:fi);if(x)scrollTo({top:0,behavior:'instant'})});
+fisa(fi);
+
+/* ---------- Ce hârtie ai primit: merge fără AI, din aceleași reguli ca Termenele ---------- */
+const HR={amenda:'Proces-verbal de amendă',executor:'Somație sau poprire de la executor',anaf:'Decizie de la ANAF',concediat:'Decizie de concediere',sanctiune:'Decizie de sancționare la muncă',apel:'Hotărâre într-un proces civil',citatie:'Citație la poliție sau la parchet'};
+const HC={x:'Dacă nu poți veni, anunță și trimite o dovadă.',m:'Întreabă în ce calitate ești chemat: martor, suspect, inculpat sau persoană vătămată. Drepturile diferă.',dr:'audieri1',s:[]};
+$('hzl').innerHTML='<ul>'+Object.entries(HR).map(([k,t])=>`<li><button data-u="${k}">${t}</button></li>`).join('')+'</ul>';
+LISTA('hzg','hzl','hzc',k=>{const t=T[k]??HC;
+  $('hzc').innerHTML=`<button class="lg-b" data-inapoi>Înapoi la listă</button><p class="lg-s">${HR[k]}</p><div class="nu-r"><h2 tabindex="-1"><strong>${t.n?`<i>${t.n}</i> ${t.n%100>19||t.n%100==0?'de ':''}zile`:'Nu o ignora'}</strong></h2><p>${t.x}</p></div>${t.m?`<p class="hz-m">${t.m.replace('„Am fost sancționat la muncă”','„Decizie de sancționare la muncă”').replace('„Mă execută un executor”','„Somație sau poprire de la executor”')}</p>`:''}${t.s.length?`<p class="note">Regula: ${t.s.join(', ')}.</p>`:''}<div class="ctl">${t.n?`<a href="#termene" data-termen="${k}">Calculează ziua exactă</a>`:''}${t.c?`<button data-cerere="${t.c}">Fă cererea</button>`:''}${t.dr?`<a href="#${t.dr}">Ce drepturi ai</a>`:''}</div>`})('amenda');
+
+/* ---------- Am primit o hârtie, cu AI: doar când pagina e deschisă din Claude ---------- */
 const MASCA=[[/\b[A-Z]{2}\d{2}[ ]?(?:[A-Z0-9]{4}[ ]?){3,7}[A-Z0-9]{0,4}\b/g,'[IBAN ascuns]'],[/\b[1-9]\d{12}\b/g,'[CNP ascuns]'],[/[\w.+-]+@[\w-]+\.[\w.-]+/g,'[e-mail ascuns]'],[/(?<!\d)(?:\+?40|0)[ .-]?[237]\d{2}[ .-]?\d{3}[ .-]?\d{3}(?!\d)/g,'[telefon ascuns]']];
 const ascunde=(t,n)=>{for(const[r,m]of MASCA)t=t.replace(r,m);const p=(n||'').split(/[\s,-]+/).filter(x=>x.length>2);for(const x of p)t=t.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu'),'[nume ascuns]');return t};
 window.AJUTOR={ascunde};
@@ -156,7 +171,7 @@ $('hb').onclick=async()=>{const t=ascunde($('ht').value,$('hn').value).slice(0,3
   try{const r=await ask.json(CERE+JSON.stringify(t),{signal:oprire.signal,cache:false});rezultat(r,t);stare(t.length==30000?'Gata. Textul era foarte lung, așa că am citit doar începutul.':'Gata.')}catch(e){stare(ER[e?.code]||'Nu a mers. Încearcă din nou.',e?.code!='cancelled')}finally{oprire=null;$('hx').hidden=true;pregatit()}};
 $('hx').onclick=()=>oprire?.abort();
 $('hg').onclick=()=>{$('ht').value=$('hn').value='';$('ho').replaceChildren();stare('');pregatit()};
-(async()=>{ask=await window.claude?.use?.('sample')??null;if(!ask)stare('Explicația cu AI merge doar în pagina deschisă din Claude, cu un cont conectat.');pregatit()})();
+(async()=>{ask=await window.claude?.use?.('sample')??null;$('hza').hidden=!ask;pregatit()})();
 
 alege('amenda');termen();pentruMine();
 addEventListener('pagina',e=>{if(e.detail=='cereri')window.aluneca?.($('cl'));if(e.detail=='pentrumine')pentruMine()});

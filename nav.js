@@ -12,12 +12,6 @@ window.NAV=[
  ['Constituția și codurile','Alegi un subiect și vezi ce spune legea.',[['biblioteca','Constituția și codurile','legea pe întrebări biblioteca de legi codul muncii civil penal rutier']]],
  ['Cuvinte grele','Ce înseamnă apel, prescripție, moțiune.',[['concepte','Cuvinte grele','concepte juridice dicționar termeni juridici drept apel arvună cuvintele din politică']]],
  ['Are voie sau nu?','Ce pot face Președintele, Guvernul și Parlamentul.',[['dictionar','Are voie sau nu?','întrebări cine are voie ce președinte guvern']]]]},
-{id:'ajutor',t:'Am o problemă',alt:'rezolvă o problemă ajutor practic',big:'Alege ce ți s-a întâmplat și vezi ce ai de făcut.',c:[
- ['Situația ta','Alegi ce ți s-a întâmplat și vezi ce ai de făcut.',[['ajutor','Situația ta']]],
- ['Cereri și termene','Modele gata de trimis și până când le poți trimite.',[['cereri','Cereri și contestații','fă o cerere plângere amendă anpc'],['termene','Termene','cât timp mai am termen limită']]],
- ['Drepturile tale','Poliție, audieri, executor, concediere.',[['drepturi','Drepturile tale','ce drepturi am acum']]],
- ['Bani','Ajutoare, salariu și taxe.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație'],['salariu','Calculator de salariu','brut net taxe']]],
- ['Acte și instituții','Ce acte îți trebuie și la ce ghișeu mergi.',[['acte','Acte necesare','ce acte îmi trebuie buletin pașaport'],['institutii','Instituții din zona ta','unde e instituția mea localitate judecătorie primărie']]]]},
 {id:'publici',t:'Economie',alt:'economie buget bani publici cheltuieli contracte licitații primării partide',c:[
  ['Pe înțeles','Ce înseamnă inflație, deficit, datorie și PIB.',[['economie','Economia, pe înțeles','inflație inflația prețuri scumpiri pib deficit datorie dobândă bnr recesiune șomaj ircc robor salarii economie']]],
  ['Bugetul țării','Cât adună, cât cheltuie și cât împrumută statul.',[['buget','Bugetul României','venituri cheltuieli deficit datorie dobânzi eurostat'],['banii','Unde se duc banii tăi','buget 2027 taxe bon pe ce se cheltuie salariu']]],
@@ -29,18 +23,31 @@ window.NAV=[
  ['Filosofie politică','Cinci întrebări și cine a răspuns la ele.',[['idei','Filosofie politică','idei politice stânga dreapta burke paine bobbio montesquieu hobbes locke rousseau beccaria mill']]],
  ['Alegeri','Toate votările din 1864 încoace.',[['alegeri','Toate alegerile din România','istoria alegerilor rezultate prezidențiale parlamentare locale referendum prezență la vot'],['exitpoll','Exit-polluri','alegeri sondaje']]],
  ['Parlamentul în cifre','Vârste, prezență și puterea reală a partidelor.',[['cifre','Parlamentul în cifre'],['putere','Puterea partidelor','matematica puterii banzhaf prag']]],
- ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
+ ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]},
+{id:'ajutor',t:'Am o problemă',alt:'rezolvă o problemă ajutor practic',big:'Alege ce ți s-a întâmplat și vezi ce ai de făcut.',c:[
+ ['Situația ta','Alegi ce ți s-a întâmplat și vezi ce ai de făcut.',[['ajutor','Situația ta']]],
+ ['Scrisori','Alegi ce ai primit și vezi cât timp ai.',[['hartie','Explică-mi o scrisoare','am primit o hârtie act somație']]],
+ ['Cereri','Modele gata de trimis.',[['cereri','Cereri și contestații','fă o cerere plângere amendă anpc']]],
+ ['Termene','Până în ce zi poți acționa.',[['termene','Termene','cât timp mai am termen limită']]],
+ ['Drepturi','Poliție, audieri, executor, concediere.',[['drepturi','Drepturile tale','ce drepturi am acum']]],
+ ['Ajutoare','Ce bani poți cere de la stat.',[['ajutoare','Ajutoare de la stat','ce ajutoare pot primi alocație']]],
+ ['Salariu','Cât ajunge la tine și cât la stat.',[['salariu','Calculator de salariu','brut net taxe']]],
+ ['Acte','Ce acte îți trebuie.',[['acte','Acte necesare','ce acte îmi trebuie buletin pașaport']]],
+ ['Instituții','La ce ghișeu mergi.',[['institutii','Instituții din zona ta','unde e instituția mea localitate judecătorie primărie']]]]}
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
 // Răspunsul mare al unei pagini: [numărul în culoare, restul], apoi o propoziție
+// O listă și un singur lucru ales: g cuprinde lista l și articolul c; fa(ce) desenează articolul. Pe telefon se vede pe rând.
+window.LISTA=(g,l,c,fa)=>{const $=i=>document.getElementById(i),G=$(g),larg=matchMedia('(min-width:1000px)'),sus=()=>{if(!larg.matches)G.scrollIntoView({behavior:'instant',block:'start'})};
+  const alege=k=>{fa(k);for(const b of $(l).querySelectorAll('button'))b.dataset.u==k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')};
+  $(l).addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;alege(b.dataset.u);G.classList.add('lg-des');sus();$(c).querySelector('h2').focus({preventScroll:true})});
+  $(c).addEventListener('click',e=>{if(!e.target.closest('[data-inapoi]'))return;G.classList.remove('lg-des');$(l).querySelector('[aria-current]')?.focus({preventScroll:true});sus()});return alege};
 window.RASP=(id,a,b,c)=>{const o=document.querySelector(`#${id} .nu-r`);if(!o)return;const i=document.createElement('i');i.textContent=a??'';o.firstElementChild.replaceChildren(...(a==null||a===''?[b]:[i,b?' '+b:'']));o.lastElementChild.textContent=c??''};
 window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'economie',drumuri:'harta-lege',plangere:'harta-plangere'};
-const CAP={ajutor:1};
 // Paginile cu clasa „nou” nu au fotografie și nici al treilea rând de meniu: vecinele lor vin la final, din ux.js.
-// Fotografia stinsă din capul fiecărei secțiuni (autorii: foto/foto.json). La Legea e pagina originală a Constituției.
-const FO={parl:'foto/parlament-sala.jpg',statul:'pagini/constitutie-1.webp',ajutor:'foto/bucuresti-mare.jpg',publici:'foto/bani-mare.jpg',origini:'foto/parlament-fata.jpg'};
+// Fotografia stinsă din capul fiecărei secțiuni (autorii: foto/foto.json).
+const FO={publici:'foto/bani-mare.jpg',origini:'foto/parlament-fata.jpg'};
 for(const s of NAV)if(s.c){
- if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p></div></div></section>`);
  // Pe fiecare pagină: filele secțiunii și, unde e cazul, paginile din aceeași filă
  for(const [n,,p] of s.c)for(const [id] of p)document.getElementById(id).insertAdjacentHTML('afterbegin',
   `<nav class="file" aria-label="${s.t}"><div class="in">${s.c.map(([t,d,q])=>`<a href="#${q[0][0]}" title="${d}"${t==n?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`+

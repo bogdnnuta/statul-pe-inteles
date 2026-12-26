@@ -2,13 +2,13 @@
 {
 /* ---------- Pagini legate între ele ---------- */
 const NUME={},VEC={};for(const s of NAV){NUME[s.id]=s.t;for(const[,,p]of s.c??[])for(const[id,t]of p){NUME[id]=t;VEC[id]=p.map(x=>x[0]).filter(x=>x!=id)}}
-const LEG={cereri:['termene','drepturi','institutii'],termene:['cereri','drepturi'],hartie:['termene','cereri','concepte'],drepturi:['cereri','termene','institutii'],ajutoare:['acte','institutii','salariu'],salariu:['banii','ajutoare','drepturi'],banii:['buget','salariu','bpartide'],acte:['institutii','ajutoare'],institutii:['cereri','acte','mei'],
+const LEG={ajutor:['hartie','cereri','drepturi','institutii'],cereri:['termene','drepturi','institutii'],termene:['cereri','drepturi','hartie'],hartie:['termene','cereri','concepte'],drepturi:['cereri','termene','institutii'],ajutoare:['acte','institutii','salariu'],salariu:['banii','ajutoare','drepturi'],banii:['buget','salariu','bpartide'],acte:['institutii','ajutoare'],institutii:['cereri','acte','mei'],
 buget:['banii','oras','contracte'],oras:['contracte','buget','institutii'],contracte:['oras','comert','buget'],comert:['contracte','buget'],bpartide:['alegeri','buget','promisiuni'],alegeri:['exitpoll','bpartide','epoci'],urmeaza:['drum','voturi','faravot'],
 grupe:['quiz','concepte','dictionar'],drum:['urmeaza','voturi','urmarite'],apropiati:['altfel','mei','parlament'],quiz:['grupe','saptamana','biblioteca','concepte'],saptamana:['quiz','pentrumine','mei','urmarite'],urmarite:['saptamana','voturi','mei'],voturi:['urmeaza','drum','apropiati'],pentrumine:['mei','voturi','drepturi'],variante:['voturi','faravot'],faravot:['voturi','biblioteca'],mei:['voturi','urmarite','parlament'],parlament:['hemi3d','mei','voturi'],altfel:['apropiati','promisiuni','putere','parlament'],absenti:['altfel','parlament'],promisiuni:['voturi','altfel','nevazute'],nevazute:['promisiuni','mei','voturi'],
-stat:['biblioteca','dictionar','parlament'],biblioteca:['concepte','stat','drepturi'],concepte:['biblioteca','dictionar'],dictionar:['concepte','stat','biblioteca'],cifre:['parlament','hemi3d','putere'],hemi3d:['parlament','cifre'],exitpoll:['alegeri','putere'],putere:['exitpoll','parlament','acum'],epoci:['istoria','pastile','idei'],pastile:['istoria','epoci','biblioteca'],istoria:['pastile','epoci','idei'],idei:['epoci','statul','stat'],acum:['stiri','stat'],ordonante:['acum','biblioteca'],stiri:['acum','saptamana','concepte']};
+stat:['biblioteca','dictionar','parlament'],biblioteca:['concepte','stat','drepturi'],concepte:['biblioteca','dictionar','hartie'],dictionar:['concepte','stat','biblioteca'],cifre:['parlament','hemi3d','putere'],hemi3d:['parlament','cifre'],exitpoll:['alegeri','putere'],putere:['exitpoll','parlament','acum'],epoci:['istoria','pastile','idei'],pastile:['istoria','epoci','biblioteca'],istoria:['pastile','epoci','idei'],idei:['epoci','statul','stat'],acum:['stiri','stat'],ordonante:['acum','biblioteca'],stiri:['acum','saptamana','concepte']};
 
 /* ---------- Notele, strânse la finalul paginii ---------- */
-const AI=new Set(['saptamana','voturi','pentrumine','variante','nevazute','promisiuni','biblioteca','concepte','epoci','istoria','idei','pastile']),REG=new Set(['cereri','termene']);
+const AI=new Set(['saptamana','voturi','pentrumine','variante','nevazute','promisiuni','biblioteca','concepte','epoci','istoria','idei','pastile']),REG=new Set(['cereri','termene','hartie','drepturi']);
 for(const p of document.querySelectorAll('[data-v]')){
   if(!LEG[p.id])continue;
   const d=document.createElement('details'),s=document.createElement('summary'),z=document.createElement('div');d.className='sl';s.textContent='Surse și limite';d.append(s,z);
@@ -33,9 +33,9 @@ const S=[
 ['concediat','concediat concediere demis dat afara preaviz job serviciu munca somaj sef',[['Vezi ce faci și ce nu semnezi','concediat1'],['Găsește instituția','institutii']]],
 ['sanctiune','sanctionat avertisment disciplinar munca sef serviciu',[['Vezi drepturile tale la muncă','concediat1']]],
 ['salariu','salariu salariul neplatit leafa bani angajator firma sef munca intarziat',[['Fă sesizarea la Inspecția Muncii','!salariu']]],
-['anaf','anaf decizie impozit taxe fisc datorie stat',[['Vezi cât timp ai să contești','termene']]],
+['anaf','anaf decizie impozit taxe fisc datorie stat',[['Vezi ce poți face cu decizia','hartie']]],
 ['executor','executor executare silita poprire popriri somatie datorie datorii banca rate',[['Vezi ce faci și ce nu semnezi','executor1']]],
-['apel','apel hotarare sentinta proces pierdut judecata instanta tribunal judecatorie',[['Vezi cât timp ai pentru apel','termene']]],
+['apel','apel hotarare sentinta proces pierdut judecata instanta tribunal judecatorie',[['Vezi ce poți face cu hotărârea','hartie']]],
 ['retragere','retur returnez returnare online produs cumparat colet magazin bani inapoi anpc',[['Fă reclamația dacă magazinul refuză','!anpc']]],
 ['reparatie','garantie garantia stricat defect produs telefon magazin reparatie anpc consumator',[['Fă reclamația la ANPC','!anpc']]],
 ['petitie','primarie primaria groapa gunoi zgomot vecin iluminat strada petitie sesizare raspuns institutie',[['Fă sesizarea la primărie','!primarie'],['Găsește instituția','institutii']]],

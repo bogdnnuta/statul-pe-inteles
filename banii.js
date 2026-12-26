@@ -22,7 +22,7 @@ function arata(){document.querySelectorAll('#bm button').forEach(b=>b.setAttribu
   const lin=(a,b)=>`<div><span>${a}</span><b>${b}</b></div>`;
   $('bb').innerHTML=`<p class="bo-t">Bonul tău de la stat</p><p class="bo-s">${per==1?'O lună':'Un an'} de muncă, buget 2027</p><hr>${lin('Pensii (CAS)',nr(r.cas*per))}${lin('Sănătate (CASS)',nr(r.cass*per))}${lin('Impozit pe venit',nr(r.imp*per))}${lin('Plătit de firmă (CAM)',nr(r.cam*per))}<hr><div class="bo-m"><span>Total lei</span><b>${nr(t)}</b></div><hr>${FEL.map((f,i)=>lin(f[0],nr(p[i]))).join('')}<hr>${lin('Îți rămân în mână',nr(r.net*per))}<p class="bo-s">Estimare, nu document oficial</p>`;
   const k=mod+per;if(k!=ult){ult=k;$('bb').classList.remove('tip');void $('bb').offsetWidth;$('bb').classList.add('tip')}
-  $('btx').value=[`Din munca mea ajung la stat ${nr(t)} ${ceLei(t)} ${cat}.`,'','Împărțiți ca bugetul pe 2027, merg pe:',...FEL.map((f,i)=>`- ${f[0]}: ${nr(p[i])} lei`),'','Estimare după proiectul de buget publicat de Ministerul Finanțelor pe 21 decembrie 2026.','Statul pe Înțeles'].join('\n');$('bcs').textContent=''}
+  $('btx').value=[`Din munca mea ajung la stat ${nr(t)} ${ceLei(t)} ${cat}.`,'','Împărțiți ca bugetul pe 2027, merg pe:',...FEL.map((f,i)=>`- ${f[0]}: ${nr(p[i])} lei`),'','Estimare după proiectul de buget publicat de Ministerul Finanțelor pe 21 decembrie 2026.','Statul, pe înțeles'].join('\n');$('bcs').textContent=''}
 $('bm').onclick=e=>{const m=e.target.dataset.m;if(!m||m==mod)return;const r=calc();mod=m;if(r)$('bv').value=nr(m=='net'?r.net:r.b);arata()};
 $('bp').onclick=e=>{if(e.target.dataset.p){per=+e.target.dataset.p;arata()}};
 $('bv').oninput=arata;$('br').oninput=()=>{$('bv').value=nr(+$('br').value);arata()};

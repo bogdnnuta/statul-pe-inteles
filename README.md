@@ -1,8 +1,8 @@
-# Statul pe Înțeles
+# Statul, pe înțeles
 
 Constituția, legile, Parlamentul și știrile politice din România, explicate simplu.
 
-**[Deschide aplicația](https://bogdnnuta.github.io/statul-pe-inteles/)**
+**[Deschide aplicația](https://statulpeinteles.github.io/)**
 
 ## Ce găsești
 - **Legea:** Constituția și codurile pe subiecte, cuvintele grele și jocul „Are voie sau nu?”

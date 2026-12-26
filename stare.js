@@ -45,8 +45,8 @@ function linia(){const acum=Date.now(),s=$('stg-c');X=D.linie.map(([z,v])=>[Date
 function arata(){titlul();lista();linia();ac();$('stg-a').textContent=`Actualizat ${demult(Date.parse(D.la))}`}
 function ia_(d){if(!d?.la||D&&d.la<=D.la)return;const vechi=D;for(const e of d.ev){e._t=Date.parse(e.d);e._k=e.k+e.d}if(vechi)vazute=new Set(vechi.ev.map(e=>e._k));const k=deschis?._k;D=d;deschis=d.ev.find(e=>e._k==k)??null;$('stg').classList.add('gata');
   $('stg-reg').replaceChildren(...[...d.reguli].sort((a,b)=>b[1]-a[1]).map(([x,p])=>{const l=el('li');l.append(el('span','',x),el('b','',semn(p)));return l}));$('stg-bz').textContent=`Acul pornește de la ${d.baza[0]}, pentru că ${d.baza[1][0]=='G'?d.baza[1]:d.baza[1].toLowerCase()}.`;arata()}
-const cere=(u)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),PUB=location.hostname=='bogdnnuta.github.io';
-const proaspat=()=>{la=Date.now();return cere(PUB?'https://raw.githubusercontent.com/bogdnnuta/statul-pe-inteles/date/tensiune.json?'+Math.floor(la/18e4):'tensiune.json').then(ia_).catch(()=>{})};
+const cere=(u)=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),PUB=location.hostname=='statulpeinteles.github.io';
+const proaspat=()=>{la=Date.now();return cere(PUB?'https://raw.githubusercontent.com/statulpeinteles/statulpeinteles.github.io/date/tensiune.json?'+Math.floor(la/18e4):'tensiune.json').then(ia_).catch(()=>{})};
 cere('tensiune.json').then(ia_).catch(()=>{}).then(()=>PUB&&proaspat()).then(()=>{if(!D)$('stg').hidden=true});
 // Cât timp pagina e deschisă, caută știri noi la trei minute, iar acul coboară singur
 setInterval(()=>{if(document.hidden||$('acasa').hidden)return;if(Date.now()-la>175e3)proaspat();if(D&&ales==null){$('stg-a').textContent=`Actualizat ${demult(Date.parse(D.la))}`;ac()}},6e4);

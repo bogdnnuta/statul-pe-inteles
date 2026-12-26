@@ -233,7 +233,7 @@ function pune(d,z){if(!d?.la||d.la<la||!Array.isArray(d.grupuri))return;la=d.la;
 let cerut=new URLSearchParams(location.search).get('st');if(cerut)history.replaceState(null,'',location.pathname+location.hash);
 const cauta=()=>{const a=cerut&&[...L,...W].find(a=>a.art.some(x=>x.id==cerut));if(a){cerut=null;setTimeout(()=>deschide(a),300)}};
 // Pe site-ul public, titlurile cele mai noi stau pe ramura „date”, scrisă la fiecare sfert de oră
-const proaspat=()=>location.hostname=='bogdnnuta.github.io'?ia('https://raw.githubusercontent.com/bogdnnuta/statul-pe-inteles/date/stiri.json?'+Math.floor(Date.now()/3e5)).catch(()=>null):Promise.resolve();
+const proaspat=()=>location.hostname=='statulpeinteles.github.io'?ia('https://raw.githubusercontent.com/statulpeinteles/statulpeinteles.github.io/date/stiri.json?'+Math.floor(Date.now()/3e5)).catch(()=>null):Promise.resolve();
 Promise.all([ia('stiri.json'),ia('analize_stiri.json').catch(()=>null),gataFoto]).then(([d,z])=>{pune(d,z);cauta();proaspat().then(n=>{if(n?.la>la){pune(n,z);cauta()}})}).catch(()=>{if(!la)$('stt').textContent='Știrile nu s-au putut încărca. Reîncarcă pagina.'});
 (async()=>{const db=await window.claude?.use?.('db');if(!db)return;db.collection('stiri').limit(10).onSnapshot(s=>{const x={};for(const q of s.docs)x[q.id]=q.data();if(x.curent)gataFoto.then(()=>pune(x.curent,x.analize))},()=>{})})();
 (async()=>{ask=await window.claude?.use?.('sample')??null;})();

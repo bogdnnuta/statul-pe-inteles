@@ -15,7 +15,7 @@ function masina(o,text,marcat){
   const pana=n=>{l.forEach((x,k)=>x.classList.toggle('da',k<n));n?l[n-1].after(bara):l[0].before(bara)};
   pana(0);return{n:l.length,pana,bara,lit:k=>l[k].textContent};
 }
-const T=$('ac-t'),t=masina(T,'Statul pe Înțeles','Înțeles');let scris=0;
+const T=$('ac-t'),t=masina(T,'Statul, pe înțeles','pe înțeles');let scris=0;
 async function titlu(){
   if(scris)return;scris=1;
   if(lin.matches){t.pana(t.n);T.classList.add('gata');$('acasa').classList.add('pornit');return}
