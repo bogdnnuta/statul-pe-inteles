@@ -58,10 +58,10 @@ async function porneste(){const q=new URLSearchParams(location.search),venit=q.h
 const GG='<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6C44.4 38 47 32 47 24.6z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.8 24c0-1.6.3-3.1.7-4.6l-8-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>';
 function cere(t,dupa){if(!on)return;const o=$('cod');
   o.innerHTML=`<div class="cd1"><div class="inch0"><button class="inch" data-x>Închide</button></div><h2 id="codt">Intră în cont</h2><p>${esc(t||'Contul ține minte ce urmărești, pe orice dispozitiv.')}</p>
-<ul><li>Știrile din subiectele alese de tine</li><li>Articole salvate, cu notițe</li><li>Voturile parlamentarilor din județul tău</li></ul>
+<ul><li>Știrile din subiectele alese de tine</li><li>Articole salvate, cu notițe</li><li>Voturile parlamentarilor din județul tău</li><li>Toate cifrele și listele complete</li></ul>
 <label class="cd-a"><input type="checkbox" id="coda"><span>Am cel puțin 16 ani și sunt de acord ca lista mea să fie păstrată în cont. Lista poate sugera ce te interesează politic.</span></label>
 <button class="cd-g" id="codg" aria-describedby="code">${GG}<span>Continuă cu Google</span></button>${G.email?'<p class="cd-s"><span>sau</span></p><form id="codm" novalidate></form>':''}<p class="rau1" id="code" role="alert"></p>
-<p class="note">Tot restul site-ului merge și fără cont. <a href="#confidentialitate" data-x>Ce păstrăm și cum ștergi</a></p></div>`;
+<p class="note">Aproape tot site-ul merge și fără cont. <a href="#confidentialitate" data-x>Ce păstrăm și cum ștergi</a></p></div>`;
   const acord=()=>{if($('coda').checked)return true;$('code').textContent='Bifează întâi acordul de mai sus.';$('coda').focus()};
   if(G.email)email(acord,dupa);
   $('codg').onclick=async()=>{const e=$('code'),b=$('codg');if(!acord())return;
@@ -116,7 +116,7 @@ function pagina(){const o=$('coo');if(!o||STAT.pagina!='cont')return;
   if(!on){o.innerHTML='<h1>Contul meu</h1><p class="big">Conturile nu sunt pornite aici. Tot restul site-ului merge fără cont.</p>';return}
   if(!u){o.innerHTML=`<h1>Contul meu</h1><p class="big">Contul e gratuit și ține minte ce urmărești, pe orice dispozitiv.</p><p class="rau1" id="cos" role="status">${esc(stare)}</p>
 <div class="co-t"><div><h2>Știrile mele</h2><p>Doar subiectele alese de tine.</p></div><div><h2>Articole salvate</h2><p>Legi și pastile, cu notițele tale.</p></div><div><h2>Parlamentarii mei</h2><p>Cum au votat de la ultima vizită.</p></div></div>
-<div class="ctl"><button class="da2" data-cere="">Intră în cont</button></div><p class="note">Fără cont ai în continuare toate știrile, legile, voturile, cererile și calculatoarele.</p>`;return}
+<div class="ctl"><button class="da2" data-cere="">Intră în cont</button></div><p class="note">Fără cont ai în continuare toate știrile, legile, cererile și calculatoarele. Contul deschide în plus câteva cifre și liste mai lungi.</p>`;return}
   if(!P)datele();
   // Nu refacem pagina cât timp omul scrie o notiță
   if(document.activeElement?.matches?.('#coo textarea'))return;
@@ -126,7 +126,7 @@ function pagina(){const o=$('coo');if(!o||STAT.pagina!='cont')return;
 ${window.CONT_CFG?.anunturi?'<section id="coan"></section>':''}<section><h2>Parlamentarii mei</h2><p class="note">${om?`Urmărești ${de(om,'parlamentari','un parlamentar')}. <a href="#urmarite">Vezi lista și scoate din ea</a>`:'Alege județul și îi urmărești pe toți dintr-o apăsare.'}</p>
 <div class="co-j"><label for="coj">Județul<select id="coj"><option value="">Alege județul</option>${[...new Set(P?.parlamentari.map(p=>p.judet)??[])].sort((a,b)=>a.localeCompare(b,'ro')).map(j=>`<option>${esc(j)}</option>`).join('')}</select></label><button data-judet="coj">Urmărește-i pe toți</button></div>${voturile()}</section>
 <section><h2>Articole salvate</h2>${ar.length?ar.map(([c,d])=>{const id=rupe(c)[1],x=window.LEGI?.index.find(x=>x.h==id);return`<article class="ca"><header><div><h3><a href="#${esc(id)}">${esc(x?.t??id)}</a></h3><p class="note">${esc(x?.s||x?.g||'')}</p></div><button class="ur" data-un="1" data-sc="${esc(id)}">Șterge</button></header>${x?.e?`<p>${esc(x.e)}</p>`:''}<label for="n-${esc(id)}">Notița ta<textarea id="n-${esc(id)}" data-nt="${esc(id)}" rows="2" maxlength="2000" placeholder="Doar tu o vezi în site">${esc(d.n)}</textarea></label></article>`}).join(''):'<p class="note">Apasă „Salvează” la un articol de lege sau la pastila zilei și îl găsești aici.</p>'}</section>
-<section><h2>Datele tale</h2><div class="ctl"><button id="cox">Ieși din cont</button><button id="cod1">Descarcă datele</button><button id="cosc" class="per">Șterge contul</button></div><p class="note">La ieșire, lista se șterge de pe dispozitiv și rămâne în cont. <a href="#confidentialitate">Ce păstrăm</a></p></section>`;
+${window.TABLOU?.eu?'<section><h2>Statisticile site-ului</h2><p>Le vezi doar tu.</p><div class="ctl"><a class="da2" href="#tablou">Deschide tabloul</a></div></section>':''}<section><h2>Datele tale</h2><div class="ctl"><button id="cox">Ieși din cont</button><button id="cod1">Descarcă datele</button><button id="cosc" class="per">Șterge contul</button></div><p class="note">La ieșire, lista se șterge de pe dispozitiv și rămâne în cont. <a href="#confidentialitate">Ce păstrăm</a></p></section>`;
   if($('coj'))$('coj').value=sel;if(st.length)$('cost').replaceChildren(...st.slice(0,4).map(a=>STIRE.rand(a)));
   window.ANUNT?.arata();
   if(noi?.size)URM.vazut('om')}

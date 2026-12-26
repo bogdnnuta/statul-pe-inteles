@@ -39,23 +39,24 @@ STAT.arata=arata;
 $('stat').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)arata(b.dataset.i,1)});
 
 // ---------- Unde mă duc ----------
+// [situația, instituția explicată, pașii, ce să știi]
 const U=[
-['Nu mi se răspunde la o cerere','primar','Mergi din nou la instituție și cere număr de înregistrare. În mod normal, răspunsul vine în 30 de zile.','Dacă tot nu răspund: Avocatul Poporului sau judecătorul.'],
-['Am primit o amendă nedreaptă','instante','Faci plângere la judecătorie, în 15 zile de când ai primit procesul-verbal.','Nu lăsa să treacă cele 15 zile: după aceea e foarte greu.'],
-['Mi s-a cerut mită','dna','Anunți DNA sau cea mai apropiată secție de poliție ori parchet.','Notează când, unde, cine și ce ți-a cerut.'],
-['Mi s-a furat ceva','politie','Suni la 112 dacă se întâmplă acum. Altfel, depui plângere la poliție.','Poliția caută, procurorul acuză, judecătorul decide.'],
-['Sunt lovit sau amenințat acasă','politie','Suni la 112. Poliția poate da pe loc un ordin de protecție provizoriu, care îl ține pe agresor departe.','Apoi judecătorul poate da un ordin pe o perioadă mai lungă.'],
-['Magazinul refuză să rezolve un produs stricat',0,'Ceri în scris magazinului, apoi faci reclamație la ANPC, Protecția Consumatorilor.','Păstrează bonul și mesajele.'],
-['Șeful nu îmi plătește salariul',0,'Faci sesizare la Inspecția Muncii (ITM) din județul tău.','Pentru banii pierduți poți merge și la tribunal.'],
-['Proprietarul nu-mi dă garanția înapoi','instante','Ceri banii în scris. Dacă refuză, mergi la judecătorie.','Poliția nu rezolvă, de obicei, astfel de certuri despre bani.'],
-['E o groapă mare în stradă','primar','Anunți primăria. Pentru drumuri județene, consiliul județean.','Fă o poză și cere număr de înregistrare.'],
-['Un politician are avere inexplicabilă','ani','Trimiți o sesizare la ANI, care verifică averile celor cu funcții.','Declarațiile de avere pot fi căutate pe site-ul ANI.'],
-['O lege mi se pare nedreaptă','parlament','Scrii deputatului sau senatorului din județul tău.','La CCR nu poți merge direct. Avocatul Poporului sau judecătorul din procesul tău pot trimite legea acolo.'],
-['Am pierdut un proces și cred că e greșit','instante','Faci apel, adică ceri unei instanțe mai mari să verifice.','Termenul e scurt și e scris în hotărâre. Vorbește repede cu un avocat.']];
+["Nu mi se răspunde la o cerere","primar",["Mergi din nou la instituție și cere număr de înregistrare.","Așteaptă răspunsul. În mod normal, vine în 30 de zile.","Dacă tot nu răspund, scrie Avocatului Poporului sau mergi la judecător."],""],
+["Am primit o amendă nedreaptă","instante",["Vezi în ce zi ai primit procesul-verbal. De atunci ai 15 zile.","Fă plângere la judecătorie, în cele 15 zile."],"Nu lăsa să treacă termenul: după aceea e foarte greu."],
+["Mi s-a cerut mită","dna",["Notează când, unde, cine și ce ți-a cerut.","Anunță DNA sau cea mai apropiată secție de poliție ori parchet."],""],
+["Mi s-a furat ceva","politie",["Se întâmplă acum? Sună la 112.","S-a întâmplat deja? Depune plângere la poliție."],"Poliția caută, procurorul acuză, judecătorul decide."],
+["Sunt lovit sau amenințat acasă","politie",["Sună la 112.","Poliția poate da pe loc un ordin de protecție provizoriu, care îl ține pe agresor departe.","Apoi judecătorul poate da un ordin pe o perioadă mai lungă."],""],
+["Magazinul refuză să rezolve un produs stricat",0,["Păstrează bonul și mesajele.","Cere în scris magazinului să rezolve.","Dacă refuză, fă reclamație la ANPC, Protecția Consumatorilor."],""],
+["Șeful nu îmi plătește salariul",0,["Fă o sesizare la Inspecția Muncii (ITM) din județul tău.","Pentru banii pierduți poți merge și la tribunal."],""],
+["Proprietarul nu-mi dă garanția înapoi","instante",["Cere banii în scris.","Dacă refuză, mergi la judecătorie."],"Poliția nu rezolvă, de obicei, astfel de certuri despre bani."],
+["E o groapă mare în stradă","primar",["Fă o poză.","Anunță primăria. Pentru drumuri județene, consiliul județean.","Cere număr de înregistrare."],""],
+["Un politician are avere inexplicabilă","ani",["Caută-i declarația de avere pe site-ul ANI.","Trimite o sesizare la ANI, care verifică averile celor cu funcții."],""],
+["O lege mi se pare nedreaptă","parlament",["Scrie deputatului sau senatorului din județul tău.","Scrie și Avocatului Poporului: el poate trimite legea la CCR."],"La CCR nu poți merge direct. O poate sesiza și judecătorul din procesul tău."],
+["Am pierdut un proces și cred că e greșit","instante",["Caută termenul în hotărâre. E scurt.","Vorbește repede cu un avocat.","Fă apel, adică cere unei instanțe mai mari să verifice."],""]];
 const FA={"Nu mi se răspunde la o cerere": "<a href=\"#termene\" data-termen=\"petitie\">Vezi cât mai au la dispoziție</a>", "Am primit o amendă nedreaptă": "<button data-cerere=\"amenda\">Fă contestația</button><a href=\"#termene\" data-termen=\"amenda\">Cât timp mai am?</a>", "Magazinul refuză să rezolve un produs stricat": "<button data-cerere=\"anpc\">Fă reclamația</button>", "Șeful nu îmi plătește salariul": "<button data-cerere=\"salariu\">Fă sesizarea</button>", "E o groapă mare în stradă": "<button data-cerere=\"primarie\">Fă sesizarea</button>", "O lege mi se pare nedreaptă": "<a href=\"#mei\">Vezi parlamentarii tăi</a>", "Am pierdut un proces și cred că e greșit": "<a href=\"#termene\" data-termen=\"apel\">Cât timp mai am?</a>"};
 $('pb').innerHTML=U.map((u,i)=>`<button data-u="${i}">${u[0]}</button>`).join('');
 function merg(i){const u=U[i];document.querySelectorAll('#pb button').forEach((b,j)=>b.setAttribute('aria-pressed',i==j));
-$('pr').innerHTML=`<h3>${u[0]}</h3><p class="fr">${u[2]}</p><p>${u[3]}</p><div class="ctl">${FA[u[0]]||''}${u[1]?`<button data-i="${u[1]}">Ce este: ${I[u[1]].n}</button>`:''}</div>`;cuvinte($('pr'))}
+$('pr').innerHTML=`<h3>${u[0]}</h3><ol class="pas">${u[2].map(x=>`<li><p>${x}</p></li>`).join('')}</ol>${u[3]?`<p class="pas-n">${u[3]}</p>`:''}<div class="ctl">${FA[u[0]]||''}${u[1]?`<button data-i="${u[1]}">Ce este: ${I[u[1]].n}</button>`:''}</div>`;cuvinte($('pr'))}
 $('pb').onclick=e=>{if(e.target.dataset.u){merg(+e.target.dataset.u);if($('pr').getBoundingClientRect().top>innerHeight*.7)$('pr').scrollIntoView({block:'center'})}};
 
 // ---------- Se confundă des ----------

@@ -3,11 +3,11 @@
 window.NAV=[
 {id:'stiri',t:'Știri'},
 {id:'parl',t:'Politica',alt:'parlament monitor legi',c:[
- ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['grupe','Patru câte patru','joc zilnic cuvinte grupe puzzle'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
+ ['Guvernul','Ce se decide acum și ce poate urma.',[['acum','Poate cădea Guvernul?','politica azi feed buget moțiune simulator criză'],['saptamana','Săptămâna în 2 minute','rezumat pe scurt'],['grupe','Patru câte patru','joc zilnic cuvinte grupe puzzle'],['ordonante','Ordonanțe de urgență','oug ordonanța guvernul dă legi fără parlament contor ordonanțe'],['quiz','Quizul săptămânii','test întrebări joc cât știi']]],
  ['Cine ce face','Președinte, Guvern, Parlament, CCR, ÎCCJ, DNA.',[['stat','Cine ce face','instituțiile schema harta statului cum devine o idee lege plângere penală cade guvernul suspendare președinte']]],
  ['Voturi și legi','Ce s-a votat și ce te privește pe tine.',[['voturi','Voturi recente','monitor legi ce s-a votat voturi la limită strânse cine a lipsit'],['urmeaza','Ce urmează în Parlament','calendar ordinea de zi săptămâna viitoare ședință plen comisii termen adoptare tacită'],['drum','Unde e legea acum?','urmărește legea stadiu promulgare drumul unei legi'],['pentrumine','Legi care te privesc','ce se schimbă pentru mine chiriaș părinte pensionar șofer'],['variante','Ce s-a schimbat','ce s-a schimbat într-o lege înainte și după'],['faravot','Trecute fără vot','legi trecute fără vot adoptate tacit'],['urmarite','Ce urmărești','urmărește legi parlamentari subiecte']]],
- ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
- ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
+ ['Parlamentarii','Cei din județul tău și toți cei 464, pe hartă.',[['mei','Din județul tău','parlamentarii mei parlamentarii tăi scrie'],['fisa','Fișa parlamentarului','prezență deputat senator cât vine la vot'],['apropiati','Cine votează cu cine','hartă voturi la fel apropiați alianțe'],['parlament','Harta locurilor','hemiciclu coaliție']]],
+ ['Partidele','Ce au promis și cum au votat.',[['promisiuni','A promis, a votat','promisiuni electorale program'],['unite','Cât de unite sunt','coeziune partid unit împărțit'],['altfel','Voturi diferite de partid','altfel decât partidul'],['absenti','Dacă veneau toți','absenți prezență simulare'],['nevazute','Votează tu','votează pe nevăzute']]]]},
 {id:'statul',t:'Legea',alt:'cum funcționează statul constituție drept',big:'Constituția, codurile și cuvintele grele, traduse în română normală.',c:[
  ['Constituția și codurile','Alegi un subiect și vezi ce spune legea.',[['biblioteca','Constituția și codurile','legea pe întrebări biblioteca de legi codul muncii civil penal rutier']]],
  ['Cuvinte grele','Ce înseamnă apel, prescripție, moțiune.',[['concepte','Cuvinte grele','concepte juridice dicționar termeni juridici drept apel arvună cuvintele din politică']]],
@@ -33,12 +33,15 @@ window.NAV=[
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
 window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'economie',drumuri:'harta-lege',plangere:'harta-plangere'};
-const CAP={ajutor:'judecator-1'};
+const CAP={ajutor:1};
+// Fotografia stinsă din capul fiecărei secțiuni (autorii: foto/foto.json). La Legea e pagina originală a Constituției.
+const FO={parl:'foto/parlament-sala.jpg',statul:'pagini/constitutie-1.webp',ajutor:'foto/bucuresti-mare.jpg',publici:'foto/bani-mare.jpg',origini:'foto/parlament-fata.jpg'};
 for(const s of NAV)if(s.c){
- if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p><div class="cap-f"><img src="foto/${CAP[s.id]}.jpg" alt="" loading="lazy" decoding="async"></div></div></div></section>`);
+ if(CAP[s.id])document.getElementById(s.id).insertAdjacentHTML('afterbegin',`<section class="band cap"><div class="in"><div class="cap-c"><h1>${s.t}</h1><p class="big">${s.big}</p></div></div></section>`);
  // Pe fiecare pagină: filele secțiunii și, unde e cazul, paginile din aceeași filă
  for(const [n,,p] of s.c)for(const [id] of p)document.getElementById(id).insertAdjacentHTML('afterbegin',
   `<nav class="file" aria-label="${s.t}"><div class="in">${s.c.map(([t,d,q])=>`<a href="#${q[0][0]}" title="${d}"${t==n?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`+
-  (p.length>1?`<nav class="sfile" aria-label="${n}"><div class="in">${p.map(([x,t])=>`<a href="#${x}"${x==id?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`:''))}
+  (p.length>1?`<nav class="sfile" aria-label="${n}"><div class="in">${p.map(([x,t])=>`<a href="#${x}"${x==id?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`:'')+'');
+ if(FO[s.id])for(const [,,p] of s.c)for(const [id] of p)document.getElementById(id).insertAdjacentHTML('afterbegin',`<div class="pg-fo pg-${s.id}" aria-hidden="true"><img src="${FO[s.id]}" alt="" loading="lazy" decoding="async"></div>`)}
 // Pe telefon, fila deschisă se vede mereu
 addEventListener('pagina',e=>requestAnimationFrame(()=>document.querySelectorAll(`#${e.detail} :is(.file,.sfile) [aria-current]`).forEach(a=>{const o=a.parentElement;o.scrollLeft=a.offsetLeft-o.offsetLeft-24})));
