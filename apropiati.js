@@ -8,7 +8,7 @@ let D=null,cam='cd',G={},ales=null,pereche=null,mod='toti';
 /* Fiecare om devine un rând: 1 pentru, -1 împotrivă, 0 abținere, null dacă nu a votat */
 function pregateste(c){if(G[c])return G[c];const V=Object.entries(D.nominal).filter(([,v])=>Object.keys(v)[0]?.startsWith(c)),O=D.parlamentari.filter(p=>p.id.startsWith(c)).map(p=>({...p,v:V.map(([,v])=>({P:1,C:-1,A:0})[v[p.id]]??null)}));
   for(const o of O)o.n=o.v.filter(x=>x!=null).length;
-  const L={};for(const p of Object.keys(CUL)){const m=O.filter(o=>o.partid==p);if(m.length>2)L[p]=V.map((_,k)=>{const n=[0,0,0];for(const o of m)if(o.v[k]!=null)n[o.v[k]+1]++;const t=n[0]+n[1]+n[2],i=n.indexOf(Math.max(...n));return t>2&&n[i]/t>=.6?i-1:null})}
+  const L={};for(const p of Object.keys(CUL)){const m=O.filter(o=>o.partid==p);if(m.length>2)L[p]=V.map((_,k)=>{const n=[0,0,0];for(const o of m)if(o.v[k]!=null)n[o.v[k]+1]++;const t=n[0]+n[1]+n[2],i=n.indexOf(Math.max(...n));return t>=5&&n[i]/t>=.6?i-1:null})}
   for(const o of O){const l=L[o.partid]??[];o.alt=o.v.map((x,k)=>x!=null&&l[k]!=null&&o.partid!='Neafiliați'&&x!=l[k]?k:-1).filter(k=>k>=0);o.ca=o.v.filter((x,k)=>x!=null&&l[k]!=null).length}
   const g={V:V.map(v=>v[0]),O,L,A:O.filter(o=>o.n>=MIN)};g.pus={};return G[c]=g}
 const la=(a,b)=>{let e=0,n=0;for(let k=0;k<a.length;k++)if(a[k]!=null&&b[k]!=null){n++;e+=a[k]==b[k]}return[n?e/n:0,n]};
@@ -20,6 +20,7 @@ function aseaza(g,W,H,R){const ck=W+'x'+H;if(g.pus[ck])return g.pus[ck];const m=
     for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++){const dx=Q[j][0]-Q[i][0],dy=Q[j][1]-Q[i][1];if(Math.abs(dx)>d0||Math.abs(dy)>d0)continue;const d=Math.hypot(dx,dy)||.01;if(d<d0){const k=(d0-d)/d/2;Q[i][0]-=dx*k;Q[i][1]-=dy*k;Q[j][0]+=dx*k;Q[j][1]+=dy*k}}
     for(const q of Q){q[0]=Math.max(R+2,Math.min(W-R-2,q[0]));q[1]=Math.max(R+2,Math.min(H-R-2,q[1]))}}
   return g.pus[ck]=Q}
+const sus=()=>{if(!D)return;const g=pregateste(cam),n=g.O.filter(o=>o.alt.length).length;RASP('apropiati',n,`din ${g.O.length}`,`${n==1?'Un':'Atâția'} ${cam=='se'?n==1?'senator a':'senatori au':n==1?'deputat a':'deputați au'} votat cel puțin o dată altfel decât partidul. Ceilalți au votat mereu ca el.`)};
 function harta(){const s=$('ap-h'),w=s.parentElement.clientWidth;if(!w)return;const mic=w<560,W=mic?420:1000,H=mic?520:560,R=mic?7:8.5,g=pregateste(cam),Q=aseaza(g,W,H,R);s.setAttribute('viewBox',`-14 -14 ${W+28} ${H+28}`);s.replaceChildren();
   const ln=svg('g',{class:'ap-ln'});const puse=[];s.append(ln);g.A.forEach((o,i)=>{o.x=Q[i][0];o.y=Q[i][1];const c=svg('circle',{cx:o.x.toFixed(1),cy:o.y.toFixed(1),r:R,fill:CUL[o.partid],'data-i':i,'data-tt':`${o.nume}|${o.partid}, ${o.judet}`});o.c=c;s.append(c)});
   for(const p of Object.keys(CUL)){const m=g.A.filter(o=>o.partid==p);if(m.length<8||p=='Neafiliați')continue;const med=k=>m.map(o=>o[k]).sort((a,b)=>a-b)[m.length>>1],x=med('x');let y=med('y');for(const[a,b]of puse)if(Math.abs(a-x)<100&&Math.abs(b-y)<24)y=b+26;puse.push([x,y]);const t=svg('text',{x:x.toFixed(0),y:y.toFixed(0),class:'ap-et'});t.textContent=SC[p]??p;s.append(t)}
@@ -31,8 +32,8 @@ function rude(a){const g=pregateste(cam),R=g.A.filter(o=>o!=a).map(o=>[o,...la(a
 const nume=o=>{const b=el('button','ap-o'),i=el('i');i.style.background=CUL[o.partid];b.append(i,el('b','',o.nume),el('span','',SC[o.partid]??o.partid));b.onclick=()=>alege(o,1);return b};
 const votul=id=>{const v=window.VOT?.D?.voturi.find(x=>x.id==id),b=el('button','ap-v',v?window.VOT.ex(v)?.[0]||v.titlu:'Vot din decembrie');if(v)b.onclick=()=>window.VOT.deschide(v);return b};
 function alege(o,derula){ales=o;$('ap-q').value=o?.nume??'';const c=$('ap-c');marcheaza();
-  if(!o){c.replaceChildren(el('p','ap-gol','Apasă pe un punct sau caută un nume.'));return}
-  const g=pregateste(cam),k=el('div','ap-t'),i=el('i');i.style.background=CUL[o.partid];k.append(i,el('h2','',o.nume),el('p','',`${o.partid}, ${o.camera=='Senat'?'senator':'deputat'} de ${o.judet}`));const L=[k];
+  if(!o){c.replaceChildren(el('p','ap-gol','Apasă pe un punct sau caută un nume.'));sus();return}
+  const g=pregateste(cam),L=[];RASP('apropiati','',o.nume,`${o.camera=='Senat'?'Senator':'Deputat'} de ${o.judet}, ${o.partid}. ${o.n<MIN?'A votat prea rar ca să putem compara.':'Punctele legate de el sunt cei care votează cel mai des la fel.'}`);
   if(o.n<MIN){L.push(el('p','ap-m',`A votat doar de ${o.n} ori din ${g.V.length}. Sunt prea puține voturi ca să putem compara.`));c.replaceChildren(...L);return}
   const r=rude(o),m=el('p','ap-m');
   if(o.partid=='Neafiliați')m.append('Nu are partid. ',el('strong','',r.tot.length?'Voturile spun cu cine seamănă.':'Nimeni nu votează exact la fel.'));else m.append('Votează ca partidul în ',el('strong','',pc(1-o.alt.length/(o.ca||1))),` din cazuri${o.alt.length?'.':', adică mereu.'}`);
@@ -50,8 +51,8 @@ function perechi(){const g=pregateste(cam),P=Object.keys(g.L).filter(p=>p!='Neaf
   P.forEach((a,i)=>{t.append(el('span','ap-cr',SC[a]??a));P.forEach((b,j)=>{if(i==j){t.append(el('span','ap-ce'));return}const[e,n]=cmp(a,b),x=e.length+n.length?e.length/(e.length+n.length):0,c=el('button','',e.length+n.length?Math.round(x*100):'–');c.style.setProperty('--x',Math.round(x*100)+'%');c.setAttribute('aria-label',`${a} și ${b}: ${pc(x)}`);c.setAttribute('aria-pressed',pereche.includes(a)&&pereche.includes(b));c.onclick=()=>{pereche=[a,b];perechi()};t.append(c)})});
   const[a,b]=pereche,[e,n]=cmp(a,b),o=$('ap-pd'),h=el('p','ap-m');h.append(`${a} și ${b} au votat la fel `,el('strong','',`în ${e.length} din ${de(e.length+n.length,'cazuri')}`),'.');const L=[h];if(n.length){L.push(el('h3','','Unde s-au despărțit'));const z=el('div','ap-vl');n.slice(0,5).forEach(k=>z.append(votul(g.V[k])));L.push(z)}o.replaceChildren(...L)}
 function tot(){if(!D)return;const g=pregateste(cam);for(const b of $('ap-f').children)b.setAttribute('aria-pressed',b.dataset.c==cam);for(const b of $('ap-g').children)b.setAttribute('aria-pressed',b.dataset.m==mod);
-  $('ap-n').replaceChildren(...g.O.map(o=>{const x=el('option');x.value=o.nume;return x}).sort((a,b)=>a.value.localeCompare(b.value,'ro')));const f=g.O.length-g.A.length,al=g.O.filter(o=>o.alt.length).length;
-  $('ap-i').textContent=`${de(g.A.length,'parlamentari')}, ${de(g.V.length,'voturi')} din decembrie 2026. ${al} au votat cel puțin o dată altfel decât partidul.${f?` ${f} au votat prea rar și lipsesc de pe hartă.`:''}`;harta();perechi()}
+  $('ap-n').replaceChildren(...g.O.map(o=>{const x=el('option');x.value=o.nume;return x}).sort((a,b)=>a.value.localeCompare(b.value,'ro')));const f=g.O.length-g.A.length;
+  $('ap-i').textContent=`${de(g.A.length,'parlamentari')}, ${de(g.V.length,'voturi')} din decembrie 2026.${f?` ${f} au votat prea rar și lipsesc de pe hartă.`:''}`;harta();perechi();if(!ales)sus()}
 $('ap-f').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.c==cam)return;cam=b.dataset.c;ales=null;tot();alege(null)};
 $('ap-g').onclick=e=>{const b=e.target.closest('button');if(!b)return;mod=b.dataset.m;alege(null);for(const x of $('ap-g').children)x.setAttribute('aria-pressed',x==b)};
 // Pe telefon punctele sunt mici: alegem cel mai apropiat de deget

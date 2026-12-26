@@ -32,8 +32,11 @@ window.NAV=[
  ['În 3D','464 de figurine care se așază după partid sau vot.',[['hemi3d','Parlamentul în 3D']]]]}
 ];
 // Politica, Legea și Istorie și cifre se deschid direct pe prima filă, fără o pagină intermediară
+// Răspunsul mare al unei pagini: [numărul în culoare, restul], apoi o propoziție
+window.RASP=(id,a,b,c)=>{const o=document.querySelector(`#${id} .nu-r`);if(!o)return;const i=document.createElement('i');i.textContent=a??'';o.firstElementChild.replaceChildren(...(a==null||a===''?[b]:[i,b?' '+b:'']));o.lastElementChild.textContent=c??''};
 window.DIRECT={parl:'acum',statul:'biblioteca',statistici:'cifre',origini:'epoci',publici:'economie',drumuri:'harta-lege',plangere:'harta-plangere'};
 const CAP={ajutor:1};
+// Paginile cu clasa „nou” nu au fotografie și nici al treilea rând de meniu: vecinele lor vin la final, din ux.js.
 // Fotografia stinsă din capul fiecărei secțiuni (autorii: foto/foto.json). La Legea e pagina originală a Constituției.
 const FO={parl:'foto/parlament-sala.jpg',statul:'pagini/constitutie-1.webp',ajutor:'foto/bucuresti-mare.jpg',publici:'foto/bani-mare.jpg',origini:'foto/parlament-fata.jpg'};
 for(const s of NAV)if(s.c){
@@ -41,7 +44,7 @@ for(const s of NAV)if(s.c){
  // Pe fiecare pagină: filele secțiunii și, unde e cazul, paginile din aceeași filă
  for(const [n,,p] of s.c)for(const [id] of p)document.getElementById(id).insertAdjacentHTML('afterbegin',
   `<nav class="file" aria-label="${s.t}"><div class="in">${s.c.map(([t,d,q])=>`<a href="#${q[0][0]}" title="${d}"${t==n?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`+
-  (p.length>1?`<nav class="sfile" aria-label="${n}"><div class="in">${p.map(([x,t])=>`<a href="#${x}"${x==id?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`:'')+'');
- if(FO[s.id])for(const [,,p] of s.c)for(const [id] of p)document.getElementById(id).insertAdjacentHTML('afterbegin',`<div class="pg-fo pg-${s.id}" aria-hidden="true"><img src="${FO[s.id]}" alt="" loading="lazy" decoding="async"></div>`)}
+  (p.length>1&&!document.getElementById(id).matches('.nou')?`<nav class="sfile" aria-label="${n}"><div class="in">${p.map(([x,t])=>`<a href="#${x}"${x==id?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`:'')+'');
+ if(FO[s.id])for(const [,,p] of s.c)for(const [id] of p)if(!document.getElementById(id).matches('.nou'))document.getElementById(id).insertAdjacentHTML('afterbegin',`<div class="pg-fo pg-${s.id}" aria-hidden="true"><img src="${FO[s.id]}" alt="" loading="lazy" decoding="async"></div>`)}
 // Pe telefon, fila deschisă se vede mereu
 addEventListener('pagina',e=>requestAnimationFrame(()=>document.querySelectorAll(`#${e.detail} :is(.file,.sfile) [aria-current]`).forEach(a=>{const o=a.parentElement;o.scrollLeft=a.offsetLeft-o.offsetLeft-24})));

@@ -113,13 +113,13 @@ function legaturi(){
   const da=L.filter(l=>l[0]==nod),la=L.filter(l=>l[1]==nod),vec=new Set([...da.map(l=>l[1]),...la.map(l=>l[0])]);
   for(const k in N){B[k].setAttribute('aria-pressed',k==nod);B[k].classList.toggle('vec',vec.has(k))}
   const r=(A,i)=>`<ul>${A.map(l=>`<li data-l="${l[0]}>${l[1]}"><b>${N[l[i]][0]}</b><p>${l[2]} ${art(l[3])}</p></li>`).join('')}</ul>`,eu=nod=='tu';
-  D.innerHTML=`<h2>${N[nod][0]}</h2><h3>${eu?'Ce poți face tu':'Ce poate face'}</h3>${r(da,1)}<h3>${eu?'Cine hotărăște pentru tine':'Cine are putere aici'}</h3>${r(la,0)}<button class="hz-c">Ce face și ce nu face</button>`;
+  RASP('stat','',N[nod][0],({tu:'Puterea pornește de aici: tu alegi, iar restul lucrează în numele tău.'})[nod]??N[nod][1].replace(/^./,x=>x.toUpperCase())+'.');D.innerHTML=`<h3>${eu?'Ce poți face tu':'Ce poate face'}</h3>${r(da,1)}<h3>${eu?'Cine hotărăște pentru tine':'Cine are putere aici'}</h3>${r(la,0)}<button class="hz-c">Ce face și ce nu face</button>`;
   D.querySelector('.hz-c').onclick=()=>$('card').scrollIntoView({behavior:lin.matches?'auto':'smooth',block:'start'});
   ult=[[...da,...la].map(l=>l[0]+'>'+l[1])];deseneaza(...ult);
 }
 function alege(k){nod=k;pov='';tot();STAT.arata(k)}
 function poveste(){
-  const S=P[pov],[t,x,a,n,e]=S.p[pas],R=(S.r||[]).find(r=>r[0]==an),c=S.p.length,so=R?.[2].find(y=>pas<y[2]);
+  const S=P[pov],[t,x,a,n,e]=S.p[pas];RASP('stat','',S.n,`Pasul ${pas+1} din ${S.p.length}. Mergi înainte și vezi cine intră în joc.`);const R=(S.r||[]).find(r=>r[0]==an),c=S.p.length,so=R?.[2].find(y=>pas<y[2]);
   for(const k in N){B[k].setAttribute('aria-pressed',n.includes(k));B[k].classList.toggle('vec',e.some(y=>y.split('>').includes(k)))}
   D.innerHTML=(S.r?`<div class="hz-r" role="group" aria-label="Regula sau un caz real"><button data-a="" aria-pressed="${!an}">Regula</button>${S.r.map(r=>`<button data-a="${r[0]}" aria-pressed="${r[0]==an}">În ${r[0]}</button>`).join('')}</div>`:'')+
   `<p class="hz-n">Pasul ${pas+1} din ${c}</p><div class="hz-b"><i style="width:${(pas+1)/c*100}%"></i></div><h2>${t}</h2><p class="hz-x">${R?R[1][pas]:x}</p><p class="hz-s">${art(a)}${so?`<a href="${so[1]}" target="_blank" rel="noopener noreferrer">Sursa: ${so[0]}</a>`:''}</p>

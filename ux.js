@@ -1,11 +1,11 @@
 // Comportamentul comun: liste pe două coloane, „Surse și limite”, pagini legate între ele, situațiile din căutare.
 {
 /* ---------- Pagini legate între ele ---------- */
-const NUME={};for(const s of NAV){NUME[s.id]=s.t;for(const[,,p]of s.c??[])for(const[id,t]of p)NUME[id]=t}
+const NUME={},VEC={};for(const s of NAV){NUME[s.id]=s.t;for(const[,,p]of s.c??[])for(const[id,t]of p){NUME[id]=t;VEC[id]=p.map(x=>x[0]).filter(x=>x!=id)}}
 const LEG={cereri:['termene','drepturi','institutii'],termene:['cereri','drepturi'],hartie:['termene','cereri','concepte'],drepturi:['cereri','termene','institutii'],ajutoare:['acte','institutii','salariu'],salariu:['banii','ajutoare','drepturi'],banii:['buget','salariu','bpartide'],acte:['institutii','ajutoare'],institutii:['cereri','acte','mei'],
 buget:['banii','oras','contracte'],oras:['contracte','buget','institutii'],contracte:['oras','comert','buget'],comert:['contracte','buget'],bpartide:['alegeri','buget','promisiuni'],alegeri:['exitpoll','bpartide','epoci'],urmeaza:['drum','voturi','faravot'],
 grupe:['quiz','concepte','dictionar'],drum:['urmeaza','voturi','urmarite'],apropiati:['altfel','mei','parlament'],quiz:['grupe','saptamana','biblioteca','concepte'],saptamana:['quiz','pentrumine','mei','urmarite'],urmarite:['saptamana','voturi','mei'],voturi:['urmeaza','drum','apropiati'],pentrumine:['mei','voturi','drepturi'],variante:['voturi','faravot'],faravot:['voturi','biblioteca'],mei:['voturi','urmarite','parlament'],parlament:['hemi3d','mei','voturi'],altfel:['apropiati','promisiuni','putere','parlament'],absenti:['altfel','parlament'],promisiuni:['voturi','altfel','nevazute'],nevazute:['promisiuni','mei','voturi'],
-stat:['biblioteca','dictionar','parlament'],biblioteca:['concepte','stat','drepturi'],concepte:['biblioteca','dictionar'],dictionar:['concepte','stat','biblioteca'],cifre:['parlament','hemi3d','putere'],hemi3d:['parlament','cifre'],exitpoll:['alegeri','putere'],putere:['exitpoll','parlament','acum'],epoci:['istoria','pastile','idei'],pastile:['istoria','epoci','biblioteca'],istoria:['pastile','epoci','idei'],idei:['epoci','statul','stat'],acum:['stiri','stat','saptamana'],stiri:['acum','saptamana','concepte']};
+stat:['biblioteca','dictionar','parlament'],biblioteca:['concepte','stat','drepturi'],concepte:['biblioteca','dictionar'],dictionar:['concepte','stat','biblioteca'],cifre:['parlament','hemi3d','putere'],hemi3d:['parlament','cifre'],exitpoll:['alegeri','putere'],putere:['exitpoll','parlament','acum'],epoci:['istoria','pastile','idei'],pastile:['istoria','epoci','biblioteca'],istoria:['pastile','epoci','idei'],idei:['epoci','statul','stat'],acum:['stiri','stat'],ordonante:['acum','biblioteca'],stiri:['acum','saptamana','concepte']};
 
 /* ---------- Notele, strânse la finalul paginii ---------- */
 const AI=new Set(['saptamana','voturi','pentrumine','variante','nevazute','promisiuni','biblioteca','concepte','epoci','istoria','idei','pastile']),REG=new Set(['cereri','termene']);
@@ -19,7 +19,7 @@ for(const p of document.querySelectorAll('[data-v]')){
   const f=[...p.querySelectorAll('.band>.in')].pop();
   // Pe un rând cu două coloane, legăturile vin într-un rând nou
   let o=f;if(getComputedStyle(f).display=='grid'||f.matches('.two,.bi')){const b=document.createElement('section');b.className='band';o=document.createElement('div');o.className='in';b.append(o);f.parentElement.after(b)}
-  const l=document.createElement('nav');l.className='leg2';l.setAttribute('aria-label','Legat de asta');l.innerHTML='<b>Legat de asta</b>'+LEG[p.id].map(x=>`<a href="#${x}">${NUME[x]}</a>`).join('');o.append(l);
+  const l=document.createElement('nav');l.className='leg2';l.setAttribute('aria-label','Legat de asta');l.innerHTML='<b>Legat de asta</b>'+(p.matches('.nou')?[...new Set([...VEC[p.id],...LEG[p.id]])]:LEG[p.id]).map(x=>`<a href="#${x}">${NUME[x]}</a>`).join('');o.append(l);
   if(z.childNodes.length)o.append(d);
   const t=AI.has(p.id)?['epoci','istoria','idei','pastile'].includes(p.id)?'Explicații scrise de AI, neverificate de un istoric sau de un jurist.':'Explicații scrise de AI, neverificate de un jurist.':REG.has(p.id)?'Neverificat încă de un jurist.':'';
   if(t&&z.childNodes.length){const a=document.createElement('p'),b=document.createElement('button');a.className='ai1';b.className='leg1';b.textContent='Surse și limite';b.onclick=()=>{d.open=true;s.focus({preventScroll:true});d.scrollIntoView({block:'center'})};a.append(t+' ',b);p.querySelector('.big').after(a)}
