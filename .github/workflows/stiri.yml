@@ -33,8 +33,11 @@ jobs:
           L="$RUNNER_TEMP/lucru"; mkdir "$L"; cp actualizare/* "$L"
           # ramura „date” are mereu o singură versiune, ca depozitul să nu crească
           git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY" date
-          for f in bias_istoric.json tradus.json teme_zile.json note_text.json; do if git cat-file -e "FETCH_HEAD:$f"; then git show "FETCH_HEAD:$f" > "$L/$f"; fi; done
+          for f in bias_istoric.json tradus.json teme_zile.json note_text.json tensiune.json; do if git cat-file -e "FETCH_HEAD:$f"; then git show "FETCH_HEAD:$f" > "$L/$f"; fi; done
+          [ -f "$L/tensiune.json" ] || cp tensiune.json "$L"
           cd "$L"; python3 preia_stiri.py
+          # „Starea Guvernului”. Dacă nu merge, rămâne cea de până acum
+          python3 tensiune.py || echo '::warning::Starea Guvernului nu s-a putut calcula'
           python3 -c "import json;T=json.load(open('tradus.json')) if __import__('os').path.exists('tradus.json') else {};n=sum(T.get(a['id'],[''])[0]!=a['t'] for g in json.load(open('stiri.json'))['lume'] for a in g);print('de tradus:',n);open('$GITHUB_ENV','a').write(f'DE_TRADUS={n}\n')"
       - name: Ia modelul de traducere din memoria robotului
         if: env.DE_TRADUS != '0'
@@ -79,6 +82,7 @@ jobs:
             ${{ runner.temp }}/lucru/stiri.json
             ${{ runner.temp }}/lucru/bias_istoric.json
             ${{ runner.temp }}/lucru/tradus.json
+            ${{ runner.temp }}/lucru/tensiune.json
             ${{ runner.temp }}/lucru/teme_zile.json
             ${{ runner.temp }}/lucru/note_text.json
   pune:
@@ -96,15 +100,17 @@ jobs:
           path: ${{ runner.temp }}/lucru
       - name: Verifică și alege notificările
         run: |
-          L="$RUNNER_TEMP/lucru"; cp actualizare/anunta.mjs actualizare/verifica.py "$L"
+          L="$RUNNER_TEMP/lucru"; cp actualizare/anunta.mjs actualizare/verifica.py actualizare/tensiune.py "$L"
           git fetch -q --depth 1 origin date
           if git cat-file -e FETCH_HEAD:anunturi.json; then git show FETCH_HEAD:anunturi.json > "$L/anunturi.json"; fi
           cd "$L"; python3 verifica.py stiri.json "$GITHUB_WORKSPACE/stiri.json"
           node anunta.mjs alege
+          git -C "$GITHUB_WORKSPACE" show FETCH_HEAD:tensiune.json > vechi.json 2>/dev/null || cp "$GITHUB_WORKSPACE/tensiune.json" vechi.json
+          python3 tensiune.py verifica tensiune.json vechi.json || { echo '::warning::Rămâne starea veche a Guvernului'; cp vechi.json tensiune.json; }
       - name: Salvează titlurile
         run: |
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          t=$(for f in anunturi.json bias_istoric.json note_text.json stiri.json teme_zile.json tradus.json; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$RUNNER_TEMP/lucru/$f")" "$f"; done | git mktree)
+          t=$(for f in anunturi.json bias_istoric.json note_text.json stiri.json tensiune.json teme_zile.json tradus.json; do printf '100644 blob %s\t%s\n' "$(git hash-object -w "$RUNNER_TEMP/lucru/$f")" "$f"; done | git mktree)
           git push -qf origin "$(git commit-tree "$t" -m 'Datele știrilor'):refs/heads/date"
       - name: Trimite notificările
         env:
@@ -119,7 +125,7 @@ jobs:
           N="$RUNNER_TEMP/lucru/stiri.json"; [ -f "$N" ] || exit 0
           python3 -c "import json,sys;from datetime import datetime as D;a,b=(D.strptime(json.load(open(f))['la'],'%Y-%m-%dT%H:%MZ') for f in sys.argv[1:]);sys.exit((b-a).total_seconds()<6600)" stiri.json "$N" || exit 0
           python3 actualizare/verifica.py "$N" stiri.json
-          cp "$N" stiri.json; git add stiri.json; git commit -qm 'Știri noi'
+          cp "$N" stiri.json; cp "$RUNNER_TEMP/lucru/tensiune.json" .; git add stiri.json tensiune.json; git commit -qm 'Știri noi'
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done; [ "$ok" = 1 ]
           # o urcare făcută de robot nu reconstruiește singură site-ul
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
